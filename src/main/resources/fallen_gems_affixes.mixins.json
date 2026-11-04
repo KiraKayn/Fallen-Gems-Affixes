@@ -9,7 +9,7 @@
     "LootRarityMixin",
     "PlayerShieldGuardMixin",
     "TrueShotMixin",
-    "UniversalBossGlowMixin",
+    "accessor.AbstractArrowAccessor",
     "accessor.DynamicHolderAccessor",
     "accessor.DynamicRegistryAccessor",
     "accessor.GemClassAccessor",

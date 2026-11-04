@@ -11,6 +11,7 @@ import dev.shadowsoffire.apotheosis.socket.gem.GemView;
 import dev.shadowsoffire.apotheosis.socket.gem.Purity;
 import dev.shadowsoffire.apotheosis.socket.gem.bonus.GemBonus;
 import dev.shadowsoffire.placebo.codec.PlaceboCodecs;
+import net.kayn.fallen_gems_affixes.util.MiscUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -126,7 +127,7 @@ public class MultiEffectBonus extends GemBonus {
                 this.getTypeKey().getPath() + "_" + BuiltInRegistries.MOB_EFFECT.getKey(effectInst.effect.value()).getPath()
         );
 
-        if (cooldown > 0 && Affix.isOnCooldown(cooldownId, cooldown, target)) return;
+        if (cooldown > 0 && MiscUtil.isOnCooldown(cooldownId, cooldown, target)) return;
 
         MobEffectInstance newInst;
         MobEffectInstance existing = target.getEffect(effectInst.effect);
@@ -142,7 +143,7 @@ public class MultiEffectBonus extends GemBonus {
         target.addEffect(newInst);
 
         if (cooldown > 0) {
-            Affix.startCooldown(cooldownId, target);
+            MiscUtil.startCooldown(cooldownId, target);
         }
     }
 

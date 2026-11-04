@@ -8,6 +8,7 @@ import dev.shadowsoffire.apotheosis.affix.AffixInstance;
 import dev.shadowsoffire.apotheosis.loot.LootCategory;
 import dev.shadowsoffire.apotheosis.loot.LootRarity;
 import dev.shadowsoffire.placebo.util.StepFunction;
+import net.kayn.fallen_gems_affixes.mixin.accessor.AbstractArrowAccessor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.LivingEntity;
@@ -73,7 +74,7 @@ public class PiercingArrowAffix extends Affix {
         if (!(projectile instanceof AbstractArrow arrow)) return;
         int pierceLevel = getPierceLevel(inst.getRarity(), inst.level());
         if (pierceLevel > 0) {
-            arrow.setPierceLevel((byte) Math.max(arrow.getPierceLevel(), pierceLevel));
+            ((AbstractArrowAccessor)arrow).invokeSetPierceLevel((byte) Math.max(arrow.getPierceLevel(), pierceLevel));
         }
     }
 }
