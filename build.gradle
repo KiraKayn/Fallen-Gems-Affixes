@@ -216,6 +216,7 @@ dependencies {
     implementation "curse.maven:patchouli-306770:6842247"
 
     // Main Integrations
+    implementation "curse.maven:irons-lib-1492763:9328060"
     implementation "io.redspace:irons_spellbooks:${irons_spells_version}"
 //    compileOnly "io.redspace.ironsspellbooks:irons_spellbooks:${irons_spells_version}:api"
 //    runtimeOnly "io.redspace.ironsspellbooks:irons_spellbooks:${irons_spells_version}"
@@ -228,12 +229,15 @@ dependencies {
 //    implementation "maven.modrinth:scorched-guns-2:${scorched_guns_version}"
 //    runtimeOnly "curse.maven:apotheotic-additions-924640:6393313"
 //    runtimeOnly "curse.maven:esoteric-reforging-forge-1150370:5989440"
-    runtimeOnly "curse.maven:to-tweaks-irons-spells-1046916:6342780"
+//    runtimeOnly "curse.maven:to-tweaks-irons-spells-1046916:6342780"
     runtimeOnly "curse.maven:cataclysm-spellbooks-1099461:6427259"
-    runtimeOnly "curse.maven:alshanexs-familiars-1171602:6539981"
+    runtimeOnly "curse.maven:familiarslib-1316458:9276592"
+    runtimeOnly "curse.maven:alshanexs-familiars-1171602:9276628"
     runtimeOnly "curse.maven:apotheosis-x-irons-spellbooks-compat-1244863:6884505"
 //    runtimeOnly "curse.maven:ice-and-fire-spellbooks-977855:5844739"
-    implementation "curse.maven:iceandfire-ce-1040076:8757837"
+    implementation "curse.maven:iceandfire-ce-1040076:9128508"
+    implementation "curse.maven:uranus-1010827:8682870"
+    implementation "curse.maven:jupiter-1072905:7738312"
 //    runtimeOnly "curse.maven:ice-and-fire-dragons-264231:5633453"
 
     // Optional Integrations
@@ -257,7 +261,7 @@ dependencies {
     implementation "curse.maven:prickle-1023259:6546240"
     runtimeOnly "com.illusivesoulworks.caelus:caelus-neoforge:${caelus_version}"
 //    runtimeOnly "curse.maven:framework-549225:5692398"
-    runtimeOnly "curse.maven:selene-499980:6699385"
+    runtimeOnly "curse.maven:selene-499980:9436226"
 
     // fallen_lib-dev_version (not normal version)
     implementation "io.github.rtxyd:fallen-lib:${fallen_lib_version}:core"
