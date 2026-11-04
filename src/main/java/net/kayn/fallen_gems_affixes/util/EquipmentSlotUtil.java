@@ -24,19 +24,19 @@ import java.util.*;
 import java.util.concurrent.atomic.AtomicReference;
 
 public class EquipmentSlotUtil {
-    public static EquipmentSlotWrapper getVanillaWrapper(EquipmentSlot slot) {
-        if (slot != null) {
-            return switch (slot) {
-                case HEAD -> EquipmentSlotWrappers.HEAD;
-                case CHEST -> EquipmentSlotWrappers.CHEST;
-                case LEGS -> EquipmentSlotWrappers.LEGS;
-                case FEET -> EquipmentSlotWrappers.FEET;
-                case OFFHAND -> EquipmentSlotWrappers.OFF_HAND;
-                case MAINHAND -> EquipmentSlotWrappers.MAIN_HAND;
-                default -> EquipmentSlotWrappers.NONE;
-            };
+    public static EquipmentSlotWrapper getVanillaWrapper(@Nullable EquipmentSlot slot) {
+        if (slot == null) {
+            return EquipmentSlotWrappers.NONE;
         }
-        return EquipmentSlotWrappers.NONE;
+        return switch (slot) {
+            case HEAD -> EquipmentSlotWrappers.HEAD;
+            case CHEST -> EquipmentSlotWrappers.CHEST;
+            case LEGS -> EquipmentSlotWrappers.LEGS;
+            case FEET -> EquipmentSlotWrappers.FEET;
+            case OFFHAND -> EquipmentSlotWrappers.OFF_HAND;
+            case MAINHAND -> EquipmentSlotWrappers.MAIN_HAND;
+            default -> EquipmentSlotWrappers.NONE;
+        };
     }
 
     public static EquipmentSlotWrapper getWrapperByIdentifier(String identifier) {
@@ -65,7 +65,7 @@ public class EquipmentSlotUtil {
                     if (curioSlot.curioType().equals(slot0)) {
                         EquipmentSlotWrapper wrapper = getWrapperByIdentifier(slot0);
                         if (wrapper != null) return wrapper;
-                        return new EquipmentSlotWrapper(null, slot0, slot1);
+                        return new EquipmentSlotWrapper(null, slot0).updateDatabases(slot1);
                     }
                 }
             }
@@ -175,7 +175,7 @@ public class EquipmentSlotUtil {
                     EquipmentSlotWrapper wrapper = EquipmentSlotWrapper.byESlot(varSlot);
                     if (!wrapper.isEmpty()) return wrapper;
                     else {
-                        return new EquipmentSlotWrapper(null, slot.curioType(), varSlot);
+                        return new EquipmentSlotWrapper(null, slot.curioType()).updateDatabases(varSlot);
                     }
                 }
             }

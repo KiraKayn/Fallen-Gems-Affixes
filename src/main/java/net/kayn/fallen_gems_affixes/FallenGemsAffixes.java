@@ -7,7 +7,7 @@ import net.kayn.fallen_gems_affixes.attachment.permanent_effect_v2.PermanentEffe
 import net.kayn.fallen_gems_affixes.attachment.permanent_effect_v2.PermanentEffectCommands;
 import net.kayn.fallen_gems_affixes.attributes.AAAttributes;
 import net.kayn.fallen_gems_affixes.attributes.MaxHealthDamageHandler;
-import net.kayn.fallen_gems_affixes.compat.celestisynth.CelestisynthAttributeHandler;
+import net.kayn.fallen_gems_affixes.compat.celestisynth.*;
 import net.kayn.fallen_gems_affixes.config.ModConfig;
 import net.kayn.fallen_gems_affixes.event.SpellEventHandler;
 import net.kayn.fallen_gems_affixes.init.loot.ModLootModifier;
@@ -121,7 +121,7 @@ public class FallenGemsAffixes {
             EquipmentSlotWrappers.curioWrappers.putAll(
                     ALObjects.BuiltInRegs.ENTITY_EQUIPMENT_SLOT.holders()
                             .filter(a -> a.getDelegate().isBound() && a.getDelegate().value() instanceof CurioEquipmentSlot)
-                            .map(a -> new EquipmentSlotWrapper(null, ((CurioEquipmentSlot) a.getDelegate().value()).curioType(), a.getDelegate()))
+                            .map(a -> new EquipmentSlotWrapper(null, ((CurioEquipmentSlot) a.getDelegate().value()).curioType()).updateDatabases(a.getDelegate()))
                             .collect(Collectors.toMap(EquipmentSlotWrapper::toString, Function.identity()))
             );
         }

@@ -2,6 +2,7 @@ package net.kayn.fallen_gems_affixes.mixin.accessor;
 
 import com.google.common.collect.BiMap;
 import dev.shadowsoffire.apotheosis.loot.LootRarity;
+import dev.shadowsoffire.placebo.codec.CodecMap;
 import dev.shadowsoffire.placebo.reload.DynamicHolder;
 import dev.shadowsoffire.placebo.reload.DynamicRegistry;
 import net.minecraft.resources.ResourceLocation;
@@ -20,4 +21,7 @@ public interface DynamicRegistryAccessor {
 
     @Accessor("holders")
     Map<ResourceLocation, DynamicHolder<?>> getHolders();
+
+    @Accessor("codecs")
+    CodecMap<?> getCodecs();
 }

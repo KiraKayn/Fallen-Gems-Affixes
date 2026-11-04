@@ -16,17 +16,21 @@ public class EquipmentSlotWrapper {
     private static final Map<String, Holder<EntityEquipmentSlot>> extraEntries = new HashMap<>();
     private static final Map<Holder<EntityEquipmentSlot>, EquipmentSlotWrapper> instanceEntries = new IdentityHashMap<>();
 
-    public EquipmentSlotWrapper(@Nullable EquipmentSlot slot, @NotNull String identifier, Holder<EntityEquipmentSlot> extra) {
+    public EquipmentSlotWrapper(@Nullable EquipmentSlot slot, @NotNull String identifier) {
         this.slot = slot;
+        this.identifier = identifier;
+    }
+
+    public EquipmentSlotWrapper updateDatabases(Holder<EntityEquipmentSlot> extra) {
         if (slot != null) {
             vanillaEquipmentWrapper.put(slot, this);
         }
-        this.identifier = identifier;
         allEquipmentWrappers.put(identifier, this);
         if (extra != null) {
             extraEntries.put(identifier, extra);
             instanceEntries.put(extra, this);
         }
+        return this;
     }
 
     public static Map<EquipmentSlot, EquipmentSlotWrapper> getVanillaWrapper() {
