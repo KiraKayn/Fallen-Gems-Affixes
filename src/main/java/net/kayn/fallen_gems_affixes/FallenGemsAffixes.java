@@ -9,6 +9,7 @@ import net.kayn.fallen_gems_affixes.attributes.AAAttributes;
 import net.kayn.fallen_gems_affixes.attributes.MaxHealthDamageHandler;
 import net.kayn.fallen_gems_affixes.compat.celestisynth.*;
 import net.kayn.fallen_gems_affixes.config.ModConfig;
+import net.kayn.fallen_gems_affixes.event.InitNewCodecs;
 import net.kayn.fallen_gems_affixes.event.SpellEventHandler;
 import net.kayn.fallen_gems_affixes.init.loot.ModLootModifier;
 import net.kayn.fallen_gems_affixes.loot.CelestialLootCategory;
@@ -54,7 +55,7 @@ public class FallenGemsAffixes {
         NeoForge.EVENT_BUS.addListener(this::registerCommands);
         modEventBus.addListener(this::registerPackets);
         modEventBus.addListener(this::postRegister);
-//        modEventBus.addListener(InitNewCodecs::init);
+        modEventBus.addListener(InitNewCodecs::init);
 
         ModLootModifier.LOOT_MODIFIERS.register(modEventBus);
         AAAttributes.ATTRIBUTES.register(modEventBus);
