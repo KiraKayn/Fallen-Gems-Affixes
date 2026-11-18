@@ -1,16 +1,19 @@
 {
-  "type": "fallen_gems_affixes:soulbound",
-  "definition": {
-    "affix_type": "ability",
-    "exclusive_set": [],
-    "weights": {
-      "weight": 12,
-      "quality": 0.1
-    }
-  },
-  "values": {
-    "apotheosis:mythic": {},
-    "apotheosis:ancient": {}
-  },
-  "types": []
+  "type": "fallen_gems_affixes:con_affix_type",
+  "affix": {
+    "type": "fallen_gems_affixes:soulbound",
+    "definition": {
+      "affix_type": "ability",
+      "exclusive_set": [],
+      "weights": {
+        "weight": 12,
+        "quality": 0.1
+      }
+    },
+    "values": {
+      "apotheosis:mythic": {},
+      "ancientreforging:ancient": {}
+    },
+    "categories": []
+  }
 }

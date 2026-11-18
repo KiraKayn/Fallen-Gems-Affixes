@@ -16,6 +16,7 @@ public class ModConfig {
 //    public static final ModConfigSpec.BooleanValue PERMANENT_EFFECT_USE_TICK_EVENT;
     public static final ModConfigSpec.BooleanValue STRICT_SCHOOL_MATCH;
     public static final ModConfigSpec.ConfigValue<List<String>> IRONS_ITEMS_MAP;
+    public static final ModConfigSpec.BooleanValue SHOW_BOSS_RARITY_NAME;
 
     static {
         BUILDER.push("Mod Config");
@@ -37,6 +38,9 @@ public class ModConfig {
 //                .comment("If true, switches to Player Tick event. Better compatibility, worse performance.")
 //                .comment("If false, uses default impl. More performant, less compatible.")
 //                .define("permanentEffectUseTickEvent", false);
+        SHOW_BOSS_RARITY_NAME = BUILDER
+                .comment("If true, universal bosses will have their rarity name prefixed (e.g. 'Mythic Zombie').")
+                .define("showUniversalBossRarityName", true);
 
         ENABLE_CELESTISYNTH_ATTRIBUTES = BUILDER
                 .comment("If true, applies Spell Power attributes to Celestisynth weapons via ItemAttributeModifierEvent.")

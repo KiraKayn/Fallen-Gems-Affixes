@@ -14,11 +14,10 @@
     "values": {
       "apotheosis:epic": true,
       "apotheosis:mythic": true,
-      "apotheosis:ancient": true
+      "ancientreforging:ancient": true
     },
-    "types": [
-      "apotheosis:bow",
-      "apotheosis:crossbow"
+    "categories": [
+      "apotheosis:bow"
     ],
     "con_cat": [
       {

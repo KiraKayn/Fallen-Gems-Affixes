@@ -42,7 +42,7 @@ public class AdaptiveSpellPowerAffix extends AttributeAffix {
                     BuiltInRegistries.ATTRIBUTE.holderByNameCodec().fieldOf("attribute").forGetter(a -> a.attribute),
                     PlaceboCodecs.enumCodec(AttributeModifier.Operation.class).fieldOf("operation").forGetter(a -> a.operation),
                     LootRarity.mapCodec(StepFunction.CODEC).fieldOf("values").forGetter(a -> a.values),
-                    LootCategory.SET_CODEC.fieldOf("types").forGetter(a -> a.categories),
+                    LootCategory.SET_CODEC.fieldOf("categories").forGetter(a -> a.categories),
                     ResourceLocation.CODEC.fieldOf("school").forGetter(a -> a.schoolId))
             .apply(inst, AdaptiveSpellPowerAffix::new));
 

@@ -1,6 +1,8 @@
 package net.kayn.fallen_gems_affixes.event;
 
 import net.kayn.fallen_gems_affixes.adventure.affix.*;
+import net.kayn.fallen_gems_affixes.adventure.affix.special.AdaptiveAffix;
+import net.kayn.fallen_gems_affixes.adventure.affix.special.BerserkerAffix;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;

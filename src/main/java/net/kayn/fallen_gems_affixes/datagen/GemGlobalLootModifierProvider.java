@@ -25,7 +25,7 @@ public class GemGlobalLootModifierProvider extends GlobalLootModifierProvider {
                         List.of(
                                 new GemLootModifier.GemEntry("fallen_gems_affixes:boss_gems/infernal_overlord", "apotheosis:epic", 1.0F),
                                 new GemLootModifier.GemEntry("fallen_gems_affixes:boss_gems/infernal_overlord", "apotheosis:mythic", 0.5F),
-                                new GemLootModifier.GemEntry("fallen_gems_affixes:boss_gems/infernal_overlord", "apotheosis:ancient", 0.25F)
+                                new GemLootModifier.GemEntry("fallen_gems_affixes:boss_gems/infernal_overlord", "ancientreforging:ancient", 0.25F)
                         )
                 )
         );

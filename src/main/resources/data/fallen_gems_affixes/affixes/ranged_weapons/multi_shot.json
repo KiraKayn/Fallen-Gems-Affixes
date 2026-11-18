@@ -27,13 +27,13 @@
         "steps": 1,
         "step": 0
       },
-      "apotheosis:ancient": {
+      "ancientreforging:ancient": {
         "min": 4,
         "steps": 1,
         "step": 0
       }
     },
-    "types": [
+    "categories": [
       "apotheosis:bow"
     ],
     "bypass_iframes_rarities": [

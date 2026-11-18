@@ -22,16 +22,16 @@ public class SoulboundAffix extends Affix {
             .group(
                     affixDef(),
                     LootRarity.mapCodec(SoulboundData.CODEC).fieldOf("values").forGetter(a -> a.values),
-                    LootCategory.SET_CODEC.optionalFieldOf("types", Set.of()).forGetter(a -> a.types))
+                    LootCategory.SET_CODEC.optionalFieldOf("categories", Set.of()).forGetter(a -> a.categories))
             .apply(inst, SoulboundAffix::new));
 
     protected final Map<LootRarity, SoulboundData> values;
-    protected final Set<LootCategory> types;
+    protected final Set<LootCategory> categories;
 
-    public SoulboundAffix(AffixDefinition def, Map<LootRarity, SoulboundData> values, Set<LootCategory> types) {
+    public SoulboundAffix(AffixDefinition def, Map<LootRarity, SoulboundData> values, Set<LootCategory> categories) {
         super(def);
         this.values = values;
-        this.types = types;
+        this.categories = categories;
     }
 
     @Override
@@ -48,7 +48,7 @@ public class SoulboundAffix extends Affix {
 
     @Override
     public boolean canApplyTo(ItemStack itemStack, LootCategory lootCategory, LootRarity lootRarity) {
-        return (this.types.isEmpty() || this.types.contains(lootCategory)) && this.values.containsKey(lootRarity);
+        return (this.categories.isEmpty() || this.categories.contains(lootCategory)) && this.values.containsKey(lootRarity);
     }
 
     @Override

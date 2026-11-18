@@ -9,51 +9,54 @@
       "modid": "irons_spellbooks"
     }
   ],
-  "type": "fallen_gems_affixes:adaptive_spell_power",
-  "definition": {
-    "affix_type": "stat",
-    "exclusive_set": [],
-    "weights": {
-      "weight": 25,
-      "quality": 0.1
-    }
-  },
-  "attribute": "irons_spellbooks:evocation_spell_power",
-  "operation": "ADD_MULTIPLIED_BASE",
-  "values": {
-    "apotheosis:common": {
-      "min": 0.05,
-      "steps": 1,
-      "step": 0.0
+  "type": "fallen_gems_affixes:con_affix_type",
+  "affix": {
+    "type": "fallen_gems_affixes:adaptive_spell_power",
+    "definition": {
+      "affix_type": "stat",
+      "exclusive_set": [],
+      "weights": {
+        "weight": 25,
+        "quality": 0.1
+      }
     },
-    "apotheosis:uncommon": {
-      "min": 0.10,
-      "steps": 1,
-      "step": 0.0
+    "attribute": "irons_spellbooks:evocation_spell_power",
+    "operation": "ADD_MULTIPLIED_BASE",
+    "values": {
+      "apotheosis:common": {
+        "min": 0.05,
+        "steps": 1,
+        "step": 0.0
+      },
+      "apotheosis:uncommon": {
+        "min": 0.10,
+        "steps": 1,
+        "step": 0.0
+      },
+      "apotheosis:rare": {
+        "min": 0.15,
+        "steps": 1,
+        "step": 0.0
+      },
+      "apotheosis:epic": {
+        "min": 0.20,
+        "steps": 1,
+        "step": 0.0
+      },
+      "apotheosis:mythic": {
+        "min": 0.25,
+        "steps": 1,
+        "step": 0.0
+      },
+      "ancientreforging:ancient": {
+        "min": 0.30,
+        "steps": 1,
+        "step": 0.0
+      }
     },
-    "apotheosis:rare": {
-      "min": 0.15,
-      "steps": 1,
-      "step": 0.0
-    },
-    "apotheosis:epic": {
-      "min": 0.20,
-      "steps": 1,
-      "step": 0.0
-    },
-    "apotheosis:mythic": {
-      "min": 0.25,
-      "steps": 1,
-      "step": 0.0
-    },
-    "apotheosis:ancient": {
-      "min": 0.30,
-      "steps": 1,
-      "step": 0.0
-    }
-  },
-  "types": [
-    "fallen_gems_affixes:celestial_melee"
-  ],
-  "school": "irons_spellbooks:evocation"
+    "categories": [
+      "fallen_gems_affixes:celestial_melee"
+    ],
+    "school": "irons_spellbooks:evocation"
+  }
 }

@@ -10,6 +10,7 @@ import dev.shadowsoffire.apotheosis.loot.LootRarity;
 import dev.shadowsoffire.placebo.util.StepFunction;
 import io.redspace.ironsspellbooks.api.magic.MagicData;
 import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
+import net.kayn.fallen_gems_affixes.adventure.affix.special.AfflictedAffix;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -27,27 +28,23 @@ public class ManaBlockAffix extends Affix {
     public static final Codec<ManaBlockAffix> CODEC = RecordCodecBuilder.create(inst -> inst
             .group(
                     affixDef(),
-                    LootRarity.mapCodec(StepFunction.CODEC).fieldOf("values").forGetter(a -> a.values),
-                    LootRarity.mapCodec(StepFunction.CODEC).fieldOf("mana_cost").forGetter(a -> a.manaCost),
+                    LootRarity.mapCodec(Data.CODEC).fieldOf("values").forGetter(a -> a.values),
                     Codec.FLOAT.fieldOf("least_mana").forGetter(a -> a.leastMana),
-                    LootCategory.SET_CODEC.fieldOf("types").forGetter(a -> a.types))
+                    LootCategory.SET_CODEC.fieldOf("categories").forGetter(a -> a.categories))
             .apply(inst, ManaBlockAffix::new));
 
-    protected final Map<LootRarity, StepFunction> values;
-    protected final Map<LootRarity, StepFunction> manaCost;
+    protected final Map<LootRarity, Data> values;
     protected final float leastMana;
-    protected final Set<LootCategory> types;
+    protected final Set<LootCategory> categories;
 
     public ManaBlockAffix(AffixDefinition def,
-                          Map<LootRarity, StepFunction> values,
-                          Map<LootRarity, StepFunction> manaCost,
+                          Map<LootRarity, Data> values,
                           float leastMana,
-                          Set<LootCategory> types) {
+                          Set<LootCategory> categories) {
         super(def);
         this.values    = values;
-        this.manaCost  = manaCost;
         this.leastMana = leastMana;
-        this.types     = types;
+        this.categories = categories;
     }
 
     @Override
@@ -64,9 +61,10 @@ public class ManaBlockAffix extends Affix {
 
         LootRarity rarity = inst.getRarity();
         float level = inst.level();
-        float reductionFactor = values.get(rarity).get(level);
+        Data data = values.get(rarity);
+        float reductionFactor = data.reductionFactor.get(level);
         float reduction = amount * reductionFactor;
-        float drainFactor = manaCost.get(rarity).get(level);
+        float drainFactor = data.drainFactor.get(level);
         float baseDrain = maxMana * drainFactor;
 
         if (baseDrain + reduction > mana) {
@@ -83,17 +81,16 @@ public class ManaBlockAffix extends Affix {
     @Override
     public boolean canApplyTo(ItemStack stack, LootCategory cat, LootRarity rarity) {
         if (cat.isNone()) return false;
-        return (types.isEmpty() || types.contains(cat))
-                && values.containsKey(rarity)
-                && manaCost.containsKey(rarity);
+        return (categories.isEmpty() || categories.contains(cat)) && values.containsKey(rarity);
     }
 
     @Override
     public MutableComponent getDescription(AffixInstance inst, AttributeTooltipContext ctx) {
         LootRarity rarity = inst.getRarity();
         float level = inst.level();
-        float reductionFactor = values.get(rarity).get(level);
-        float drainFactor = manaCost.get(rarity).get(level);
+        Data data = values.get(rarity);
+        float reductionFactor = data.reductionFactor.get(level);
+        float drainFactor = data.drainFactor.get(level);
         return Component.translatable(
                 "affix.fallen_gems_affixes.mana_block.desc",
                 Affix.fmt(leastMana),
@@ -105,5 +102,13 @@ public class ManaBlockAffix extends Affix {
     @Override
     public Codec<? extends Affix> getCodec() {
         return CODEC;
+    }
+
+    public record Data(StepFunction reductionFactor, StepFunction drainFactor) {
+        public static Codec<Data> CODEC = RecordCodecBuilder.create(inst ->
+                inst.group(
+                        StepFunction.CODEC.fieldOf("reduction_factor").forGetter(a -> a.reductionFactor),
+                        StepFunction.CODEC.fieldOf("drain_factor").forGetter(a -> a.drainFactor)
+                ).apply(inst, Data::new));
     }
 }

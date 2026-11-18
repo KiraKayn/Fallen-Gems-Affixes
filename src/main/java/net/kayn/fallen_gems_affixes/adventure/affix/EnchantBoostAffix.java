@@ -35,22 +35,22 @@ public class EnchantBoostAffix extends Affix {
     public static final Codec<EnchantBoostAffix> CODEC = RecordCodecBuilder.create(inst -> inst.group(
             affixDef(),
             LootRarity.mapCodec(StepFunction.CODEC).fieldOf("values").forGetter(a -> a.values),
-            LootCategory.SET_CODEC.fieldOf("types").forGetter(a -> a.types)
+            LootCategory.SET_CODEC.fieldOf("categories").forGetter(a -> a.categories)
     ).apply(inst, EnchantBoostAffix::new));
 
     protected final Map<LootRarity, StepFunction> values;
-    protected final Set<LootCategory> types;
+    protected final Set<LootCategory> categories;
 
-    public EnchantBoostAffix(AffixDefinition def, Map<LootRarity, StepFunction> values, Set<LootCategory> types) {
+    public EnchantBoostAffix(AffixDefinition def, Map<LootRarity, StepFunction> values, Set<LootCategory> categories) {
         super(def);
         this.values = values;
-        this.types = types;
+        this.categories = categories;
     }
 
     @Override
     public boolean canApplyTo(ItemStack stack, LootCategory cat, LootRarity rarity) {
         if (cat.isNone()) return false;
-        if (!types.isEmpty() && !types.contains(cat)) return false;
+        if (!categories.isEmpty() && !categories.contains(cat)) return false;
         if (!values.containsKey(rarity)) return false;
         return !stack.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY).isEmpty();
     }

@@ -28,13 +28,13 @@
         "steps": 4,
         "step": 0.005
       },
-      "apotheosis:ancient": {
+      "ancientreforging:ancient": {
         "min": 0.05,
         "steps": 5,
         "step": 0.005
       }
     },
-    "types": [
+    "categories": [
       "apotheosis:melee_weapon"
     ],
     "con_cat": [

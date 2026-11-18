@@ -23,21 +23,21 @@ public class ShieldGuardAffix extends Affix {
     public static final Codec<ShieldGuardAffix> CODEC = RecordCodecBuilder.create(inst -> inst
             .group(
                     affixDef(),
-                    LootRarity.mapCodec(Codec.FLOAT).fieldOf("reduction").forGetter(a -> a.reduction),
-                    LootCategory.SET_CODEC.fieldOf("types").forGetter(a -> a.types))
+                    LootRarity.mapCodec(Codec.FLOAT).fieldOf("values").forGetter(a -> a.values),
+                    LootCategory.SET_CODEC.fieldOf("categories").forGetter(a -> a.categories))
             .apply(inst, ShieldGuardAffix::new));
 
-    protected final Map<LootRarity, Float> reduction;
-    protected final Set<LootCategory> types;
+    protected final Map<LootRarity, Float> values;
+    protected final Set<LootCategory> categories;
 
-    public ShieldGuardAffix(AffixDefinition def, Map<LootRarity, Float> reduction, Set<LootCategory> types) {
+    public ShieldGuardAffix(AffixDefinition def, Map<LootRarity, Float> values, Set<LootCategory> categories) {
         super(def);
-        this.reduction = reduction;
-        this.types     = types;
+        this.values = values;
+        this.categories     = categories;
     }
 
     public float getReduction(LootRarity rarity) {
-        return reduction.getOrDefault(rarity, 0f);
+        return values.getOrDefault(rarity, 0f);
     }
 
     public boolean isImmune(LootRarity rarity) {
@@ -47,12 +47,12 @@ public class ShieldGuardAffix extends Affix {
     @Override
     public boolean canApplyTo(ItemStack stack, LootCategory cat, LootRarity rarity) {
         if (cat.isNone()) return false;
-        return (types.isEmpty() || types.contains(cat)) && reduction.containsKey(rarity);
+        return (categories.isEmpty() || categories.contains(cat)) && values.containsKey(rarity);
     }
 
     @Override
     public MutableComponent getDescription(AffixInstance inst, AttributeTooltipContext ctx) {
-        float red = reduction.getOrDefault(inst.getRarity(), 0f);
+        float red = values.getOrDefault(inst.getRarity(), 0f);
         if (red >= 1f) {
             return Component.translatable("affix.fallen_gems_affixes.shield_guard.immune")
                     .withStyle(ChatFormatting.YELLOW);

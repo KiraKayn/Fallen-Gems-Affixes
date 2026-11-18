@@ -1,4 +1,4 @@
-package net.kayn.fallen_gems_affixes.adventure.affix;
+package net.kayn.fallen_gems_affixes.adventure.affix.special;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -9,6 +9,7 @@ import dev.shadowsoffire.apotheosis.affix.AffixInstance;
 import dev.shadowsoffire.apotheosis.loot.LootCategory;
 import dev.shadowsoffire.apotheosis.loot.LootRarity;
 import dev.shadowsoffire.placebo.util.StepFunction;
+import net.kayn.fallen_gems_affixes.adventure.entity.EntityAffixBehavior;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -25,27 +26,27 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-public class BerserkerAffix extends Affix {
+public class BerserkerAffix extends Affix implements EntityAffixBehavior {
 
     public static final Codec<BerserkerAffix> CODEC = RecordCodecBuilder.create(inst -> inst
             .group(
                     affixDef(),
                     LootRarity.mapCodec(StepFunction.CODEC).fieldOf("values").forGetter(a -> a.values),
-                    LootCategory.SET_CODEC.fieldOf("types").forGetter(a -> a.types))
+                    LootCategory.SET_CODEC.fieldOf("categories").forGetter(a -> a.categories))
             .apply(inst, BerserkerAffix::new));
 
     protected final Map<LootRarity, StepFunction> values;
-    protected final Set<LootCategory> types;
+    protected final Set<LootCategory> categories;
 
     private record BerserkerState(UUID targetId, int stacks) {}
     private static final Map<UUID, BerserkerState> STATES = new HashMap<>();
 
     public BerserkerAffix(AffixDefinition def,
                           Map<LootRarity, StepFunction> values,
-                          Set<LootCategory> types) {
+                          Set<LootCategory> categories) {
         super(def);
         this.values = values;
-        this.types  = types;
+        this.categories  = categories;
     }
 
     @Override
@@ -116,7 +117,7 @@ public class BerserkerAffix extends Affix {
     @Override
     public boolean canApplyTo(ItemStack stack, LootCategory cat, LootRarity rarity) {
         if (cat.isNone()) return false;
-        return (types.isEmpty() || types.contains(cat)) && values.containsKey(rarity);
+        return (categories.isEmpty() || categories.contains(cat)) && values.containsKey(rarity);
     }
 
     @Override

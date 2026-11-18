@@ -21,27 +21,27 @@ public class ProspectorAffix extends Affix {
     public static final Codec<ProspectorAffix> CODEC = RecordCodecBuilder.create(inst -> inst
             .group(
                     affixDef(),
-                    LootRarity.mapCodec(Codec.INT).fieldOf("range").forGetter(a -> a.range),
-                    LootCategory.SET_CODEC.fieldOf("types").forGetter(a -> a.types))
+                    LootRarity.mapCodec(Codec.INT).fieldOf("values").forGetter(a -> a.values),
+                    LootCategory.SET_CODEC.fieldOf("categories").forGetter(a -> a.categories))
             .apply(inst, ProspectorAffix::new));
 
-    protected final Map<LootRarity, Integer> range;
-    protected final Set<LootCategory> types;
+    protected final Map<LootRarity, Integer> values;
+    protected final Set<LootCategory> categories;
 
-    public ProspectorAffix(AffixDefinition def, Map<LootRarity, Integer> range, Set<LootCategory> types) {
+    public ProspectorAffix(AffixDefinition def, Map<LootRarity, Integer> values, Set<LootCategory> categories) {
         super(def);
-        this.range = range;
-        this.types = types;
+        this.values = values;
+        this.categories = categories;
     }
 
     public int getRange(LootRarity rarity) {
-        return range.getOrDefault(rarity, 8);
+        return values.getOrDefault(rarity, 8);
     }
 
     @Override
     public boolean canApplyTo(ItemStack stack, LootCategory cat, LootRarity rarity) {
         if (cat.isNone()) return false;
-        return (types.isEmpty() || types.contains(cat)) && range.containsKey(rarity);
+        return (categories.isEmpty() || categories.contains(cat)) && values.containsKey(rarity);
     }
 
     @Override

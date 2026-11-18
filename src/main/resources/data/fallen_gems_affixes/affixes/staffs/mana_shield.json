@@ -44,14 +44,14 @@
         "steps": 4,
         "step": 0.03
       },
-      "apotheosis:ancient": {
+      "ancientreforging:ancient": {
         "min": 0.15,
         "steps": 5,
         "step": 0.03
       }
     },
     "mana_threshold": 0.5,
-    "types": [],
+    "categories": [],
     "con_cat": [
       {
         "modid": "irons_apothic",

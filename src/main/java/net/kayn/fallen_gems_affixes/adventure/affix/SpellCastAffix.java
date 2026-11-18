@@ -62,7 +62,7 @@ public class SpellCastAffix extends Affix {
             TriggerType.CODEC.fieldOf("trigger").forGetter(affix -> affix.trigger),
             LootRarity.mapCodec(TriggerData.CODEC).fieldOf("values").forGetter(affix -> affix.values),
             Codec.INT.optionalFieldOf("cooldown", 0).forGetter(affix -> affix.cooldown),
-            LootCategory.SET_CODEC.fieldOf("types").forGetter(affix -> affix.types),
+            LootCategory.SET_CODEC.fieldOf("categories").forGetter(affix -> affix.categories),
             TargetType.CODEC.optionalFieldOf("target").forGetter(affix -> affix.target)
     ).apply(inst, SpellCastAffix::new));
 
@@ -70,18 +70,18 @@ public class SpellCastAffix extends Affix {
     public final TriggerType trigger;
     protected final Map<LootRarity, TriggerData> values;
     protected final int cooldown;
-    protected final Set<LootCategory> types;
+    protected final Set<LootCategory> categories;
     public final Optional<TargetType> target;
 
     public SpellCastAffix(AffixDefinition def, AbstractSpell spell, TriggerType trigger,
                           Map<LootRarity, TriggerData> values, int cooldown,
-                          Set<LootCategory> types, Optional<TargetType> target) {
+                          Set<LootCategory> categories, Optional<TargetType> target) {
         super(def);
         this.spell = spell;
         this.trigger = trigger;
         this.values = values;
         this.cooldown = cooldown;
-        this.types = types;
+        this.categories = categories;
         this.target = target;
     }
 
@@ -144,7 +144,7 @@ public class SpellCastAffix extends Affix {
 
     @Override
     public boolean canApplyTo(ItemStack stack, LootCategory cat, LootRarity rarity) {
-        return (this.types.isEmpty() || this.types.contains(cat)) && this.values.containsKey(rarity);
+        return (this.categories.isEmpty() || this.categories.contains(cat)) && this.values.containsKey(rarity);
     }
 
     @Override

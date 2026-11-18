@@ -1,6 +1,7 @@
 package net.kayn.fallen_gems_affixes;
 
 import dev.shadowsoffire.placebo.registry.DeferredHelper;
+import net.kayn.fallen_gems_affixes.adventure.entity.affix.EntityAffixRegistry;
 import net.kayn.fallen_gems_affixes.attachment.permanent_effect_v2.PermanentEffectCapability;
 import net.kayn.fallen_gems_affixes.attachment.permanent_effect_v2.PermanentEffectContainer;
 import net.kayn.fallen_gems_affixes.attachment.rarity.FallenRarityRegistry;
@@ -40,6 +41,7 @@ public class Fallen {
 
     public static class Registries {
         public static final FallenRarityRegistry RARITY_REGISTRY = new FallenRarityRegistry();
+        public static final EntityAffixRegistry ENTITY_AFFIX_REGISTRY = new EntityAffixRegistry();
 
         public static void bootstrap() {
         }

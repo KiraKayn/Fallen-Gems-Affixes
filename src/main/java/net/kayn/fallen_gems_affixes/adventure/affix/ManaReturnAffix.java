@@ -8,6 +8,7 @@ import dev.shadowsoffire.apotheosis.affix.AffixInstance;
 import dev.shadowsoffire.apotheosis.loot.LootCategory;
 import dev.shadowsoffire.apotheosis.loot.LootRarity;
 import dev.shadowsoffire.placebo.util.StepFunction;
+import net.kayn.fallen_gems_affixes.adventure.affix.special.AfflictedAffix;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.ItemStack;
@@ -21,24 +22,17 @@ public class ManaReturnAffix extends Affix {
     public static final Codec<ManaReturnAffix> CODEC = RecordCodecBuilder.create(inst ->
             inst.group(
                     affixDef(),
-                    LootRarity.mapCodec(StepFunction.CODEC).fieldOf("chance").forGetter(a -> a.chance),
-                    LootRarity.mapCodec(StepFunction.CODEC).fieldOf("return_percent").forGetter(a -> a.returnPercent),
-                    LootCategory.SET_CODEC.fieldOf("types").forGetter(a -> a.types)
+                    LootRarity.mapCodec(Data.CODEC).fieldOf("values").forGetter(a -> a.values),
+                    LootCategory.SET_CODEC.fieldOf("categories").forGetter(a -> a.categories)
             ).apply(inst, ManaReturnAffix::new));
 
-    protected final Map<LootRarity, StepFunction> chance;
-    protected final Map<LootRarity, StepFunction> returnPercent;
-    protected final Set<LootCategory> types;
+    protected final Map<LootRarity, Data> values;
+    protected final Set<LootCategory> categories;
 
-    public ManaReturnAffix(
-            AffixDefinition def,
-            Map<LootRarity, StepFunction> chance,
-            Map<LootRarity, StepFunction> returnPercent,
-            Set<LootCategory> types) {
+    public ManaReturnAffix(AffixDefinition def, Map<LootRarity, Data> values, Set<LootCategory> categories) {
         super(def);
-        this.chance        = chance;
-        this.returnPercent = returnPercent;
-        this.types         = types;
+        this.values = values;
+        this.categories = categories;
     }
 
     @Override
@@ -46,9 +40,8 @@ public class ManaReturnAffix extends Affix {
 
     @Override
     public boolean canApplyTo(ItemStack stack, LootCategory cat, LootRarity rarity) {
-        if (!this.chance.containsKey(rarity)) return false;
-        if (!this.returnPercent.containsKey(rarity)) return false;
-        return this.types.isEmpty() || this.types.contains(cat);
+        if (!this.values.containsKey(rarity)) return false;
+        return this.categories.isEmpty() || this.categories.contains(cat);
     }
 
     @Override
@@ -74,12 +67,20 @@ public class ManaReturnAffix extends Affix {
     }
 
     public float getChance(LootRarity rarity, float level) {
-        StepFunction f = this.chance.get(rarity);
-        return f != null ? f.get(level) : 0f;
+        Data data = values.get(rarity);
+        return data != null ? data.chance.get(level) : 0f;
     }
 
     public float getReturnPercent(LootRarity rarity, float level) {
-        StepFunction f = this.returnPercent.get(rarity);
-        return f != null ? f.get(level) : 0f;
+        Data data = values.get(rarity);
+        return data != null ? data.returnPercent.get(level) : 0f;
+    }
+
+    public record Data(StepFunction chance, StepFunction returnPercent) {
+        public static Codec<Data> CODEC = RecordCodecBuilder.create(inst ->
+                inst.group(
+                        StepFunction.CODEC.fieldOf("chance").forGetter(a -> a.chance),
+                        StepFunction.CODEC.fieldOf("return_percent").forGetter(a -> a.returnPercent)
+                ).apply(inst, Data::new));
     }
 }

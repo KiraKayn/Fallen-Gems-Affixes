@@ -48,7 +48,7 @@
         },
         "cooldown": 300
       },
-      "apotheosis:ancient": {
+      "ancientreforging:ancient": {
         "level": {
           "min": 6,
           "max": 10
@@ -56,7 +56,7 @@
         "cooldown": 150
       }
     },
-    "types": [],
+    "categories": [],
     "con_cat": [
       {
         "modid": "irons_apothic",

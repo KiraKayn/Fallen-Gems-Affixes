@@ -29,16 +29,16 @@ public class SpellbladeAffix extends Affix {
             .group(
                     affixDef(),
                     LootRarity.mapCodec(StepFunction.CODEC).fieldOf("values").forGetter(a -> a.values),
-                    LootCategory.SET_CODEC.fieldOf("types").forGetter(a -> a.types))
+                    LootCategory.SET_CODEC.fieldOf("categories").forGetter(a -> a.categories))
             .apply(inst, SpellbladeAffix::new));
 
     protected final Map<LootRarity, StepFunction> values;
-    protected final Set<LootCategory> types;
+    protected final Set<LootCategory> categories;
 
-    public SpellbladeAffix(AffixDefinition def, Map<LootRarity, StepFunction> values, Set<LootCategory> types) {
+    public SpellbladeAffix(AffixDefinition def, Map<LootRarity, StepFunction> values, Set<LootCategory> categories) {
         super(def);
         this.values = values;
-        this.types  = types;
+        this.categories  = categories;
     }
 
     @Override
@@ -72,7 +72,7 @@ public class SpellbladeAffix extends Affix {
     @Override
     public boolean canApplyTo(ItemStack stack, LootCategory cat, LootRarity rarity) {
         if (cat.isNone()) return false;
-        return (types.isEmpty() || types.contains(cat)) && values.containsKey(rarity);
+        return (categories.isEmpty() || categories.contains(cat)) && values.containsKey(rarity);
     }
 
     @Override

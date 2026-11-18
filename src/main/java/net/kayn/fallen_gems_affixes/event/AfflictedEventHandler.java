@@ -1,7 +1,7 @@
 package net.kayn.fallen_gems_affixes.event;
 
 import dev.shadowsoffire.apotheosis.affix.AffixHelper;
-import net.kayn.fallen_gems_affixes.adventure.affix.AfflictedAffix;
+import net.kayn.fallen_gems_affixes.adventure.affix.special.AfflictedAffix;
 // import net.kayn.fallen_gems_affixes.adventure.entity.EntityAffixHelper;   // TODO
 // import net.kayn.fallen_gems_affixes.adventure.entity.EntityAffixInstance; // TODO
 import net.minecraft.world.effect.MobEffectCategory;

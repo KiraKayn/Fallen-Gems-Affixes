@@ -3,6 +3,7 @@ package net.kayn.fallen_gems_affixes;
 import dev.shadowsoffire.apothic_attributes.api.ALObjects;
 import dev.shadowsoffire.apothic_attributes.compat.CurioEquipmentSlot;
 import net.kayn.fallen_gems_affixes.adventure.affix.AdaptiveSpellPowerAffix;
+import net.kayn.fallen_gems_affixes.adventure.boss.UniversalBossLoader;
 import net.kayn.fallen_gems_affixes.attachment.permanent_effect_v2.PermanentEffectCapability;
 import net.kayn.fallen_gems_affixes.attachment.permanent_effect_v2.PermanentEffectCommands;
 import net.kayn.fallen_gems_affixes.attributes.AAAttributes;
@@ -30,6 +31,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import org.apache.logging.log4j.LogManager;
@@ -53,6 +55,7 @@ public class FallenGemsAffixes {
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(this::registerCapabilities);
         NeoForge.EVENT_BUS.addListener(this::registerCommands);
+        NeoForge.EVENT_BUS.addListener(this::registerReloadListener);
         modEventBus.addListener(this::registerPackets);
         modEventBus.addListener(this::postRegister);
         modEventBus.addListener(InitNewCodecs::init);
@@ -100,6 +103,10 @@ public class FallenGemsAffixes {
 
         event.registrar(ClientlikeClearPermanentEffectPacket.version)
                 .playToClient(ClientlikeClearPermanentEffectPacket.TYPE, ClientlikeClearPermanentEffectPacket.STREAM_CODEC, ClientlikeClearPermanentEffectPacket::handleClient);
+    }
+
+    private void registerReloadListener(AddReloadListenerEvent event) {
+        event.addListener(UniversalBossLoader.INSTANCE);
     }
 
     private void registerCommands(RegisterCommandsEvent event) {

@@ -1,4 +1,4 @@
-package net.kayn.fallen_gems_affixes.adventure.affix;
+package net.kayn.fallen_gems_affixes.adventure.affix.special;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -9,6 +9,7 @@ import dev.shadowsoffire.apotheosis.affix.AffixInstance;
 import dev.shadowsoffire.apotheosis.loot.LootCategory;
 import dev.shadowsoffire.apotheosis.loot.LootRarity;
 import dev.shadowsoffire.placebo.util.StepFunction;
+import net.kayn.fallen_gems_affixes.adventure.entity.EntityAffixBehavior;
 import net.kayn.fallen_gems_affixes.util.DelayedTaskScheduler;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
@@ -29,7 +30,7 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import java.util.Map;
 import java.util.Set;
 
-public class FortifyAffix extends Affix /* implements EntityAffixBehavior */ {
+public class FortifyAffix extends Affix implements EntityAffixBehavior {
 
     public static final ResourceLocation FORTIFY_ID =
             ResourceLocation.fromNamespaceAndPath("fallen_gems_affixes", "fortify_armor");
@@ -43,16 +44,16 @@ public class FortifyAffix extends Affix /* implements EntityAffixBehavior */ {
             .group(
                     affixDef(),
                     LootRarity.mapCodec(StepFunction.CODEC).fieldOf("values").forGetter(a -> a.values),
-                    LootCategory.SET_CODEC.fieldOf("types").forGetter(a -> a.types))
+                    LootCategory.SET_CODEC.fieldOf("categories").forGetter(a -> a.categories))
             .apply(inst, FortifyAffix::new));
 
     protected final Map<LootRarity, StepFunction> values;
-    protected final Set<LootCategory>             types;
+    protected final Set<LootCategory>             categories;
 
-    public FortifyAffix(AffixDefinition def, Map<LootRarity, StepFunction> values, Set<LootCategory> types) {
+    public FortifyAffix(AffixDefinition def, Map<LootRarity, StepFunction> values, Set<LootCategory> categories) {
         super(def);
         this.values = values;
-        this.types  = types;
+        this.categories  = categories;
     }
 
     @SubscribeEvent
@@ -106,33 +107,29 @@ public class FortifyAffix extends Affix /* implements EntityAffixBehavior */ {
         return total;
     }
 
-    // TODO: re-enable when EntityAffixBehavior is ported
-    // @Override
-    // public void tickEntityAffix(LivingEntity entity, LootRarity rarity, float level) {
-    //     Vec3 lastPos = entity.position();
-    //     DelayedTaskScheduler.schedule(entity.level(), 1, () -> {
-    //         if (!entity.isAlive()) return;
-    //         AttributeInstance armorAttr = entity.getAttribute(Attributes.ARMOR);
-    //         if (armorAttr == null) return;
-    //         armorAttr.removeModifier(ENTITY_FORTIFY_ID);
-    //         float bonus = values.get(rarity).get(level);
-    //         if (bonus <= 0f) return;
-    //         if (entity.position().distanceToSqr(lastPos) < 0.001) {
-    //             double base = armorAttr.getValue();
-    //             armorAttr.addTransientModifier(new AttributeModifier(
-    //                     ENTITY_FORTIFY_ID, base * bonus,
-    //                     AttributeModifier.Operation.ADD_VALUE));
-    //         }
-    //     });
-    // }
-    //
-    // @Override
-    // public int tickInterval() { return 5; }
+     @Override
+     public void tickEntityAffix(LivingEntity entity, LootRarity rarity, float level) {
+         Vec3 lastPos = entity.position();
+         DelayedTaskScheduler.schedule(entity.level(), 1, () -> {
+             if (!entity.isAlive()) return;
+             AttributeInstance armorAttr = entity.getAttribute(Attributes.ARMOR);
+             if (armorAttr == null) return;
+             armorAttr.removeModifier(ENTITY_FORTIFY_ID);
+             float bonus = values.get(rarity).get(level);
+             if (bonus <= 0f) return;
+             if (entity.position().distanceToSqr(lastPos) < 0.001) {
+                 double base = armorAttr.getValue();
+                 armorAttr.addTransientModifier(new AttributeModifier(
+                         ENTITY_FORTIFY_ID, base * bonus,
+                         AttributeModifier.Operation.ADD_VALUE));
+             }
+         });
+     }
 
     @Override
     public boolean canApplyTo(ItemStack stack, LootCategory cat, LootRarity rarity) {
         if (cat.isNone()) return false;
-        return (types.isEmpty() || types.contains(cat)) && values.containsKey(rarity);
+        return (categories.isEmpty() || categories.contains(cat)) && values.containsKey(rarity);
     }
 
     @Override

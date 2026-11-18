@@ -29,21 +29,21 @@ public class ManaShieldAffix extends Affix {
                     affixDef(),
                     LootRarity.mapCodec(StepFunction.CODEC).fieldOf("values").forGetter(a -> a.values),
                     Codec.FLOAT.fieldOf("mana_threshold").forGetter(a -> a.manaThreshold),
-                    LootCategory.SET_CODEC.fieldOf("types").forGetter(a -> a.types))
+                    LootCategory.SET_CODEC.fieldOf("categories").forGetter(a -> a.categories))
             .apply(inst, ManaShieldAffix::new));
 
     protected final Map<LootRarity, StepFunction> values;
     protected final float manaThreshold;
-    protected final Set<LootCategory> types;
+    protected final Set<LootCategory> categories;
 
     public ManaShieldAffix(AffixDefinition def,
                            Map<LootRarity, StepFunction> values,
                            float manaThreshold,
-                           Set<LootCategory> types) {
+                           Set<LootCategory> categories) {
         super(def);
         this.values        = values;
         this.manaThreshold = manaThreshold;
-        this.types         = types;
+        this.categories         = categories;
     }
 
     @Override
@@ -64,7 +64,7 @@ public class ManaShieldAffix extends Affix {
     @Override
     public boolean canApplyTo(ItemStack stack, LootCategory cat, LootRarity rarity) {
         if (cat.isNone()) return false;
-        return (types.isEmpty() || types.contains(cat)) && values.containsKey(rarity);
+        return (categories.isEmpty() || categories.contains(cat)) && values.containsKey(rarity);
     }
 
     @Override

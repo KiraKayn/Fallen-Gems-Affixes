@@ -34,7 +34,7 @@ public class SpellEffectAffix extends Affix {
                     SpellEffectAffix.Target.CODEC.fieldOf("target").forGetter(a -> a.target),
                     LootRarity.mapCodec(SpellEffectAffix.EffectData.CODEC).fieldOf("values").forGetter(a -> a.values),
                     Codec.INT.optionalFieldOf("cooldown", 0).forGetter(a -> a.cooldown),
-                    LootCategory.SET_CODEC.fieldOf("types").forGetter(a -> a.types),
+                    LootCategory.SET_CODEC.fieldOf("categories").forGetter(a -> a.categories),
                     Codec.BOOL.optionalFieldOf("stack_on_reapply", false).forGetter(a -> a.stackOnReapply),
                     Codec.intRange(1, 255).optionalFieldOf("stacking_limit", 255).forGetter(a -> a.stackingLimit))
             .apply(inst, SpellEffectAffix::new));
@@ -43,18 +43,18 @@ public class SpellEffectAffix extends Affix {
     protected final Holder<MobEffect> effect;
     public final Target target;
     protected final Map<LootRarity, EffectData> values;
-    protected final Set<LootCategory> types;
+    protected final Set<LootCategory> categories;
     protected final int stackingLimit;
     protected final boolean stackOnReapply;
 
     public SpellEffectAffix(AffixDefinition def, Holder<MobEffect> effect, Target target, Map<LootRarity, EffectData> values,
-                            int cooldown, Set<LootCategory> types, boolean stackOnReapply, int stackingLimit) {
+                            int cooldown, Set<LootCategory> categories, boolean stackOnReapply, int stackingLimit) {
         super(def);
         this.effect = effect;
         this.target = target;
         this.values = values;
         this.cooldown = cooldown;
-        this.types = types;
+        this.categories = categories;
         this.stackOnReapply = stackOnReapply;
         this.stackingLimit = stackingLimit;
     }
@@ -112,7 +112,7 @@ public class SpellEffectAffix extends Affix {
 
     @Override
     public boolean canApplyTo(ItemStack itemStack, LootCategory lootCategory, LootRarity lootRarity) {
-        return (this.types.isEmpty() || this.types.contains(lootCategory)) && this.values.containsKey(lootRarity);
+        return (this.categories.isEmpty() || this.categories.contains(lootCategory)) && this.values.containsKey(lootRarity);
     }
 
     @Override

@@ -44,7 +44,7 @@
         },
         "cooldown": 200
       },
-      "apotheosis:ancient": {
+      "ancientreforging:ancient": {
         "level": {
           "min": 3,
           "max": 5
@@ -52,7 +52,7 @@
         "cooldown": 100
       }
     },
-    "types": [
+    "categories": [
       "apotheosis:trident",
       "apotheosis:melee_weapon"
     ],

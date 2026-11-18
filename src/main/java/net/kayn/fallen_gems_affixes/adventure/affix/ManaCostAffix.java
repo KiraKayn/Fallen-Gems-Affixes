@@ -22,16 +22,16 @@ public class ManaCostAffix extends Affix {
             inst.group(
                     affixDef(),
                     LootRarity.mapCodec(StepFunction.CODEC).fieldOf("values").forGetter(a -> a.values),
-                    LootCategory.SET_CODEC.fieldOf("types").forGetter(a -> a.types)
+                    LootCategory.SET_CODEC.fieldOf("categories").forGetter(a -> a.categories)
             ).apply(inst, ManaCostAffix::new));
 
     protected final Map<LootRarity, StepFunction> values;
-    protected final Set<LootCategory> types;
+    protected final Set<LootCategory> categories;
 
-    public ManaCostAffix(AffixDefinition def, Map<LootRarity, StepFunction> values, Set<LootCategory> types) {
+    public ManaCostAffix(AffixDefinition def, Map<LootRarity, StepFunction> values, Set<LootCategory> categories) {
         super(def);
         this.values = values;
-        this.types  = types;
+        this.categories  = categories;
     }
 
     @Override
@@ -42,7 +42,7 @@ public class ManaCostAffix extends Affix {
     @Override
     public boolean canApplyTo(ItemStack stack, LootCategory cat, LootRarity rarity) {
         if (!this.values.containsKey(rarity)) return false;
-        return this.types.isEmpty() || this.types.contains(cat);
+        return this.categories.isEmpty() || this.categories.contains(cat);
     }
 
     @Override

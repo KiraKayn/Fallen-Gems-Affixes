@@ -1,4 +1,4 @@
-package net.kayn.fallen_gems_affixes.adventure.affix;
+package net.kayn.fallen_gems_affixes.adventure.affix.special;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -7,6 +7,7 @@ import dev.shadowsoffire.apotheosis.affix.AffixDefinition;
 import dev.shadowsoffire.apotheosis.affix.AffixInstance;
 import dev.shadowsoffire.apotheosis.loot.LootCategory;
 import dev.shadowsoffire.apotheosis.loot.LootRarity;
+import net.kayn.fallen_gems_affixes.adventure.entity.EntityAffixBehavior;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -22,34 +23,24 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-public class AdaptiveAffix extends Affix {
+public class AdaptiveAffix extends Affix implements EntityAffixBehavior {
 
     public static final Codec<AdaptiveAffix> CODEC = RecordCodecBuilder.create(inst -> inst
             .group(
                     affixDef(),
-                    LootRarity.mapCodec(Codec.FLOAT).fieldOf("reduction_per_hit").forGetter(a -> a.reductionPerHit),
-                    LootRarity.mapCodec(Codec.FLOAT).fieldOf("max_reduction").forGetter(a -> a.maxReduction),
-                    LootRarity.mapCodec(Codec.INT).fieldOf("duration_ticks").forGetter(a -> a.durationTicks),
-                    LootCategory.SET_CODEC.fieldOf("types").forGetter(a -> a.types))
+                    LootRarity.mapCodec(Data.CODEC).fieldOf("values").forGetter(a -> a.values),
+                    LootCategory.SET_CODEC.fieldOf("categories").forGetter(a -> a.categories))
             .apply(inst, AdaptiveAffix::new));
 
-    protected final Map<LootRarity, Float> reductionPerHit;
-    protected final Map<LootRarity, Float> maxReduction;
-    protected final Map<LootRarity, Integer> durationTicks;
-    protected final Set<LootCategory> types;
+    protected final Map<LootRarity, Data> values;
+    protected final Set<LootCategory> categories;
 
     private static final Map<UUID, Map<ResourceLocation, float[]>> STATES = new HashMap<>();
 
-    public AdaptiveAffix(AffixDefinition def,
-                         Map<LootRarity, Float> reductionPerHit,
-                         Map<LootRarity, Float> maxReduction,
-                         Map<LootRarity, Integer> durationTicks,
-                         Set<LootCategory> types) {
+    public AdaptiveAffix(AffixDefinition def, Map<LootRarity, Data> values, Set<LootCategory> categories) {
         super(def);
-        this.reductionPerHit = reductionPerHit;
-        this.maxReduction    = maxReduction;
-        this.durationTicks   = durationTicks;
-        this.types           = types;
+        this.values = values;
+        this.categories = categories;
     }
 
     @Override
@@ -62,9 +53,10 @@ public class AdaptiveAffix extends Affix {
         LootRarity rarity = inst.getRarity();
         UUID playerId = ent.getUUID();
         long gameTime = ent.level().getGameTime();
-        float perHit  = reductionPerHit.getOrDefault(rarity, 0.03f);
-        float max     = maxReduction.getOrDefault(rarity, 0.25f);
-        int duration  = durationTicks.getOrDefault(rarity, 100);
+        Data data = values.get(rarity);
+        float perHit  = data.reductionPerHit;
+        float max     = data.maxReduction;
+        int duration  = data.durationTicks;
 
         Map<ResourceLocation, float[]> playerState = STATES.computeIfAbsent(playerId, k -> new HashMap<>());
         float[] entry = playerState.get(damageTypeId);
@@ -87,15 +79,16 @@ public class AdaptiveAffix extends Affix {
     @Override
     public boolean canApplyTo(ItemStack stack, LootCategory cat, LootRarity rarity) {
         if (cat.isNone()) return false;
-        return (types.isEmpty() || types.contains(cat)) && reductionPerHit.containsKey(rarity);
+        return (categories.isEmpty() || categories.contains(cat)) && values.containsKey(rarity);
     }
 
     @Override
     public MutableComponent getDescription(AffixInstance inst, AttributeTooltipContext ctx) {
         LootRarity rarity = inst.getRarity();
-        float perHit   = reductionPerHit.getOrDefault(rarity, 0.03f);
-        float max      = maxReduction.getOrDefault(rarity, 0.25f);
-        float duration = durationTicks.getOrDefault(rarity, 100) / 20f;
+        Data data = values.getOrDefault(rarity, Data.DEFAULT);
+        float perHit  = data.reductionPerHit;
+        float max     = data.maxReduction;
+        int duration  = data.durationTicks;
         return Component.translatable(
                 "affix.fallen_gems_affixes.adaptive.desc",
                 Affix.fmt(perHit * 100f),
@@ -107,5 +100,15 @@ public class AdaptiveAffix extends Affix {
     @Override
     public Codec<? extends Affix> getCodec() {
         return CODEC;
+    }
+
+    public record Data(float reductionPerHit, float maxReduction, int durationTicks) {
+        public static final Data DEFAULT = new Data(0.03f, 0.25f, 100);
+        public static Codec<Data> CODEC = RecordCodecBuilder.create(inst ->
+                inst.group(
+                        Codec.FLOAT.fieldOf("reduction_per_hit").forGetter(a -> a.reductionPerHit),
+                        Codec.FLOAT.fieldOf("max_reduction").forGetter(a -> a.maxReduction),
+                        Codec.INT.fieldOf("duration_ticks").forGetter(a -> a.durationTicks)
+                ).apply(inst, Data::new));
     }
 }

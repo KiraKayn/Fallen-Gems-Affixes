@@ -33,19 +33,19 @@ public class MomentumAffix extends Affix {
                     affixDef(),
                     Codec.FLOAT.fieldOf("max_distance").forGetter(a -> a.maxDistance),
                     LootRarity.mapCodec(StepFunction.CODEC).fieldOf("values").forGetter(a -> a.values),
-                    LootCategory.SET_CODEC.fieldOf("types").forGetter(a -> a.types)
+                    LootCategory.SET_CODEC.fieldOf("categories").forGetter(a -> a.categories)
             ).apply(inst, MomentumAffix::new));
 
     protected final float maxDistance;
     protected final Map<LootRarity, StepFunction> values;
-    protected final Set<LootCategory> types;
+    protected final Set<LootCategory> categories;
 
     public MomentumAffix(AffixDefinition def, float maxDistance,
-                         Map<LootRarity, StepFunction> values, Set<LootCategory> types) {
+                         Map<LootRarity, StepFunction> values, Set<LootCategory> categories) {
         super(def);
         this.maxDistance = maxDistance;
         this.values      = values;
-        this.types       = types;
+        this.categories       = categories;
     }
 
     @Override
@@ -54,7 +54,7 @@ public class MomentumAffix extends Affix {
     @Override
     public boolean canApplyTo(ItemStack stack, LootCategory cat, LootRarity rarity) {
         if (!this.values.containsKey(rarity)) return false;
-        return this.types.isEmpty() || this.types.contains(cat);
+        return this.categories.isEmpty() || this.categories.contains(cat);
     }
 
     @Override

@@ -26,9 +26,9 @@
     "values": {
       "apotheosis:epic": true,
       "apotheosis:mythic": true,
-      "apotheosis:ancient": true
+      "ancientreforging:ancient": true
     },
-    "types": [],
+    "categories": [],
     "con_cat": [
       {
         "modid": "irons_apothic",

@@ -5,6 +5,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.Dynamic;
 import com.mojang.serialization.DynamicOps;
+import dev.shadowsoffire.apotheosis.Apotheosis;
 import dev.shadowsoffire.apotheosis.affix.Affix;
 import dev.shadowsoffire.apotheosis.affix.AffixRegistry;
 import dev.shadowsoffire.apotheosis.socket.gem.bonus.GemBonus;
@@ -15,6 +16,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
+import net.neoforged.fml.ModList;
 
 import java.util.*;
 import java.util.function.Function;
@@ -86,64 +88,78 @@ public class CodecUtil {
                 return DataResult.error(() -> "Missing 'affix' field");
             }
             Dynamic<T> affix = affixOpt.get();
+            Optional<String> defaultAffixTypeOpt = affix.get("type").asString().result();
+            if (defaultAffixTypeOpt.isEmpty()) {
+                return DataResult.error(() -> "Can't find valid affix type, no default type provided");
+            }
+            String defaultAffixType = defaultAffixTypeOpt.get();
+            Optional<Dynamic<T>> valuesOpt = affix.get("values").result();
+            if (valuesOpt.isEmpty()) {
+                return DataResult.error(() -> "Missing 'values' field");
+            }
+            Map<Dynamic<T>, Dynamic<T>> unmodifiableValues = valuesOpt.get().asMap(Function.identity(), Function.identity());
+            Map<Dynamic<T>, Dynamic<T>> tempValues = new HashMap<>(unmodifiableValues);
+            tempValues.entrySet().removeIf(e -> {
+                String key = e.getKey().asString("");
+                if (key.isEmpty()) return false;
+                ResourceLocation loc = ResourceLocation.parse(key);
+                String modid = loc.getNamespace();
+                if (modid.equals(Apotheosis.MODID)) return false;
+                if (!ModList.get().isLoaded(modid)) return true;
+                return false;
+            });
+            affix = affix.set("values", affix.createMap(tempValues));
+            dyn = dyn.set("affix", affix.set("values", affix.createMap(tempValues)));
+
             Optional<Dynamic<T>> conCatOpt = affix.get("con_cat").result();
             if (!conCatOpt.isEmpty()) {
                 Optional<Pair<Set<ConditionalLootCategory>, T>> conCats = ConditionalLootCategory.SET_CODEC.decode(conCatOpt.get()).result();
                 if (conCats.isEmpty()) {
                     return DataResult.error(() -> "Can't parse conditional loot category");
                 }
-                Optional<Dynamic<T>> unmodifiedTypesOpt = affix.get("types").result();
-                if (unmodifiedTypesOpt.isEmpty()) {
-                    return DataResult.error(() -> "Missing 'types' field");
+                String categoryName = "categories";
+                Optional<Dynamic<T>> unmodifiableTypesOpt = affix.get("categories").result();
+                if (unmodifiableTypesOpt.isEmpty()) {
+                    unmodifiableTypesOpt = affix.get("types").result();
+                    if (unmodifiableTypesOpt.isEmpty()) {
+                        return DataResult.error(() -> "Missing 'categories'/'types' field");
+                    }
+                    categoryName = "types";
                 }
-                Dynamic<T> unmodifiedTypes = unmodifiedTypesOpt.get();
-                List<Dynamic<T>> tempList = new ArrayList<>(unmodifiedTypes.asList(Function.identity()));
+                Dynamic<T> unmodifiableTypes = unmodifiableTypesOpt.get();
+                List<Dynamic<T>> tempList = new ArrayList<>(unmodifiableTypes.asList(Function.identity()));
                 for (ConditionalLootCategory conCat : conCats.get().getFirst()) {
                     if (conCat.test()) {
-                        tempList.add(unmodifiedTypes.createString(conCat.cat()));
+                        tempList.add(unmodifiableTypes.createString(conCat.cat()));
                     }
                 }
-                dyn = dyn.set("affix", affix.set("types", unmodifiedTypes.createList(tempList.stream())));
+                affix = affix.set(categoryName, unmodifiableTypes.createList(tempList.stream()));
+                dyn = dyn.set("affix", affix);
             }
-            affixOpt = dyn.get("affix").result();
-            if (affixOpt.isEmpty()) {
-                return DataResult.error(() -> "Missing 'affix' field");
-            }
-            affix = affixOpt.get();
 
-            Optional<String> defaultAffixTypeOpt = affix.get("type").asString().result();
-            if (defaultAffixTypeOpt.isEmpty()) {
-                return DataResult.error(() -> "Can't find valid affix type, no default type provided");
-            }
-            Codec<? extends Affix> defaultCodec = (Codec<? extends Affix>) ((DynamicRegistryAccessor) AffixRegistry.INSTANCE).getCodecs().getValue(ResourceLocation.tryParse(defaultAffixTypeOpt.get()));
-
+            Codec<? extends Affix> actualCodec = (Codec<? extends Affix>) ((DynamicRegistryAccessor) AffixRegistry.INSTANCE).getCodecs().getValue(ResourceLocation.tryParse(defaultAffixType));
             Optional<Dynamic<T>> conTypeOpt = dyn.get("con_type").result();
-            if (conTypeOpt.isEmpty()) {
-                return DataResult.error(() -> "Missing 'con_type' field");
-            }
+            String realType = defaultAffixType;
+            if (!conTypeOpt.isEmpty()) {
 
-            Optional<Pair<Set<ConditionalType>, T>> conAffixesOpt = ConditionalType.SET_CODEC.decode(conTypeOpt.get()).result();
-            if (conAffixesOpt.isEmpty()) {
-                return DataResult.error(() -> "Can't decode conditional bonus");
-            }
-            Set<ConditionalType> conTypes = conAffixesOpt.get().getFirst();
-
-            String realType = "";
-            for (ConditionalType conType : conTypes) {
-                if (conType.test()) {
-                    realType = conType.type();
+                Optional<Pair<Set<ConditionalType>, T>> conAffixesOpt = ConditionalType.SET_CODEC.decode(conTypeOpt.get()).result();
+                if (conAffixesOpt.isEmpty()) {
+                    return DataResult.error(() -> "Can't decode conditional bonus");
                 }
+                Set<ConditionalType> conTypes = conAffixesOpt.get().getFirst();
+
+
+                for (ConditionalType conType : conTypes) {
+                    if (conType.test()) {
+                        realType = conType.type();
+                    }
+                }
+
+                actualCodec = (Codec<? extends Affix>) ((DynamicRegistryAccessor) AffixRegistry.INSTANCE).getCodecs().getValue(ResourceLocation.tryParse(realType));
             }
 
-            Codec<? extends Affix> actualCodec = (Codec<? extends Affix>) ((DynamicRegistryAccessor) AffixRegistry.INSTANCE).getCodecs().getValue(ResourceLocation.tryParse(realType));
-            if (defaultCodec == null) {
-                final String finalDefaultType = defaultAffixTypeOpt.get();
-                return DataResult.error(() -> "Unknown GemBonus type: " + finalDefaultType);
-            }
-            if (Objects.equals(realType, "") || actualCodec == null) {
-                FallenGemsAffixes.LOGGER.warn("Can't find valid bonus type, use default");
-
-                return defaultCodec.decode(affix).map(p -> Pair.of(p.getFirst(), p.getSecond()));
+            if (actualCodec == null) {
+                return DataResult.error(() -> "Unknown GemBonus type: " + defaultAffixType);
             }
             return actualCodec.decode(affix).map(p -> Pair.of(p.getFirst(), p.getSecond()));
         }

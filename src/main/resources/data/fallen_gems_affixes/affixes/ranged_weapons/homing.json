@@ -27,15 +27,14 @@
         "steps": 1,
         "step": 0.0
       },
-      "apotheosis:ancient": {
+      "ancientreforging:ancient": {
         "min": 0.25,
         "steps": 1,
         "step": 0.0
       }
     },
-    "types": [
-      "apotheosis:bow",
-      "apotheosis:crossbow"
+    "categories": [
+      "apotheosis:bow"
     ],
     "con_cat": [
       {

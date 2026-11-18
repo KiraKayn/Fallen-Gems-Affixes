@@ -32,15 +32,10 @@
       "apotheosis:mythic": {
         "level": { "min": 4, "max": 8 },
         "cooldown": 300
-      },
-      "apotheosis:ancient": {
-        "level": { "min": 6, "max": 10 },
-        "cooldown": 150
       }
     },
-    "types": [
-      "apotheosis:bow",
-      "apotheosis:crossbow"
+    "categories": [
+      "apotheosis:bow"
     ],
     "con_cat": [
       {

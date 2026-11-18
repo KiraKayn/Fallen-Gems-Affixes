@@ -49,7 +49,7 @@ public class ChainCastAffix extends Affix {
             Codec.INT.optionalFieldOf("cooldown_between_casts", MIN_DELAY_TICKS).forGetter(a -> a.cooldownBetweenCasts),
             LootRarity.mapCodec(SpellCastAffix.TriggerData.CODEC).fieldOf("values").forGetter(a -> a.values),
             Codec.INT.optionalFieldOf("cooldown", 0).forGetter(a -> a.cooldown),
-            LootCategory.SET_CODEC.fieldOf("types").forGetter(a -> a.types),
+            LootCategory.SET_CODEC.fieldOf("categories").forGetter(a -> a.categories),
             SpellCastAffix.TargetType.CODEC.optionalFieldOf("target").forGetter(a -> a.target)
     ).apply(inst, ChainCastAffix::new));
 
@@ -58,19 +58,19 @@ public class ChainCastAffix extends Affix {
     protected final int cooldownBetweenCasts;
     protected final Map<LootRarity, SpellCastAffix.TriggerData> values;
     protected final int cooldown;
-    protected final Set<LootCategory> types;
+    protected final Set<LootCategory> categories;
     public final Optional<SpellCastAffix.TargetType> target;
 
     public ChainCastAffix(AffixDefinition def, Optional<AbstractSpell> triggerSpell, AbstractSpell spell,
                           int cooldownBetweenCasts, Map<LootRarity, SpellCastAffix.TriggerData> values,
-                          int cooldown, Set<LootCategory> types, Optional<SpellCastAffix.TargetType> target) {
+                          int cooldown, Set<LootCategory> categories, Optional<SpellCastAffix.TargetType> target) {
         super(def);
         this.triggerSpell = triggerSpell;
         this.spell = spell;
         this.cooldownBetweenCasts = cooldownBetweenCasts;
         this.values = values;
         this.cooldown = cooldown;
-        this.types = types;
+        this.categories = categories;
         this.target = target;
     }
 
@@ -155,7 +155,7 @@ public class ChainCastAffix extends Affix {
 
     @Override
     public boolean canApplyTo(ItemStack stack, LootCategory cat, LootRarity rarity) {
-        return (this.types.isEmpty() || this.types.contains(cat)) && this.values.containsKey(rarity);
+        return (this.categories.isEmpty() || this.categories.contains(cat)) && this.values.containsKey(rarity);
     }
 
     @Override

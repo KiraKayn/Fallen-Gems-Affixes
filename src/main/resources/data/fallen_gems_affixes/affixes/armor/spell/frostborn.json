@@ -5,49 +5,52 @@
       "modid": "irons_spellbooks"
     }
   ],
-  "type": "fallen_gems_affixes:spell_cast",
-  "definition": {
-    "affix_type": "basic_effect",
-    "exclusive_set": [],
-    "weights": {
-      "quality": 0.1,
-      "weight": 25
-    }
-  },
-  "spell": "irons_spellbooks:frostwave",
-  "trigger": "hurt",
-  "target": "TARGET",
-  "values": {
-    "apotheosis:rare": {
-      "level": {
-        "min": 1,
-        "max": 3
-      },
-      "cooldown": 1200
+  "type": "fallen_gems_affixes:con_affix_type",
+  "affix": {
+    "type": "fallen_gems_affixes:spell_cast",
+    "definition": {
+      "affix_type": "basic_effect",
+      "exclusive_set": [],
+      "weights": {
+        "quality": 0.1,
+        "weight": 25
+      }
     },
-    "apotheosis:epic": {
-      "level": {
-        "min": 2,
-        "max": 4
+    "spell": "irons_spellbooks:frostwave",
+    "trigger": "hurt",
+    "target": "TARGET",
+    "values": {
+      "apotheosis:rare": {
+        "level": {
+          "min": 1,
+          "max": 3
+        },
+        "cooldown": 1200
       },
-      "cooldown": 900
+      "apotheosis:epic": {
+        "level": {
+          "min": 2,
+          "max": 4
+        },
+        "cooldown": 900
+      },
+      "apotheosis:mythic": {
+        "level": {
+          "min": 4,
+          "max": 6
+        },
+        "cooldown": 600
+      },
+      "ancientreforging:ancient": {
+        "level": {
+          "min": 6,
+          "max": 8
+        },
+        "cooldown": 300
+      }
     },
-    "apotheosis:mythic": {
-      "level": {
-        "min": 4,
-        "max": 6
-      },
-      "cooldown": 600
-    },
-    "apotheosis:ancient": {
-      "level": {
-        "min": 6,
-        "max": 8
-      },
-      "cooldown": 300
-    }
-  },
-  "types": [
-    "apotheosis:helmet"
-  ]
+    "categories": [
+      "apotheosis:helmet"
+    ]
+  }
 }

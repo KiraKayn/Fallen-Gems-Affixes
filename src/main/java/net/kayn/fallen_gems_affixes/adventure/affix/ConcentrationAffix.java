@@ -23,16 +23,16 @@ public class ConcentrationAffix extends Affix {
             inst.group(
                     affixDef(),
                     LootRarity.mapCodec(Codec.BOOL).fieldOf("values").forGetter(a -> a.values),
-                    LootCategory.SET_CODEC.fieldOf("types").forGetter(a -> a.types)
+                    LootCategory.SET_CODEC.fieldOf("categories").forGetter(a -> a.categories)
             ).apply(inst, ConcentrationAffix::new));
 
     protected final Map<LootRarity, Boolean> values;
-    protected final Set<LootCategory> types;
+    protected final Set<LootCategory> categories;
 
-    public ConcentrationAffix(AffixDefinition def, Map<LootRarity, Boolean> values, Set<LootCategory> types) {
+    public ConcentrationAffix(AffixDefinition def, Map<LootRarity, Boolean> values, Set<LootCategory> categories) {
         super(def);
         this.values = values;
-        this.types = types;
+        this.categories = categories;
     }
 
     public static boolean hasConcentration(Player player) {
@@ -53,7 +53,7 @@ public class ConcentrationAffix extends Affix {
     @Override
     public boolean canApplyTo(ItemStack stack, LootCategory cat, LootRarity rarity) {
         if (!Boolean.TRUE.equals(this.values.get(rarity))) return false;
-        return this.types.isEmpty() || this.types.contains(cat);
+        return this.categories.isEmpty() || this.categories.contains(cat);
     }
 
     @Override

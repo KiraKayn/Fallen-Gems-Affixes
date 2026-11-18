@@ -51,13 +51,13 @@
         "steps": 1,
         "step": 5
       },
-      "apotheosis:ancient": {
+      "ancientreforging:ancient": {
         "min": 75,
         "steps": 1,
         "step": 5
       }
     },
-    "types": [],
+    "categories": [],
     "con_cat": [
       {
         "modid": "irons_apothic",

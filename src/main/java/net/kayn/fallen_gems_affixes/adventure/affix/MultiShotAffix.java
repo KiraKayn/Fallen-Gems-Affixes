@@ -29,7 +29,7 @@ public class MultiShotAffix extends Affix {
             inst.group(
                     affixDef(),
                     LootRarity.mapCodec(StepFunction.CODEC).fieldOf("values").forGetter(a -> a.values),
-                    LootCategory.SET_CODEC.fieldOf("types").forGetter(a -> a.types),
+                    LootCategory.SET_CODEC.fieldOf("categories").forGetter(a -> a.categories),
                     Codec.STRING.listOf()
                             .optionalFieldOf("bypass_iframes_rarities", Collections.emptyList())
                             .forGetter(a -> List.copyOf(a.bypassIframesRarityIds))
@@ -37,16 +37,16 @@ public class MultiShotAffix extends Affix {
                     new MultiShotAffix(def, values, types, new HashSet<>(bypassList))));
 
     protected final Map<LootRarity, StepFunction> values;
-    protected final Set<LootCategory> types;
+    protected final Set<LootCategory> categories;
     protected final Set<String> bypassIframesRarityIds;
 
     public MultiShotAffix(AffixDefinition def,
                           Map<LootRarity, StepFunction> values,
-                          Set<LootCategory> types,
+                          Set<LootCategory> categories,
                           Set<String> bypassIframesRarityIds) {
         super(def);
         this.values                 = values;
-        this.types                  = types;
+        this.categories                  = categories;
         this.bypassIframesRarityIds = bypassIframesRarityIds;
     }
 
@@ -56,7 +56,7 @@ public class MultiShotAffix extends Affix {
     @Override
     public boolean canApplyTo(ItemStack stack, LootCategory cat, LootRarity rarity) {
         if (!this.values.containsKey(rarity)) return false;
-        return this.types.isEmpty() || this.types.contains(cat);
+        return this.categories.isEmpty() || this.categories.contains(cat);
     }
 
     @Override
