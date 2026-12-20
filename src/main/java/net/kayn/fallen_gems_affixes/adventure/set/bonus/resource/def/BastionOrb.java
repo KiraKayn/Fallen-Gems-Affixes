@@ -28,6 +28,7 @@ public class BastionOrb extends BonusResource {
 
     @Override
     public void onRenderClientVisual(ResourceInstance resourceInstance) {
+        super.onRenderClientVisual(resourceInstance);
         int orbs = (int) resourceInstance.current();
         if (orbs <= 0) return;
         Player player = (Player) resourceInstance.getOwner();

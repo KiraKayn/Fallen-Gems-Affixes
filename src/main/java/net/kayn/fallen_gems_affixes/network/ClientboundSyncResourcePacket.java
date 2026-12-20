@@ -64,7 +64,6 @@ public class ClientboundSyncResourcePacket implements CustomPacketPayload  {
             ResourceInstance instance = new ResourceInstance(livingEntity, packet.getResource(), packet.number);
             instance.addExtraMax(packet.extraMax);
             resources.put(packet.getResource(), instance);
-            instance.sendActionBar();
         });
     }
 
