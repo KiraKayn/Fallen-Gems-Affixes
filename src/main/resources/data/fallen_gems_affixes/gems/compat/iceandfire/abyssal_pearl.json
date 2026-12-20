@@ -1,0 +1,82 @@
+{
+  "neoforge:conditions": [{
+    "type": "neoforge:mod_loaded",
+    "modid": "iceandfire"
+  }],
+  "type": "apotheosis:gem",
+  "weights": {
+    "quality": 0,
+    "weight": 1
+  },
+  "dimensions": [
+  ],
+  "unique": true,
+  "min_purity": "cracked",
+  "bonuses": [
+    {
+      "type": "fallen_gems_affixes:con_cat_bonus",
+      "con_cat": [
+        {
+          "modid": "celestisynth",
+          "category": "fallen_gems_affixes:celestial_melee"
+        },
+        {
+          "modid": "celestisynth",
+          "category": "fallen_gems_affixes:celestial_ranged"
+        },
+        {
+          "modid": "irons_spellbooks",
+          "category": "fallen_gems_affixes:staffs"
+        },
+        {
+          "modid": "irons_apothic",
+          "category": "fallen_gems_affixes:staffs",
+          "not_mode": true
+        },
+        {
+          "modid": "irons_apothic",
+          "category": "irons_apothic:staff"
+        }
+      ],
+      "bonus": {
+        "type": "fallen_gems_affixes:wet_damage",
+        "gem_class": {
+          "key": "melee_ranged",
+          "types": [
+            "apotheosis:melee_weapon",
+            "apotheosis:bow",
+            "apotheosis:trident"
+          ]
+        },
+        "values": {
+          "cracked": 0.10,
+          "chipped": 0.15,
+          "flawed": 0.20,
+          "normal": 0.25,
+          "flawless": 0.30,
+          "perfect": 0.40
+        }
+      }
+    },
+    {
+      "type": "fallen_gems_affixes:wet_resistance",
+      "gem_class": {
+        "key": "armor",
+        "types": [
+          "apotheosis:helmet",
+          "apotheosis:chestplate",
+          "apotheosis:leggings",
+          "apotheosis:boots"
+        ]
+      },
+      "values": {
+        "cracked": 0.03,
+        "chipped": 0.05,
+        "flawed": 0.07,
+        "normal": 0.10,
+        "flawless": 0.12,
+        "perfect": 0.15
+      }
+    }
+  ]
+}

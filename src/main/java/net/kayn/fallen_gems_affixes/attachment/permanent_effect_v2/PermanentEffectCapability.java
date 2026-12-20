@@ -7,7 +7,6 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.rtxyd.fallen.lib.runtime.forgemod.addon.minecraft.mob_effect.IEffectHandler;
 
-import java.security.DrbgParameters;
 import java.util.Set;
 
 import static net.kayn.fallen_gems_affixes.Fallen.Capabilities.PE_CAP;
@@ -20,7 +19,7 @@ public class PermanentEffectCapability {
 
     public PermanentEffectCapability(LivingEntity entity) {
         this.entity = entity;
-        this.pEContainer = entity.getData(Fallen.PE_CONTAINER);
+        this.pEContainer = entity.getData(Fallen.AttachmentTypes.PE_CONTAINER);
         this.effectHandler = new PermanentEffectHandler(entity);
     }
 

@@ -3,7 +3,7 @@ package net.kayn.fallen_gems_affixes.mixin.iss;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import io.redspace.ironsspellbooks.api.spells.CastSource;
 import net.kayn.fallen_gems_affixes.adventure.affix.ConcentrationAffix;
-import net.kayn.fallen_gems_affixes.adventure.affix.SpellCastAffix;
+import net.kayn.fallen_gems_affixes.util.SpellCastUtil;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -32,7 +32,7 @@ public class AbstractSpellMixin {
                                            CastSource castSource, boolean triggerCooldown,
                                            String castingEquipmentSlot, CallbackInfoReturnable<Boolean> cir) {
         if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer) {
-            if (SpellCastAffix.isCurrentlyTriggering(player)) {
+            if (SpellCastUtil.isCurrentlyTriggering(player)) {
                 AbstractSpell spell = (AbstractSpell) (Object) this;
 
                 spell.castSpell(level, spellLevel, serverPlayer, castSource, false);

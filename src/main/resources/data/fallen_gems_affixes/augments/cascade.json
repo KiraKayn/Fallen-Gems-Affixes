@@ -1,0 +1,27 @@
+{
+  "augment": "fallen_gems_affixes:cascade",
+  "general": {
+    "texture": "fallen_gems_affixes:textures/item/augments/cascade.png",
+    "categories": [
+      "apotheosis:melee_weapon"
+    ],
+    "con_cat": [
+      {
+        "modid": "irons_spellbooks",
+        "category": "fallen_gems_affixes:staffs"
+      },
+      {
+        "modid": "celestisynth",
+        "category": "fallen_gems_affixes:celestial_melee"
+      },
+      {
+        "modid": "celestisynth",
+        "category": "fallen_gems_affixes:celestial_ranged"
+      }
+    ]
+  },
+  "inner_data": {
+    "chance": 0.35,
+    "damage_bonus": 0.40
+  }
+}

@@ -5,10 +5,23 @@
   "refmap": "fallen_gems_affixes.refmap.json",
   "plugin": "net.kayn.fallen_gems_affixes.MixinConfigPlugin",
   "mixins": [
+    "AdventureEventsMixin",
+    "ApotheosisCritMixin",
+    "AttributeAffixAccessor",
+    "AugmentingMenuMixin",
+    "DynamicHolderAccessor",
+    "DynamicRegistryAccessor",
+    "LivingEntityMixin",
     "LootControllerMixin",
     "LootRarityMixin",
     "PlayerShieldGuardMixin",
+    "RarityRegistryMixin",
+    "SocketHelperMixin",
+    "client.SocketTooltipRendererMixin",
+    "StepFunctionMixin",
+    "TieredAddSocketsRecipeMixin",
     "TrueShotMixin",
+    "UniversalBossGlowMixin",
     "accessor.AbstractArrowAccessor",
     "accessor.DynamicHolderAccessor",
     "accessor.DynamicRegistryAccessor",
@@ -16,6 +29,7 @@
     "accessor.RarityRegistryAccessor"
   ],
   "client": [
+    "client.AugmentingScreenMixin"
   ],
   "minVersion": "0.8"
 }

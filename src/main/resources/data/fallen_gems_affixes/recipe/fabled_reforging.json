@@ -1,0 +1,10 @@
+{
+  "type": "apotheosis:reforging",
+  "material_cost": 5,
+  "rarity": "fallen_gems_affixes:fabled",
+  "sigil_cost": 10,
+  "level_cost": 50,
+  "tables": [
+    "fallen_gems_affixes:fabled_reforging_table"
+  ]
+}

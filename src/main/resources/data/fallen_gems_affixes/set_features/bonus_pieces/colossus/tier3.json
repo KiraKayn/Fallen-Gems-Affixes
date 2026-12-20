@@ -1,0 +1,8 @@
+{
+  "type": "fallen_gems_affixes:colossus_tier3",
+  "resonance_heal_fraction": 0.02,
+  "resonance_attackspeed_boost": 0.25,
+  "resonance_attackspeed_durationticks": 60,
+  "resonance_cooldown_reduction_ticks": 10,
+  "resonance_apoth_cooldown_reduction_fraction": 0.5
+}

@@ -2,9 +2,11 @@ package net.kayn.fallen_gems_affixes.adventure.entity.affix.special;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.kayn.fallen_gems_affixes.adventure.entity.EntityAffixInstance;
 import net.kayn.fallen_gems_affixes.adventure.entity.affix.EntityAffix;
 import net.kayn.fallen_gems_affixes.adventure.entity.affix.ScaledValue;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
@@ -28,11 +30,13 @@ public class ShadowStepAffix extends EntityAffix {
     }
 
     @Override
-    public void doPostHurtE(LivingEntity entity, Entity attacker, float level) {
-        if (attacker == null) return;
+    public void doPostHurtE(EntityAffixInstance inst, DamageSource source) {
+        if (source.getEntity() == null) return;
+        Entity attacker = source.getEntity();
+        LivingEntity entity = inst.entity();
         long now = entity.level().getGameTime();
         if (entity.getPersistentData().getLong(CD_KEY) > now) return;
-        if (entity.getRandom().nextFloat() >= chance.get(level)) return;
+        if (entity.getRandom().nextFloat() >= chance.get(inst.level())) return;
 
         // Teleport to directly behind the attacker relative to their facing
         Vec3 look    = attacker.getLookAngle();

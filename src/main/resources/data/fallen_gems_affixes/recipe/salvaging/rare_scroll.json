@@ -1,0 +1,15 @@
+{
+  "type": "apotheosis:salvaging",
+  "input": {
+    "type": "fallen_gems_affixes:affix_scroll",
+    "rarity": "apotheosis:rare"
+  },
+  "outputs": [{
+    "min_count": 1,
+    "max_count": 2,
+    "stack": {
+      "count": 1,
+      "id": "apotheosis:luminous_crystal_shard"
+    }
+  }]
+}

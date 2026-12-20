@@ -6,7 +6,6 @@ import dev.shadowsoffire.apotheosis.socket.gem.GemClass;
 import dev.shadowsoffire.apotheosis.socket.gem.GemView;
 import dev.shadowsoffire.apotheosis.socket.gem.Purity;
 import dev.shadowsoffire.apotheosis.socket.gem.bonus.GemBonus;
-import dev.shadowsoffire.placebo.util.StepFunction;
 import io.redspace.ironsspellbooks.api.registry.SchoolRegistry;
 import io.redspace.ironsspellbooks.api.spells.SchoolType;
 import net.minecraft.ChatFormatting;
@@ -19,15 +18,20 @@ import java.util.Map;
 
 public class SpellEchoBonus extends GemBonus {
 
-    public static final Codec<SpellEchoBonus> CODEC = RecordCodecBuilder.create(inst -> inst.group(gemClass(), ResourceLocation.CODEC.fieldOf("school").forGetter(b -> b.schoolId), Purity.mapCodec(Codec.INT).fieldOf("delay_ticks").forGetter(b -> b.delayTicks)).apply(inst, SpellEchoBonus::new));
+    public static final Codec<SpellEchoBonus> CODEC = RecordCodecBuilder.create(inst ->
+            inst.group(
+                    gemClass(),
+                    ResourceLocation.CODEC.fieldOf("school").forGetter(b -> b.schoolId),
+                    Purity.mapCodec(SpellEchoData.CODEC).fieldOf("values").forGetter(b -> b.values)
+            ).apply(inst, SpellEchoBonus::new));
 
     private final ResourceLocation schoolId;
-    private final Map<Purity, Integer> delayTicks;
+    private final Map<Purity, SpellEchoData> values;
 
-    public SpellEchoBonus(GemClass gemClass, ResourceLocation schoolId, Map<Purity, Integer> delayTicks) {
+    public SpellEchoBonus(GemClass gemClass, ResourceLocation schoolId, Map<Purity, SpellEchoData> values) {
         super(gemClass);
         this.schoolId = schoolId;
-        this.delayTicks = delayTicks;
+        this.values = values;
     }
 
     public ResourceLocation getSchoolId() {
@@ -38,15 +42,16 @@ public class SpellEchoBonus extends GemBonus {
         return SchoolRegistry.REGISTRY.get(schoolId);
     }
 
-    public int getDelayTicks(Purity purity) {
-        return delayTicks.get(purity);
+    public SpellEchoData getData(Purity purity) {
+        return values.get(purity);
     }
 
     @Override
     public Component getSocketBonusTooltip(GemView inst, AttributeTooltipContext ctx) {
         SchoolType school = getSchool();
-        int ticks = getDelayTicks(inst.purity());
-        float seconds = ticks / 20f;
+        SpellEchoData data = getData(inst.purity());
+        if (data == null) return Component.empty();
+        float seconds = data.delayTicks / 20f;
 
         String timeStr = seconds == (int) seconds ? String.valueOf((int) seconds) + "s" : String.format(Locale.ROOT, "%.1fs", seconds);
         Component schoolName = school != null ? school.getDisplayName().copy().withStyle(school.getDisplayName().getStyle()) : Component.literal(schoolId.getPath()).withStyle(ChatFormatting.YELLOW);
@@ -54,9 +59,15 @@ public class SpellEchoBonus extends GemBonus {
         return Component.translatable("bonus.fallen_gems_affixes.spell_echo.desc", schoolName, timeComp).withStyle(ChatFormatting.YELLOW);
     }
 
+    public record SpellEchoData(int delayTicks) {
+        public static final Codec<SpellEchoData> CODEC = RecordCodecBuilder.create(inst -> inst.group(
+                Codec.INT.fieldOf("delay_ticks").forGetter(a -> a.delayTicks)
+        ).apply(inst, SpellEchoData::new));
+    }
+
     @Override
     public boolean supports(Purity rarity) {
-        return delayTicks.containsKey(rarity);
+        return values.containsKey(rarity);
     }
 
     @Override

@@ -17,7 +17,7 @@
       }
     },
     "attribute": "apothic_attributes:crit_damage",
-    "operation": "ADD_VALUE",
+    "operation": "add_value",
     "values": {
       "apotheosis:common": {
         "min": 0.10,

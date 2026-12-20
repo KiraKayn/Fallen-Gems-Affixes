@@ -1,0 +1,291 @@
+{
+  "type": "fallen_gems_affixes:universal_boss_config",
+  "tier_chances": {
+    "apotheosis:common":   0.06,
+    "apotheosis:uncommon": 0.05,
+    "apotheosis:rare":     0.04,
+    "apotheosis:epic":     0.03,
+    "apotheosis:mythic":   0.02,
+    "ancientreforging:ancient":  0.01,
+    "fallen_gems_affixes:fabled":   0.005
+  },
+  "gear_bonus": {
+    "apotheosis:common":   0.002,
+    "apotheosis:uncommon": 0.003,
+    "apotheosis:rare":     0.005,
+    "apotheosis:epic":     0.008,
+    "apotheosis:mythic":   0.012,
+    "ancientreforging:ancient":  0.018,
+    "fallen_gems_affixes:fabled":   0.02
+  },
+  "blacklist": [
+    "minecraft:villager",
+    "minecraft:wandering_trader",
+    "minecraft:armor_stand"
+  ],
+  "dimension_rarities": {
+    "minecraft:overworld": ["apotheosis:common", "apotheosis:uncommon", "apotheosis:rare"],
+    "minecraft:the_nether": ["apotheosis:rare", "apotheosis:epic"],
+    "minecraft:the_end": ["apotheosis:epic", "apotheosis:mythic", "ancientreforging:ancient", "fallen_gems_affixes:fabled"]
+  },
+  "special_affixes": {
+    "apotheosis:epic": [
+      { "affix": "fallen_gems_affixes:berserker",     "level": 0.50, "chance": 0.6 },
+      { "affix": "fallen_gems_affixes:armor/afflicted","level": 0.40, "chance": 0.4 }
+    ],
+    "apotheosis:mythic": [
+      { "affix": "fallen_gems_affixes:berserker",      "level": 0.75, "chance": 0.7 },
+      { "affix": "fallen_gems_affixes:armor/afflicted","level": 0.65, "chance": 0.5 },
+      { "affix": "fallen_gems_affixes:armor/fortify",  "level": 0.50, "chance": 0.4 }
+    ],
+    "ancientreforging:ancient": [
+      { "affix": "fallen_gems_affixes:berserker",      "level": 1.00, "chance": 0.8 },
+      { "affix": "fallen_gems_affixes:armor/afflicted","level": 0.90, "chance": 0.7 },
+      { "affix": "fallen_gems_affixes:armor/fortify",  "level": 0.75, "chance": 0.6 },
+      { "affix": "fallen_gems_affixes:armor/adaptive", "level": 0.60, "chance": 0.4 }
+    ],
+    "fallen_gems_affixes:fabled": [
+      { "affix": "fallen_gems_affixes:berserker",      "level": 1.00, "chance": 0.8 },
+      { "affix": "fallen_gems_affixes:armor/afflicted","level": 1, "chance": 0.7 },
+      { "affix": "fallen_gems_affixes:armor/fortify",  "level": 1, "chance": 0.7 },
+      { "affix": "fallen_gems_affixes:armor/adaptive", "level": 1, "chance": 0.6 }
+    ]
+  },
+  "entity_affixes": {
+    "apotheosis:rare": [
+      { "affix": "fallen_gems_affixes:executioner", "level": 0.3, "chance": 0.3 },
+      { "affix": "fallen_gems_affixes:predator",    "level": 0.3, "chance": 0.3 }
+    ],
+    "apotheosis:epic": [
+      { "affix": "fallen_gems_affixes:enrage",      "level": 0.4, "chance": 0.4 },
+      { "affix": "fallen_gems_affixes:executioner", "level": 0.4, "chance": 0.4 },
+      { "affix": "fallen_gems_affixes:predator",    "level": 0.4, "chance": 0.3 },
+      { "affix": "fallen_gems_affixes:overload",    "level": 0.3, "chance": 0.3 },
+      { "affix": "fallen_gems_affixes:apex",        "level": 0.4, "chance": 0.3 }
+    ],
+    "apotheosis:mythic": [
+      { "affix": "fallen_gems_affixes:enrage",           "level": 0.7, "chance": 0.6 },
+      { "affix": "fallen_gems_affixes:mob_thorns",       "level": 0.5, "chance": 0.5 },
+      { "affix": "fallen_gems_affixes:mob_regeneration", "level": 0.5, "chance": 0.4 },
+      { "affix": "fallen_gems_affixes:soul_drain",       "level": 0.5, "chance": 0.3 },
+      { "affix": "fallen_gems_affixes:pack_leader",      "level": 0.5, "chance": 0.3 },
+      { "affix": "fallen_gems_affixes:executioner",      "level": 0.6, "chance": 0.5 },
+      { "affix": "fallen_gems_affixes:colossus",         "level": 0.5, "chance": 0.4 },
+      { "affix": "fallen_gems_affixes:overload",         "level": 0.5, "chance": 0.4 },
+      { "affix": "fallen_gems_affixes:predator",         "level": 0.6, "chance": 0.4 },
+      { "affix": "fallen_gems_affixes:apex",             "level": 0.6, "chance": 0.3 },
+      { "affix": "fallen_gems_affixes:hunter",           "level": 0.5, "chance": 0.3 }
+    ],
+    "ancientreforging:ancient": [
+      { "affix": "fallen_gems_affixes:enrage",           "level": 1.0, "chance": 0.7 },
+      { "affix": "fallen_gems_affixes:mob_thorns",       "level": 0.8, "chance": 0.6 },
+      { "affix": "fallen_gems_affixes:mob_regeneration", "level": 0.8, "chance": 0.5 },
+      { "affix": "fallen_gems_affixes:phase",            "level": 0.8, "chance": 0.4 },
+      { "affix": "fallen_gems_affixes:fear_aura",        "level": 0.8, "chance": 0.4 },
+      { "affix": "fallen_gems_affixes:undying",          "level": 0.7, "chance": 0.3 },
+      { "affix": "fallen_gems_affixes:soul_drain",       "level": 0.8, "chance": 0.4 },
+      { "affix": "fallen_gems_affixes:shadow_step",      "level": 0.8, "chance": 0.4 },
+      { "affix": "fallen_gems_affixes:arcane_shield",    "level": 0.7, "chance": 0.3 },
+      { "affix": "fallen_gems_affixes:pack_leader",      "level": 0.8, "chance": 0.3 },
+      { "affix": "fallen_gems_affixes:executioner",      "level": 0.9, "chance": 0.6 }
+    ],
+    "fallen_gems_affixes:fabled": [
+      { "affix": "fallen_gems_affixes:enrage",           "level": 1.0, "chance": 0.7 },
+      { "affix": "fallen_gems_affixes:mob_thorns",       "level": 1.0, "chance": 0.7 },
+      { "affix": "fallen_gems_affixes:mob_regeneration", "level": 1.0, "chance": 0.7 },
+      { "affix": "fallen_gems_affixes:phase",            "level": 1.0, "chance": 0.6 },
+      { "affix": "fallen_gems_affixes:fear_aura",        "level": 1.0, "chance": 0.6 },
+      { "affix": "fallen_gems_affixes:undying",          "level": 1.0, "chance": 0.6 },
+      { "affix": "fallen_gems_affixes:soul_drain",       "level": 1.0, "chance": 0.5 },
+      { "affix": "fallen_gems_affixes:shadow_step",      "level": 1.0, "chance": 0.6 },
+      { "affix": "fallen_gems_affixes:arcane_shield",    "level": 1.0, "chance": 0.5 },
+      { "affix": "fallen_gems_affixes:pack_leader",      "level": 1.0, "chance": 0.5 },
+      { "affix": "fallen_gems_affixes:executioner",      "level": 1.0, "chance": 0.7 },
+      { "affix": "fallen_gems_affixes:colossus",         "level": 1.0, "chance": 0.6 },
+      { "affix": "fallen_gems_affixes:overload",         "level": 1.0, "chance": 0.6 },
+      { "affix": "fallen_gems_affixes:predator",         "level": 1.0, "chance": 0.6 },
+      { "affix": "fallen_gems_affixes:apex",             "level": 1.0, "chance": 0.5 },
+      { "affix": "fallen_gems_affixes:hunter",           "level": 1.0, "chance": 0.5 }
+    ]
+  },
+  "stats": {
+    "apotheosis:common":{
+      "chance": 0.5,
+      "value": {
+        "enchant_chance": 0.0,
+        "enchantment_levels": {"primary": 0, "secondary": 0},
+        "effects": [],
+        "attribute_modifiers": [
+          { "attribute": "minecraft:generic.max_health",    "operation": "add_multiplied_base", "value": { "min": 0.25, "steps": 3, "step": 0.05 } },
+          { "attribute": "minecraft:generic.attack_damage", "operation": "add_multiplied_base", "value": { "min": 0.10, "steps": 3, "step": 0.05 } },
+          { "attribute": "minecraft:generic.movement_speed","operation": "add_multiplied_base", "value": { "min": 0.03, "steps": 3, "step": 0.01 } }
+        ]
+      }
+    },
+    "apotheosis:uncommon":{
+      "chance": 0.45,
+      "value": {
+        "enchant_chance": 0.0,
+        "enchantment_levels": {"primary": 0, "secondary": 0},
+        "effects": [],
+        "attribute_modifiers": [
+          { "attribute": "minecraft:generic.max_health",    "operation": "add_multiplied_base", "value": { "min": 0.50, "steps": 4, "step": 0.05 } },
+          { "attribute": "minecraft:generic.attack_damage", "operation": "add_multiplied_base", "value": { "min": 0.20, "steps": 4, "step": 0.05 } },
+          { "attribute": "minecraft:generic.movement_speed","operation": "add_multiplied_base", "value": { "min": 0.05, "steps": 3, "step": 0.02 } },
+          { "attribute": "minecraft:generic.armor",         "operation": "add_value",      "value": 1 },
+          { "attribute": "apothic_attributes:dodge_chance",      "operation": "add_value",      "value": { "min": 0.02, "steps": 3, "step": 0.01 } }
+        ]
+      }
+    },
+    "apotheosis:rare":{
+      "chance": 0.4,
+      "value": {
+        "enchant_chance": 0.0,
+        "enchantment_levels": {"primary": 0, "secondary": 0},
+        "effects": [
+          { "effect": "minecraft:resistance", "chance": 0.5 }
+        ],
+        "attribute_modifiers": [
+          { "attribute": "minecraft:generic.max_health",    "operation": "add_multiplied_base", "value": { "min": 0.80, "steps": 5, "step": 0.05 } },
+          { "attribute": "minecraft:generic.attack_damage", "operation": "add_multiplied_base", "value": { "min": 0.35, "steps": 5, "step": 0.05 } },
+          { "attribute": "minecraft:generic.movement_speed","operation": "add_multiplied_base", "value": { "min": 0.10, "steps": 4, "step": 0.02 } },
+          { "attribute": "minecraft:generic.armor",         "operation": "add_value",      "value": 2 },
+          { "attribute": "apothic_attributes:dodge_chance",      "operation": "add_value",      "value": { "min": 0.04, "steps": 4, "step": 0.01 } },
+          { "attribute": "apothic_attributes:armor_pierce",      "operation": "add_value",      "value": { "min": 1.0,  "steps": 3, "step": 0.5  } },
+          { "attribute": "apothic_attributes:crit_chance",       "operation": "add_value",      "value": { "min": 0.05, "steps": 3, "step": 0.02 } },
+          { "attribute": "apothic_attributes:crit_damage",       "operation": "add_value",      "value": { "min": 0.10, "steps": 3, "step": 0.05 } }
+        ]
+      }
+    },
+    "apotheosis:epic":{
+      "chance": 0.35,
+      "value": {
+        "enchant_chance": 0.0,
+        "enchantment_levels": {"primary": 0, "secondary": 0},
+        "effects": [
+          { "effect": "minecraft:resistance",      "chance": 0.75 },
+          { "effect": "minecraft:fire_resistance", "chance": 0.50 }
+        ],
+        "attribute_modifiers": [
+          { "attribute": "minecraft:generic.max_health",           "operation": "add_multiplied_base", "value": { "min": 1.20, "steps": 6, "step": 0.05 } },
+          { "attribute": "minecraft:generic.attack_damage",        "operation": "add_multiplied_base", "value": { "min": 0.50, "steps": 6, "step": 0.05 } },
+          { "attribute": "minecraft:generic.movement_speed",       "operation": "add_multiplied_base", "value": { "min": 0.15, "steps": 5, "step": 0.02 } },
+          { "attribute": "minecraft:generic.armor",                "operation": "add_value",      "value": 4 },
+          { "attribute": "minecraft:generic.knockback_resistance", "operation": "add_value",      "value": { "min": 0.25, "steps": 3, "step": 0.25 } },
+          { "attribute": "apothic_attributes:crit_chance",              "operation": "add_value",      "value": { "min": 0.08, "steps": 5, "step": 0.02 } },
+          { "attribute": "apothic_attributes:crit_damage",              "operation": "add_value",      "value": { "min": 0.20, "steps": 5, "step": 0.10 } },
+          { "attribute": "apothic_attributes:armor_pierce",             "operation": "add_value",      "value": { "min": 2.0,  "steps": 4, "step": 0.5  } },
+          { "attribute": "apothic_attributes:armor_shred",              "operation": "add_value",      "value": { "min": 0.05, "steps": 4, "step": 0.02 } },
+          { "attribute": "apothic_attributes:dodge_chance",             "operation": "add_value",      "value": { "min": 0.06, "steps": 5, "step": 0.02 } },
+          { "attribute": "apothic_attributes:current_hp_damage",        "operation": "add_value",      "value": { "min": 0.02, "steps": 5, "step": 0.01 } },
+          { "attribute": "apothic_attributes:life_steal",               "operation": "add_value",      "value": { "min": 0.03, "steps": 4, "step": 0.01 } },
+          { "attribute": "apothic_attributes:healing_received",         "operation": "add_multiplied_base", "value": { "min": 0.10, "steps": 4, "step": 0.05 } }
+        ]
+      }
+    },
+    "apotheosis:mythic":{
+      "chance": 0.3,
+      "value":      {
+        "enchant_chance": 0.0,
+        "enchantment_levels": {"primary": 0, "secondary": 0},
+        "effects": [
+          { "effect": "minecraft:resistance",      "chance": 1.00 },
+          { "effect": "minecraft:fire_resistance", "chance": 0.75 },
+          { "effect": "minecraft:strength",        "chance": 0.50 }
+        ],
+        "attribute_modifiers": [
+          { "attribute": "minecraft:generic.max_health",           "operation": "add_multiplied_base", "value": { "min": 1.75, "steps": 8, "step": 0.05 } },
+          { "attribute": "minecraft:generic.attack_damage",        "operation": "add_multiplied_base", "value": { "min": 0.70, "steps": 8, "step": 0.05 } },
+          { "attribute": "minecraft:generic.movement_speed",       "operation": "add_multiplied_base", "value": { "min": 0.20, "steps": 6, "step": 0.02 } },
+          { "attribute": "minecraft:generic.armor",                "operation": "add_value",      "value": 6 },
+          { "attribute": "minecraft:generic.armor_toughness",      "operation": "add_value",      "value": { "min": 1.0,  "steps": 4, "step": 0.5  } },
+          { "attribute": "minecraft:generic.knockback_resistance", "operation": "add_value",      "value": { "min": 0.50, "steps": 4, "step": 0.25 } },
+          { "attribute": "apothic_attributes:crit_chance",              "operation": "add_value",      "value": { "min": 0.12, "steps": 6, "step": 0.02 } },
+          { "attribute": "apothic_attributes:crit_damage",              "operation": "add_value",      "value": { "min": 0.40, "steps": 6, "step": 0.10 } },
+          { "attribute": "apothic_attributes:armor_pierce",             "operation": "add_value",      "value": { "min": 3.0,  "steps": 5, "step": 0.5  } },
+          { "attribute": "apothic_attributes:armor_shred",              "operation": "add_value",      "value": { "min": 0.08, "steps": 5, "step": 0.02 } },
+          { "attribute": "apothic_attributes:prot_pierce",              "operation": "add_value",      "value": { "min": 1.0,  "steps": 4, "step": 0.5  } },
+          { "attribute": "apothic_attributes:dodge_chance",             "operation": "add_value",      "value": { "min": 0.08, "steps": 6, "step": 0.02 } },
+          { "attribute": "apothic_attributes:current_hp_damage",        "operation": "add_value",      "value": { "min": 0.04, "steps": 6, "step": 0.01 } },
+          { "attribute": "apothic_attributes:life_steal",               "operation": "add_value",      "value": { "min": 0.05, "steps": 5, "step": 0.01 } },
+          { "attribute": "apothic_attributes:cold_damage",              "operation": "add_value",      "value": { "min": 1.0,  "steps": 5, "step": 0.5  } },
+          { "attribute": "apothic_attributes:fire_damage",              "operation": "add_value",      "value": { "min": 1.0,  "steps": 5, "step": 0.5  } },
+          { "attribute": "apothic_attributes:healing_received",         "operation": "add_multiplied_base", "value": { "min": 0.20, "steps": 5, "step": 0.05 } },
+          { "attribute": "apothic_attributes:overheal",                 "operation": "add_value",      "value": { "min": 0.05, "steps": 4, "step": 0.02 } }
+        ]
+      }
+    },
+    "ancientreforging:ancient":{
+      "chance": 0.25,
+      "value":      {
+        "enchant_chance": 0.0,
+        "enchantment_levels": {"primary": 0, "secondary": 0},
+        "effects": [
+          { "effect": "minecraft:resistance",      "chance": 1.0 },
+          { "effect": "minecraft:fire_resistance", "chance": 1.0 },
+          { "effect": "minecraft:strength",        "chance": 1.0 },
+          { "effect": "minecraft:speed",           "chance": 0.5 }
+        ],
+        "attribute_modifiers": [
+          { "attribute": "minecraft:generic.max_health",           "operation": "add_multiplied_base", "value": { "min": 2.50, "steps": 10, "step": 0.05 } },
+          { "attribute": "minecraft:generic.attack_damage",        "operation": "add_multiplied_base", "value": { "min": 1.00, "steps": 10, "step": 0.05 } },
+          { "attribute": "minecraft:generic.movement_speed",       "operation": "add_multiplied_base", "value": { "min": 0.25, "steps": 8,  "step": 0.02 } },
+          { "attribute": "minecraft:generic.armor",                "operation": "add_value",      "value": 8 },
+          { "attribute": "minecraft:generic.armor_toughness",      "operation": "add_value",      "value": { "min": 2.0,  "steps": 5,  "step": 0.5  } },
+          { "attribute": "minecraft:generic.knockback_resistance", "operation": "add_value",      "value": { "min": 0.75, "steps": 4,  "step": 0.25 } },
+          { "attribute": "apothic_attributes:crit_chance",              "operation": "add_value",      "value": { "min": 0.18, "steps": 8,  "step": 0.02 } },
+          { "attribute": "apothic_attributes:crit_damage",              "operation": "add_value",      "value": { "min": 0.60, "steps": 8,  "step": 0.10 } },
+          { "attribute": "apothic_attributes:armor_pierce",             "operation": "add_value",      "value": { "min": 4.0,  "steps": 6,  "step": 0.5  } },
+          { "attribute": "apothic_attributes:armor_shred",              "operation": "add_value",      "value": { "min": 0.12, "steps": 6,  "step": 0.02 } },
+          { "attribute": "apothic_attributes:prot_pierce",              "operation": "add_value",      "value": { "min": 2.0,  "steps": 5,  "step": 0.5  } },
+          { "attribute": "apothic_attributes:prot_shred",               "operation": "add_value",      "value": { "min": 0.05, "steps": 5,  "step": 0.02 } },
+          { "attribute": "fallen_gems_affixes:max_health_damage",  "operation": "add_value",      "value": { "min": 0.05, "steps": 5,  "step": 0.02 } },
+          { "attribute": "apothic_attributes:dodge_chance",             "operation": "add_value",      "value": { "min": 0.10, "steps": 10, "step": 0.01 } },
+          { "attribute": "apothic_attributes:current_hp_damage",        "operation": "add_value",      "value": { "min": 0.06, "steps": 8,  "step": 0.01 } },
+          { "attribute": "apothic_attributes:life_steal",               "operation": "add_value",      "value": { "min": 0.08, "steps": 6,  "step": 0.02 } },
+          { "attribute": "apothic_attributes:cold_damage",              "operation": "add_value",      "value": { "min": 2.0,  "steps": 6,  "step": 0.5  } },
+          { "attribute": "apothic_attributes:fire_damage",              "operation": "add_value",      "value": { "min": 2.0,  "steps": 6,  "step": 0.5  } },
+          { "attribute": "apothic_attributes:healing_received",         "operation": "add_multiplied_base", "value": { "min": 0.30, "steps": 6,  "step": 0.05 } },
+          { "attribute": "apothic_attributes:overheal",                 "operation": "add_value",      "value": { "min": 0.08, "steps": 6,  "step": 0.02 } }
+        ]
+      }
+    },
+    "fallen_gems_affixes:fabled":{
+      "chance": 0.5,
+      "value": {
+        "stat_chance": 0.5,
+        "enchant_chance": 0.0,
+        "enchantment_levels": {"primary": 0, "secondary": 0},
+        "effects": [
+          { "effect": "minecraft:resistance",      "chance": 1.0 },
+          { "effect": "minecraft:fire_resistance", "chance": 1.0 },
+          { "effect": "minecraft:strength",        "chance": 1.0 },
+          { "effect": "minecraft:speed",           "chance": 1.0 },
+          { "effect": "minecraft:regeneration",    "chance": 0.5 }
+        ],
+        "attribute_modifiers": [
+          { "attribute": "minecraft:generic.max_health",           "operation": "add_multiplied_base", "value": { "min": 5.00, "steps": 10, "step": 0.25 } },
+          { "attribute": "minecraft:generic.attack_damage",        "operation": "add_multiplied_base", "value": { "min": 2.50, "steps": 10, "step": 0.15 } },
+          { "attribute": "minecraft:generic.movement_speed",       "operation": "add_multiplied_base", "value": { "min": 0.40, "steps": 5,  "step": 0.05 } },
+          { "attribute": "minecraft:generic.armor",                "operation": "add_value",      "value": 15 },
+          { "attribute": "minecraft:generic.armor_toughness",      "operation": "add_value",      "value": { "min": 10.0, "steps": 5,  "step": 2.0  } },
+          { "attribute": "minecraft:generic.knockback_resistance", "operation": "add_value",      "value": 1.0 },
+          { "attribute": "apothic_attributes:crit_chance",              "operation": "add_value",      "value": { "min": 0.30, "steps": 5,  "step": 0.05 } },
+          { "attribute": "apothic_attributes:crit_damage",              "operation": "add_value",      "value": { "min": 1.00, "steps": 5,  "step": 0.20 } },
+          { "attribute": "apothic_attributes:armor_pierce",             "operation": "add_value",      "value": { "min": 10.0, "steps": 5,  "step": 2.0  } },
+          { "attribute": "apothic_attributes:armor_shred",              "operation": "add_value",      "value": { "min": 0.25, "steps": 5,  "step": 0.05 } },
+          { "attribute": "apothic_attributes:prot_pierce",              "operation": "add_value",      "value": { "min": 5.0,  "steps": 5,  "step": 1.0  } },
+          { "attribute": "apothic_attributes:prot_shred",               "operation": "add_value",      "value": { "min": 0.15, "steps": 5,  "step": 0.05 } },
+          { "attribute": "fallen_gems_affixes:max_health_damage",  "operation": "add_value",      "value": { "min": 0.10, "steps": 5,  "step": 0.02 } },
+          { "attribute": "apothic_attributes:dodge_chance",             "operation": "add_value",      "value": { "min": 0.15, "steps": 10, "step": 0.02 } },
+          { "attribute": "apothic_attributes:current_hp_damage",        "operation": "add_value",      "value": { "min": 0.12, "steps": 5,  "step": 0.02 } },
+          { "attribute": "apothic_attributes:life_steal",               "operation": "add_value",      "value": { "min": 0.15, "steps": 5,  "step": 0.05 } },
+          { "attribute": "apothic_attributes:cold_damage",              "operation": "add_value",      "value": { "min": 10.0, "steps": 5,  "step": 2.5  } },
+          { "attribute": "apothic_attributes:fire_damage",              "operation": "add_value",      "value": { "min": 10.0, "steps": 5,  "step": 2.5  } },
+          { "attribute": "apothic_attributes:healing_received",         "operation": "add_multiplied_base", "value": { "min": 0.50, "steps": 5,  "step": 0.10 } },
+          { "attribute": "apothic_attributes:overheal",                 "operation": "add_value",      "value": { "min": 0.20, "steps": 5,  "step": 0.05 } }
+        ]
+      }
+    }
+  }
+}

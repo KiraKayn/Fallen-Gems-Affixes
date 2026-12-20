@@ -1,5 +1,6 @@
 package net.kayn.fallen_gems_affixes;
 
+import net.rtxyd.fallen.lib.runtime.forgemod.SimpleMixinConnector;
 import org.spongepowered.asm.mixin.Mixins;
 import org.spongepowered.asm.mixin.connect.IMixinConnector;
 
@@ -10,14 +11,12 @@ public class FGAMixinConnector implements IMixinConnector {
 
         Mixins.addConfiguration("fallen_gems_affixes.mixins.json");
 
-        boolean isISSExist = getClass().getClassLoader().getResource(
-                "io/redspace/ironsspellbooks/IronsSpellbooks.class") != null;
+        boolean isISSExist = SimpleMixinConnector.isModLoaded("irons_spellbooks");
         if (isISSExist) {
             Mixins.addConfiguration("fallen_gems_affixes.iss.mixins.json");
         }
 
-        boolean isCelestisynthExist = getClass().getClassLoader().getResource(
-                "org/thecelestialworkshop/celestisynth/Celestisynth.class") != null;
+        boolean isCelestisynthExist = SimpleMixinConnector.isModLoaded("celestisynth");
         if (isCelestisynthExist) {
             Mixins.addConfiguration("fallen_gems_affixes.celestisynth.mixins.json");
         }

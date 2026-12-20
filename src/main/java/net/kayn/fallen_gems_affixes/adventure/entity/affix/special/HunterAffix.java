@@ -2,6 +2,7 @@ package net.kayn.fallen_gems_affixes.adventure.entity.affix.special;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.kayn.fallen_gems_affixes.adventure.entity.EntityAffixInstance;
 import net.kayn.fallen_gems_affixes.adventure.entity.affix.EntityAffix;
 import net.kayn.fallen_gems_affixes.adventure.entity.affix.ScaledValue;
 import net.minecraft.resources.ResourceLocation;
@@ -9,6 +10,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.rtxyd.fallen.lib.runtime.forgemod.util.DamageUtil;
 
 public class HunterAffix extends EntityAffix {
 
@@ -34,7 +36,8 @@ public class HunterAffix extends EntityAffix {
     }
 
     @Override
-    public void onTickE(LivingEntity entity, float level) {
+    public void onTickE(EntityAffixInstance inst) {
+        LivingEntity entity = inst.entity();
         if (!(entity instanceof Mob mob)) return;
         if (!(mob.getTarget() instanceof LivingEntity)) return;
         LivingEntity target = mob.getTarget();
@@ -51,12 +54,14 @@ public class HunterAffix extends EntityAffix {
     public int getTickInterval() { return 10; }
 
     @Override
-    public void doPostAttackE(LivingEntity entity, Entity target, float level) {
-        if (!(target instanceof LivingEntity living)) return;
+    public float onHitE(EntityAffixInstance inst, Entity target, float damage) {
+        if (!(target instanceof LivingEntity living)) return damage;
         long markUntil = living.getPersistentData().getLong(MARK_UNTIL_KEY);
-        if (entity.level().getGameTime() > markUntil) return;
+        LivingEntity entity = inst.entity();
+        if (entity.level().getGameTime() > markUntil) return damage;
         DamageSource src = entity.damageSources().mobAttack(entity);
-        living.hurt(src, damageBonus.get(level));
+        DamageUtil.hurtNoRecurse(src, living, damageBonus.get(inst.level()));
+        return damage;
     }
 
     @Override public ResourceLocation getType()              { return TYPE; }

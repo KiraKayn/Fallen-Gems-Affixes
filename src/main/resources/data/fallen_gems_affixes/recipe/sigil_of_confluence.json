@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "FRF",
+    "RTR",
+    "FRF"
+  ],
+  "key": {
+    "T": {
+      "item": "fallen_gems_affixes:sigil_of_transmutation"
+    },
+    "F": {
+      "item": "fallen_gems_affixes:relic_of_the_renowned"
+    },
+    "R": {
+      "item": "fallen_gems_affixes:reinforced_gem_slate"
+    }
+  },
+  "result": {
+    "id": "fallen_gems_affixes:sigil_of_confluence",
+    "count": 1
+  }
+}

@@ -3,6 +3,7 @@ package net.kayn.fallen_gems_affixes.adventure.entity.affix.special;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.kayn.fallen_gems_affixes.FallenGemsAffixes;
+import net.kayn.fallen_gems_affixes.adventure.entity.EntityAffixInstance;
 import net.kayn.fallen_gems_affixes.adventure.entity.affix.EntityAffix;
 import net.kayn.fallen_gems_affixes.adventure.entity.affix.ScaledValue;
 import net.minecraft.resources.ResourceLocation;
@@ -23,10 +24,11 @@ public class UndyingAffix extends EntityAffix {
     public UndyingAffix(ScaledValue healOnTrigger) { this.healOnTrigger = healOnTrigger; }
 
     @Override
-    public float onHurtE(LivingEntity entity, DamageSource src, float amount, float level) {
+    public float onHurtE(EntityAffixInstance inst, DamageSource src, float amount) {
+        LivingEntity entity = inst.entity();
         if (entity.getHealth() - amount <= 0f && !entity.getPersistentData().getBoolean(TRIGGERED_KEY)) {
             entity.getPersistentData().putBoolean(TRIGGERED_KEY, true);
-            entity.setHealth(entity.getMaxHealth() * healOnTrigger.get(level));
+            entity.setHealth(entity.getMaxHealth() * healOnTrigger.get(inst.level()));
             return 0f;
         }
         return amount;

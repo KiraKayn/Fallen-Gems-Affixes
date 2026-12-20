@@ -1,0 +1,6 @@
+{
+  "type": "fallen_gems_affixes:bastion_orb",
+  "base": {
+    "max": 4
+  }
+}

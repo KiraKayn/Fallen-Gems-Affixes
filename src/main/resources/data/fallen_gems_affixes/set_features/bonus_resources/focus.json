@@ -1,0 +1,8 @@
+{
+  "type": "fallen_gems_affixes:focus",
+  "base": {
+    "max": 10
+  },
+  "mark_duration": 30,
+  "focus_decay_delay_ticks": 90
+}

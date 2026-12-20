@@ -1,0 +1,56 @@
+{
+  "type": "fallen_gems_affixes:con_affix_type",
+  "affix": {
+    "type": "fallen_gems_affixes:afflicted",
+    "definition": {
+      "affix_type": "basic_effect",
+      "exclusive_set": [],
+      "weights": {
+        "quality": 0.1,
+        "weight": 25
+      }
+    },
+    "values": {
+      "apotheosis:epic": {
+        "damage_per_effect": {
+          "min": 0.025,
+          "steps": 5,
+          "step": 0.002
+        },
+        "speed_per_effect": {
+          "min": 0.05,
+          "steps": 5,
+          "step": 0.005
+        }
+      },
+      "apotheosis:mythic": {
+        "damage_per_effect": {
+          "min": 0.06,
+          "steps": 4,
+          "step": 0.005
+        },
+        "speed_per_effect": {
+          "min": 0.03,
+          "steps": 4,
+          "step": 0.002
+        }
+      },
+      "ancientreforging:ancient": {
+        "damage_per_effect": {
+          "min": 0.035,
+          "steps": 5,
+          "step": 0.002
+        },
+        "speed_per_effect": {
+          "min": 0.035,
+          "steps": 5,
+          "step": 0.002
+        }
+      }
+    },
+    "categories": [
+      "apotheosis:helmet",
+      "apotheosis:boots"
+    ]
+  }
+}

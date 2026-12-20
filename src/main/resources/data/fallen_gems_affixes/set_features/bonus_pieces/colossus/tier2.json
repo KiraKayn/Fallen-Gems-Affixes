@@ -1,0 +1,7 @@
+{
+  "type": "fallen_gems_affixes:colossus_tier2",
+  "laststand_cooldown_ticks": 14400,
+  "laststand_invuln_ticks": 60,
+  "laststand_shockwave_damage": 20.0,
+  "laststand_shockwave_radius": 8.0
+}

@@ -2,14 +2,16 @@ package net.kayn.fallen_gems_affixes.event;
 
 import dev.shadowsoffire.apotheosis.compat.GameStagesCompat;
 import dev.shadowsoffire.apotheosis.loot.LootCategory;
+import dev.shadowsoffire.apotheosis.mobs.types.Invader;
 import dev.shadowsoffire.apotheosis.socket.SocketHelper;
 import dev.shadowsoffire.apotheosis.socket.SocketedGems;
-import dev.shadowsoffire.apotheosis.socket.gem.Gem;
 import dev.shadowsoffire.apotheosis.socket.gem.GemInstance;
 import dev.shadowsoffire.apotheosis.socket.gem.GemRegistry;
-import dev.shadowsoffire.apotheosis.socket.gem.Purity;
 import dev.shadowsoffire.apotheosis.tiers.GenContext;
 import dev.shadowsoffire.apotheosis.tiers.WorldTier;
+import net.kayn.fallen_gems_affixes.Fallen;
+import net.kayn.fallen_gems_affixes.adventure.socket.type.TieredSocketHelper;
+import net.kayn.fallen_gems_affixes.adventure.socket.type.TieredSocketMode;
 import net.kayn.fallen_gems_affixes.config.ModConfig;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.RandomSource;
@@ -22,14 +24,12 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 
-import java.util.*;
-import java.util.concurrent.atomic.AtomicReference;
-import java.util.stream.Collectors;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-@EventBusSubscriber(modid = "fallen_gems_affixes")
+@EventBusSubscriber
 public class MobGearGemInjector {
-
-    private static final String BOSS_KEY = "apoth.boss";
 
     @SubscribeEvent
     public static void onEntityJoin(EntityJoinLevelEvent event) {
@@ -41,7 +41,7 @@ public class MobGearGemInjector {
         if (level.isClientSide()) return;
 
         CompoundTag tag = le.getPersistentData();
-        if (!tag.getBoolean(BOSS_KEY)) return;
+        if (!tag.getBoolean(Invader.BOSS_KEY)) return;
 
         RandomSource random = level.getRandom();
         Player player = level.getNearestPlayer(le, 50);
@@ -61,35 +61,49 @@ public class MobGearGemInjector {
                 GemInstance selected = GemInstance.EMPTY;
 
                 if (random.nextFloat() <= ModConfig.SOCKET_GEM_CHANCE.get()) {
-                    ItemStack gemStack;
-                    AtomicReference<Purity> purity = new AtomicReference<>();
                     if (player != null) {
                         GenContext genContext = new GenContext(player.getRandom(), WorldTier.getTier(player), player.getLuck(), level.dimension(), level.getBiome(le.blockPosition()), GameStagesCompat.getStages(player));
-                        Gem gem = GemRegistry.INSTANCE.getRandomItem(genContext, g -> {
-                            purity.set(Purity.random(genContext));
-                            var gemBonus = g.getBonus(category, purity.get());
-                            return gemBonus.isPresent();
-                        });
-                        if (gem != null) {
-                            gemStack = gem.toStack(purity.get());
-                        } else {
-                            gemStack = ItemStack.EMPTY;
-                        }
+                        selected = rollGemForTieredSocket(stack, i, genContext);
                     } else {
-                        gemStack = GemRegistry.createRandomGemStack(GenContext.dummy(random));
-                    }
-                    if (!gemStack.isEmpty()) {
-                        GemInstance instance = GemInstance.socketed(stack, gemStack, i);
-                        if (instance.isValid()) {
-                            selected = instance;
-                        }
+                        GenContext genContext = GenContext.dummy(random);
+                        selected = rollGemForTieredSocket(stack, i, genContext);
                     }
                 }
-
                 gems.set(i, selected);
             }
 
             SocketHelper.setGems(stack, new SocketedGems(gems));
         }
+    }
+
+    private static final int MAX_ROLL_ATTEMPTS = 5;
+
+    public static GemInstance rollGemForTieredSocket(ItemStack stack, int socketIndex, GenContext genContext) {
+        int socketTier = TieredSocketHelper.getSocketTier(stack, socketIndex);
+        boolean anyGemOk = !Fallen.FGARegistries.SOCKET_TIER_MANAGER.isEnabled()
+                || socketTier == TieredSocketHelper.REGULAR_SOCKET;
+        TieredSocketMode mode = ModConfig.TIERED_SOCKET_MODE.get();
+        int attempts = anyGemOk ? 1 : MAX_ROLL_ATTEMPTS;
+        for (int attempt = 0; attempt < attempts; attempt++) {
+            ItemStack gemStack = GemRegistry.createRandomGemStack(genContext);
+            if (gemStack.isEmpty()) break;
+            GemInstance instance = GemInstance.socketed(stack, gemStack, socketIndex);
+            if (!instance.isValid()) continue;
+
+            if (anyGemOk || isCompatible(instance, socketTier, mode)) {
+                return instance;
+            }
+        }
+        return GemInstance.EMPTY;
+    }
+
+    private static boolean isCompatible(GemInstance gem, int socketTier, TieredSocketMode mode) {
+        int gemOrdinal = TieredSocketHelper.getGemPurityOrdinal(gem);
+        if (gemOrdinal < 0) return false;
+        return switch (mode) {
+            case HARDCORE -> gemOrdinal == socketTier;
+            case ON       -> gemOrdinal <= socketTier;
+            default -> true;
+        };
     }
 }

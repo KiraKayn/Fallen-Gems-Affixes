@@ -2,6 +2,7 @@ package net.kayn.fallen_gems_affixes.adventure.entity.affix.special;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.kayn.fallen_gems_affixes.adventure.entity.EntityAffixInstance;
 import net.kayn.fallen_gems_affixes.adventure.entity.affix.EntityAffix;
 import net.kayn.fallen_gems_affixes.adventure.entity.affix.ScaledValue;
 import net.minecraft.resources.ResourceLocation;
@@ -9,6 +10,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
+import net.rtxyd.fallen.lib.runtime.forgemod.util.DamageUtil;
 
 public class OverloadAffix extends EntityAffix {
 
@@ -32,18 +34,20 @@ public class OverloadAffix extends EntityAffix {
     }
 
     @Override
-    public void doPostAttackE(LivingEntity entity, Entity target, float level) {
+    public float onHitE(EntityAffixInstance inst, Entity target, float damage) {
+        LivingEntity entity = inst.entity();
         int hits = entity.getPersistentData().getInt(HIT_KEY) + 1;
         entity.getPersistentData().putInt(HIT_KEY, hits);
-        if (hits < hitsRequired) return;
+        if (hits < hitsRequired) return damage;
         entity.getPersistentData().putInt(HIT_KEY, 0);
-        if (target == null) return;
+        if (target == null) return damage;
 
         DamageSource src = entity.damageSources().mobAttack(entity);
-        float damage = aoeDamage.get(level);
+        float dam = aoeDamage.get(inst.level());
         AABB box = target.getBoundingBox().inflate(radius);
         target.level().getEntitiesOfClass(LivingEntity.class, box, e -> e != entity)
-                .forEach(e -> e.hurt(src, damage));
+                .forEach(e -> DamageUtil.hurtNoRecurse(src, e, dam, null));
+        return damage;
     }
 
     @Override public ResourceLocation getType()              { return TYPE; }

@@ -1,0 +1,87 @@
+package net.kayn.fallen_gems_affixes.adventure.socket.gem.bonus;
+
+import com.ibm.icu.text.DecimalFormat;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import dev.shadowsoffire.apotheosis.socket.gem.GemClass;
+import dev.shadowsoffire.apotheosis.socket.gem.GemInstance;
+import dev.shadowsoffire.apotheosis.socket.gem.GemView;
+import dev.shadowsoffire.apotheosis.socket.gem.Purity;
+import dev.shadowsoffire.apotheosis.socket.gem.bonus.GemBonus;
+import dev.shadowsoffire.placebo.util.StepFunction;
+import net.kayn.fallen_gems_affixes.Fallen;
+import net.kayn.fallen_gems_affixes.util.BossUtil;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.neoforged.neoforge.common.util.AttributeTooltipContext;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.Map;
+
+public class DragonSlayerBonus extends GemBonus implements IDamageOrResistanceBonus {
+
+    public static final Codec<DragonSlayerBonus> CODEC = RecordCodecBuilder.create(inst -> inst.group(
+            gemClass(),
+            ResourceLocation.CODEC.fieldOf("entity_tag").forGetter(b -> b.entityTag.location()),
+            Purity.mapCodec(Codec.FLOAT).fieldOf("values").forGetter(b -> b.values)
+    ).apply(inst, (gemClass, tagId, values) ->
+            new DragonSlayerBonus(gemClass, TagKey.create(Registries.ENTITY_TYPE, tagId), values)
+    ));
+
+    public final TagKey<EntityType<?>> entityTag;
+    public final Map<Purity, Float> values;
+
+    public DragonSlayerBonus(GemClass gemClass, TagKey<EntityType<?>> tag, Map<Purity, Float> values) {
+        super(gemClass);
+        this.entityTag = tag;
+        this.values = values;
+    }
+
+    @Override
+    public Component getSocketBonusTooltip(GemView gem, AttributeTooltipContext context) {
+        double percent = values.get(gem.purity()) * 100;
+        DecimalFormat df = new DecimalFormat("#.##");
+        return Component.translatable("bonus.fallen_gems_affixes.dragon_slayer.desc", df.format(percent)).withStyle(ChatFormatting.YELLOW);
+    }
+
+    @Override
+    public float onHurt(GemInstance inst, DamageSource src, LivingEntity user, float amount) {
+        return IDamageOrResistanceBonus.super.onHurt(inst, src, user, amount);
+    }
+
+    @Override
+    public boolean supports(Purity purity) {
+        return values.containsKey(purity);
+    }
+
+    @Override
+    public Codec<? extends GemBonus> getCodec() {
+        return CODEC;
+    }
+
+    @Override
+    public @NotNull BonusType getBonusType() {
+        return BonusType.DAMAGE;
+    }
+
+    @Override
+    public @NotNull BonusName getBonusName() {
+        return BonusName.DRAGON;
+    }
+
+    @Override
+    public float getValue(BonusType type, Purity purity, float level) {
+        return this.values.get(purity);
+    }
+
+    @Override
+    public boolean checkCondition(LivingEntity attacker, LivingEntity target, DamageSource damageSource, BonusType type) {
+        return BossUtil.isExtraBossTag(target, Fallen.Tags.DRAGON_TAG);
+    }
+}

@@ -9,10 +9,13 @@ import dev.shadowsoffire.apotheosis.affix.AffixInstance;
 import dev.shadowsoffire.apotheosis.loot.LootCategory;
 import dev.shadowsoffire.apotheosis.loot.LootRarity;
 import dev.shadowsoffire.placebo.util.StepFunction;
+import net.kayn.fallen_gems_affixes.Fallen;
+import net.kayn.fallen_gems_affixes.FallenGemsAffixes;
 import net.kayn.fallen_gems_affixes.adventure.entity.EntityAffixBehavior;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -21,7 +24,6 @@ import net.neoforged.neoforge.common.util.AttributeTooltipContext;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -34,12 +36,10 @@ public class BerserkerAffix extends Affix implements EntityAffixBehavior {
                     LootRarity.mapCodec(StepFunction.CODEC).fieldOf("values").forGetter(a -> a.values),
                     LootCategory.SET_CODEC.fieldOf("categories").forGetter(a -> a.categories))
             .apply(inst, BerserkerAffix::new));
+    public static final ResourceLocation TYPE = FallenGemsAffixes.id("berserker");
 
     protected final Map<LootRarity, StepFunction> values;
     protected final Set<LootCategory> categories;
-
-    private record BerserkerState(UUID targetId, int stacks) {}
-    private static final Map<UUID, BerserkerState> STATES = new HashMap<>();
 
     public BerserkerAffix(AffixDefinition def,
                           Map<LootRarity, StepFunction> values,
@@ -52,22 +52,20 @@ public class BerserkerAffix extends Affix implements EntityAffixBehavior {
     @Override
     public void doPostAttack(AffixInstance inst, LivingEntity user, @Nullable Entity target) {
         if (!(target instanceof LivingEntity living)) return;
-        UUID attackerId = user.getUUID();
         UUID targetId   = living.getUUID();
 
-        BerserkerState state = STATES.get(attackerId);
-        int newStacks;
-        if (state != null && state.targetId().equals(targetId)) {
-            newStacks = state.stacks() + 1;
+        BerserkerAttach state = getAttach(user, true);
+        if (state.targetId.equals(targetId)) {
+            state.stacks += 1;
         } else {
-            newStacks = 1;
+            state.stacks = 1;
         }
-        STATES.put(attackerId, new BerserkerState(targetId, newStacks));
+        state.targetId = targetId;
     }
 
     public static float getDamageBonus(LivingEntity attacker) {
-        BerserkerState state = STATES.get(attacker.getUUID());
-        if (state == null || state.stacks() < 2) return 0f;
+        @Nullable BerserkerAffix.BerserkerAttach state = getAttach(attacker);
+        if (state == null || state.stacks < 2) return 0f;
 
         float bonusPerStack = 0f;
         for (ItemStack stack : attacker.getAllSlots()) {
@@ -77,7 +75,7 @@ public class BerserkerAffix extends Affix implements EntityAffixBehavior {
                 bonusPerStack += affix.values.get(inst.getRarity()).get(inst.level());
             }
         }
-        return bonusPerStack * (state.stacks() - 1);
+        return bonusPerStack * (state.stacks - 1);
     }
 
     @SubscribeEvent
@@ -95,12 +93,12 @@ public class BerserkerAffix extends Affix implements EntityAffixBehavior {
                 }
             }
             if (hasAffix) {
-                STATES.remove(defender.getUUID());
+                removeAttach(defender);
             }
         }
 
         if (attacker instanceof LivingEntity living) {
-            BerserkerState state = STATES.get(living.getUUID());
+            @Nullable BerserkerAffix.BerserkerAttach state = getAttach(living);
             if (state == null) return;
 
             float totalBonus = getDamageBonus(living);
@@ -108,10 +106,6 @@ public class BerserkerAffix extends Affix implements EntityAffixBehavior {
                 event.setAmount(event.getAmount() * (1f + totalBonus));
             }
         }
-    }
-
-    public static void clearState(UUID uuid) {
-        STATES.remove(uuid);
     }
 
     @Override
@@ -131,7 +125,25 @@ public class BerserkerAffix extends Affix implements EntityAffixBehavior {
     }
 
     @Override
-    public Codec<? extends Affix> getCodec() {
+    public Codec getCodec() {
         return CODEC;
+    }
+
+    public static class BerserkerAttach {
+        private UUID targetId;
+        private int stacks = 0;
+    }
+
+    public static @Nullable BerserkerAttach getAttach(LivingEntity entity) {
+        return getAttach(entity, false);
+    }
+
+    public static BerserkerAttach getAttach(LivingEntity entity, boolean create) {
+        if (!create && !entity.hasData(Fallen.AttachmentTypes.BERSERKER_ATTACH)) return null;
+        return entity.getData(Fallen.AttachmentTypes.BERSERKER_ATTACH);
+    }
+
+    public static void removeAttach(LivingEntity entity) {
+        entity.removeData(Fallen.AttachmentTypes.BERSERKER_ATTACH);
     }
 }

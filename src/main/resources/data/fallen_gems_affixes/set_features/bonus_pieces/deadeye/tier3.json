@@ -1,0 +1,7 @@
+{
+  "type": "fallen_gems_affixes:deadeye_tier3",
+  "max_focus_bonus": 1,
+  "apoth_reduction_fraction": 0.2,
+  "common_reduction_ticks": 2,
+  "mark_damage_bonus": 2
+}

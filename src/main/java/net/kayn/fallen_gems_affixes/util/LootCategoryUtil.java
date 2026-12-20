@@ -15,9 +15,8 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
 import java.util.function.Predicate;
-import java.util.function.Supplier;
 
-import static net.kayn.fallen_gems_affixes.Fallen.R;
+import static net.kayn.fallen_gems_affixes.Fallen.DeferredRegisters.R;
 
 public class LootCategoryUtil {
 

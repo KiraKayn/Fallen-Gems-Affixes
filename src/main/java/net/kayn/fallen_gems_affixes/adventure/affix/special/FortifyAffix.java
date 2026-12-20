@@ -9,7 +9,9 @@ import dev.shadowsoffire.apotheosis.affix.AffixInstance;
 import dev.shadowsoffire.apotheosis.loot.LootCategory;
 import dev.shadowsoffire.apotheosis.loot.LootRarity;
 import dev.shadowsoffire.placebo.util.StepFunction;
+import net.kayn.fallen_gems_affixes.FallenGemsAffixes;
 import net.kayn.fallen_gems_affixes.adventure.entity.EntityAffixBehavior;
+import net.kayn.fallen_gems_affixes.adventure.entity.EntityAffixInstance;
 import net.kayn.fallen_gems_affixes.util.DelayedTaskScheduler;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
@@ -46,6 +48,7 @@ public class FortifyAffix extends Affix implements EntityAffixBehavior {
                     LootRarity.mapCodec(StepFunction.CODEC).fieldOf("values").forGetter(a -> a.values),
                     LootCategory.SET_CODEC.fieldOf("categories").forGetter(a -> a.categories))
             .apply(inst, FortifyAffix::new));
+    public static final ResourceLocation TYPE = FallenGemsAffixes.id("fortify");
 
     protected final Map<LootRarity, StepFunction> values;
     protected final Set<LootCategory>             categories;
@@ -107,24 +110,25 @@ public class FortifyAffix extends Affix implements EntityAffixBehavior {
         return total;
     }
 
-     @Override
-     public void tickEntityAffix(LivingEntity entity, LootRarity rarity, float level) {
-         Vec3 lastPos = entity.position();
-         DelayedTaskScheduler.schedule(entity.level(), 1, () -> {
-             if (!entity.isAlive()) return;
-             AttributeInstance armorAttr = entity.getAttribute(Attributes.ARMOR);
-             if (armorAttr == null) return;
-             armorAttr.removeModifier(ENTITY_FORTIFY_ID);
-             float bonus = values.get(rarity).get(level);
-             if (bonus <= 0f) return;
-             if (entity.position().distanceToSqr(lastPos) < 0.001) {
-                 double base = armorAttr.getValue();
-                 armorAttr.addTransientModifier(new AttributeModifier(
-                         ENTITY_FORTIFY_ID, base * bonus,
-                         AttributeModifier.Operation.ADD_VALUE));
-             }
-         });
-     }
+    @Override
+    public void onTickE(EntityAffixInstance inst) {
+        LivingEntity entity = inst.entity();
+        Vec3 lastPos = entity.position();
+        DelayedTaskScheduler.schedule(entity.level(), 1, () -> {
+            if (!entity.isAlive()) return;
+            AttributeInstance armorAttr = entity.getAttribute(Attributes.ARMOR);
+            if (armorAttr == null) return;
+            armorAttr.removeModifier(ENTITY_FORTIFY_ID);
+            float bonus = values.get(inst.rarity().get()).get(inst.level());
+            if (bonus <= 0f) return;
+            if (entity.position().distanceToSqr(lastPos) < 0.001) {
+                double base = armorAttr.getValue();
+                armorAttr.addTransientModifier(new AttributeModifier(
+                        ENTITY_FORTIFY_ID, base * bonus,
+                        AttributeModifier.Operation.ADD_VALUE));
+            }
+        });
+    }
 
     @Override
     public boolean canApplyTo(ItemStack stack, LootCategory cat, LootRarity rarity) {
@@ -141,5 +145,5 @@ public class FortifyAffix extends Affix implements EntityAffixBehavior {
     }
 
     @Override
-    public Codec<? extends Affix> getCodec() { return CODEC; }
+    public Codec getCodec() { return CODEC; }
 }

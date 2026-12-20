@@ -2,6 +2,7 @@ package net.kayn.fallen_gems_affixes.adventure.entity.affix.special;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.kayn.fallen_gems_affixes.adventure.entity.EntityAffixInstance;
 import net.kayn.fallen_gems_affixes.adventure.entity.affix.EntityAffix;
 import net.kayn.fallen_gems_affixes.adventure.entity.affix.ScaledValue;
 import net.minecraft.resources.ResourceLocation;
@@ -10,6 +11,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.phys.AABB;
+import net.rtxyd.fallen.lib.runtime.forgemod.util.DamageUtil;
+import net.rtxyd.fallen.lib.util.MutableBoolean;
 
 public class ApexAffix extends EntityAffix {
 
@@ -29,13 +32,15 @@ public class ApexAffix extends EntityAffix {
     }
 
     @Override
-    public void doPostAttackE(LivingEntity entity, Entity target, float level) {
-        if (!(target instanceof LivingEntity living)) return;
+    public float onHitE(EntityAffixInstance inst, Entity target, float damage) {
+        if (!(target instanceof LivingEntity living)) return damage;
+        LivingEntity entity = inst.entity();
         AABB box = entity.getBoundingBox().inflate(checkRadius);
         boolean alone = entity.level().getEntitiesOfClass(Monster.class, box, e -> e != entity).isEmpty();
-        if (!alone) return;
+        if (!alone) return damage;
         DamageSource src = entity.damageSources().mobAttack(entity);
-        living.hurt(src, bonusDamage.get(level));
+        DamageUtil.hurtNoRecurse(src, living, bonusDamage.get(inst.level()));
+        return damage;
     }
 
     @Override public ResourceLocation getType()              { return TYPE; }

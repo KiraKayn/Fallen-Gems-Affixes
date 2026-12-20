@@ -2,6 +2,7 @@ package net.kayn.fallen_gems_affixes.adventure.entity.affix.special;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.kayn.fallen_gems_affixes.adventure.entity.EntityAffixInstance;
 import net.kayn.fallen_gems_affixes.adventure.entity.affix.EntityAffix;
 import net.kayn.fallen_gems_affixes.adventure.entity.affix.ScaledValue;
 import net.minecraft.resources.ResourceLocation;
@@ -33,7 +34,8 @@ public class EnrageAffix extends EntityAffix {
     }
 
     @Override
-    public void onTickE(LivingEntity entity, float level) {
+    public void onTickE(EntityAffixInstance inst) {
+        LivingEntity entity = inst.entity();
         boolean enraged = (entity.getHealth() / entity.getMaxHealth()) <= threshold;
 
         AttributeInstance atk = entity.getAttribute(Attributes.ATTACK_DAMAGE);
@@ -41,9 +43,9 @@ public class EnrageAffix extends EntityAffix {
 
         if (enraged) {
             if (atk != null && atk.getModifier(ATK_ID) == null)
-                atk.addTransientModifier(new AttributeModifier(ATK_ID, attackBoost.get(level), AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+                atk.addTransientModifier(new AttributeModifier(ATK_ID, attackBoost.get(inst.level()), AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
             if (spd != null && spd.getModifier(SPD_ID) == null)
-                spd.addTransientModifier(new AttributeModifier(SPD_ID, speedBoost.get(level), AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+                spd.addTransientModifier(new AttributeModifier(SPD_ID, speedBoost.get(inst.level()), AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
         } else {
             if (atk != null) atk.removeModifier(ATK_ID);
             if (spd != null) spd.removeModifier(SPD_ID);

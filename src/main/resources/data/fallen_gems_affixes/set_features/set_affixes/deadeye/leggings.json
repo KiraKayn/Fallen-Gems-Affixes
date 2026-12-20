@@ -1,0 +1,11 @@
+{
+  "type": "fallen_gems_affixes:deadeye_leggings",
+  "base": {
+    "set_bonus": "fallen_gems_affixes:deadeye",
+    "resource": "fallen_gems_affixes:focus"
+  },
+  "crit_damage_per_stack": 0.05,
+  "max_stacks": 5,
+  "stack_reset_delay_ticks": 60,
+  "consume_bonus_per_stack": 0.08
+}

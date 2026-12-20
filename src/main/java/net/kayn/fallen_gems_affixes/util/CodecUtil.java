@@ -9,26 +9,45 @@ import dev.shadowsoffire.apotheosis.Apotheosis;
 import dev.shadowsoffire.apotheosis.affix.Affix;
 import dev.shadowsoffire.apotheosis.affix.AffixRegistry;
 import dev.shadowsoffire.apotheosis.socket.gem.bonus.GemBonus;
-import net.kayn.fallen_gems_affixes.FallenGemsAffixes;
 import net.kayn.fallen_gems_affixes.mixin.accessor.DynamicRegistryAccessor;
-import net.kayn.fallen_gems_affixes.types.util.Indexed;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.neoforged.fml.ModList;
+import net.rtxyd.fallen.lib.runtime.forgemod.util.FriendlyByteBufCodec;
+import net.rtxyd.fallen.lib.runtime.forgemod.util.Indexed;
 
 import java.util.*;
 import java.util.function.Function;
+import java.util.function.Supplier;
 
 public class CodecUtil {
     public static final Codec<Holder<MobEffect>> HOLDER_MOB_EFFECT_CODEC = BuiltInRegistries.MOB_EFFECT.holderByNameCodec();
+
+    public static <T> FriendlyByteBufCodec<T> unitCodecF(Supplier<T> ctor) {
+        return new FriendlyByteBufCodec<T>() {
+            @Override
+            public T decode(FriendlyByteBuf friendlyByteBuf) {
+                return ctor.get();
+            }
+
+            @Override
+            public void encode(FriendlyByteBuf o, T t) {
+            }
+        };
+    }
+
+    private static <T> DataResult<Dynamic<T>> field(Dynamic<T> dyn, String name) {
+        return dyn.get(name).flatMap(d -> DataResult.success(d)).mapError(e -> "Missing '" + name + "': " + e);
+    }
 
     public static final Codec<GemBonus> CONDITIONAL_CAT_CODEC = new Codec<>() {
 
         @Override
         public <T> DataResult<T> encode(GemBonus input, DynamicOps<T> ops, T prefix) {
-            throw new UnsupportedOperationException();
+            return DataResult.error(() -> "Encoding is not supported");
         }
 
         @Override
@@ -65,7 +84,7 @@ public class CodecUtil {
             List<Dynamic<T>> tempList = new ArrayList<>(unmodifiedTypesDyn.asList(Function.identity()));
             for (ConditionalLootCategory conCat : conCats.get().getFirst()) {
                 if (conCat.test()) {
-                    tempList.add(unmodifiedTypesDyn.createString(conCat.cat()));
+                    tempList.add(unmodifiedTypesDyn.createString(conCat.cat().toString()));
                 }
             }
             Dynamic<T> modifiedBonus = bonusDyn.set("gem_class", unmodifiedGemClass.set("types", unmodifiedTypesDyn.createList(tempList.stream())));
@@ -130,7 +149,7 @@ public class CodecUtil {
                 List<Dynamic<T>> tempList = new ArrayList<>(unmodifiableTypes.asList(Function.identity()));
                 for (ConditionalLootCategory conCat : conCats.get().getFirst()) {
                     if (conCat.test()) {
-                        tempList.add(unmodifiableTypes.createString(conCat.cat()));
+                        tempList.add(unmodifiableTypes.createString(conCat.cat().toString()));
                     }
                 }
                 affix = affix.set(categoryName, unmodifiableTypes.createList(tempList.stream()));
@@ -186,7 +205,7 @@ public class CodecUtil {
             public <R> DataResult<Pair<Indexed<T>, R>> decode(DynamicOps<R> ops, R input) {
                 return entryCodec.decode(ops, input).map(pair -> {
                     Pair<T, Integer> pairFirst = pair.getFirst();
-                    return Pair.of(Indexed.simple(pairFirst.getSecond(), pairFirst.getFirst()), pair.getSecond());
+                    return Pair.of(Indexed.simple(pairFirst.getSecond(), pairFirst.getFirst()), ops.empty());
                 });
             }
         };

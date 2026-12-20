@@ -1,0 +1,14 @@
+{
+  "loader": "neoforge:item_layers",
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "fallen_gems_affixes:items/relic_of_the_renowned"
+  },
+  "neoforge_data": {
+    "0": {
+      "color": "0xFFFFFFFF",
+      "block_light": 15,
+      "sky_light": 15
+    }
+  }
+}
