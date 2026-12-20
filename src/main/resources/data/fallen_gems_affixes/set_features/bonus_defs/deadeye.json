@@ -1,0 +1,11 @@
+{
+  "type": "fallen_gems_affixes:set_bonus",
+  "base": {
+    "thresholds": [
+      { "threshold": 2, "piece": "fallen_gems_affixes:deadeye/tier1"},
+      { "threshold": 3, "piece": "fallen_gems_affixes:deadeye/tier2"},
+      { "threshold": 4, "piece": "fallen_gems_affixes:deadeye/tier3"},
+      { "threshold": 5, "piece": "fallen_gems_affixes:deadeye/tier4"}
+    ]
+  }
+}

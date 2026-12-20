@@ -3,11 +3,13 @@ package net.kayn.fallen_gems_affixes.adventure.entity.affix.special;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.kayn.fallen_gems_affixes.FallenGemsAffixes;
+import net.kayn.fallen_gems_affixes.adventure.entity.EntityAffixInstance;
 import net.kayn.fallen_gems_affixes.adventure.entity.affix.EntityAffix;
 import net.kayn.fallen_gems_affixes.adventure.entity.affix.ScaledValue;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -49,7 +51,8 @@ public class PackLeaderAffix extends EntityAffix {
     }
 
     @Override
-    public void onTickE(LivingEntity entity, float level) {
+    public void onTickE(EntityAffixInstance inst) {
+        LivingEntity entity = inst.entity();
         if (!(entity.level() instanceof ServerLevel serverLevel)) return;
 
         UUID leaderId = entity.getUUID();
@@ -62,8 +65,8 @@ public class PackLeaderAffix extends EntityAffix {
 
         Set<UUID> nowBuffed = new HashSet<>();
         for (Mob mob : inRange) {
-            applyOrRefresh(mob, Attributes.ATTACK_DAMAGE, ATK_ID, attackBoost.get(level));
-            applyOrRefresh(mob, Attributes.MOVEMENT_SPEED, SPD_ID, speedBoost.get(level));
+            applyOrRefresh(mob, Attributes.ATTACK_DAMAGE, ATK_ID, attackBoost.get(inst.level()));
+            applyOrRefresh(mob, Attributes.MOVEMENT_SPEED, SPD_ID, speedBoost.get(inst.level()));
             nowBuffed.add(mob.getUUID());
         }
 
@@ -83,7 +86,9 @@ public class PackLeaderAffix extends EntityAffix {
         }
     }
 
-    public static void onLeaderDeath(LivingEntity leader) {
+    @Override
+    public void onDeathE(EntityAffixInstance inst, DamageSource src) {
+        LivingEntity leader = inst.entity();
         Set<UUID> buffed = BUFFED_MOBS.remove(leader.getUUID());
         if (buffed == null || buffed.isEmpty()) return;
         if (!(leader.level() instanceof ServerLevel serverLevel)) return;

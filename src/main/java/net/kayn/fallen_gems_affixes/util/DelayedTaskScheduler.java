@@ -10,7 +10,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import java.util.ArrayList;
 import java.util.List;
 
-@EventBusSubscriber(modid = "fallen_gems_affixes")
+@EventBusSubscriber
 public final class DelayedTaskScheduler {
 
     private static final List<ScheduledTask> PENDING = new ArrayList<>();

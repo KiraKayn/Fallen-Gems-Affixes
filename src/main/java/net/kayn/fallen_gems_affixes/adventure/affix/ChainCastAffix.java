@@ -11,8 +11,8 @@ import io.redspace.ironsspellbooks.api.magic.MagicData;
 import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import net.kayn.fallen_gems_affixes.FallenGemsAffixes;
-import net.kayn.fallen_gems_affixes.event.SpellEventHandler;
 import net.kayn.fallen_gems_affixes.util.DelayedTaskScheduler;
+import net.kayn.fallen_gems_affixes.util.MiscUtil;
 import net.kayn.fallen_gems_affixes.util.SpellCastUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -25,22 +25,14 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.util.AttributeTooltipContext;
 
-import java.util.*;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import java.util.UUID;
 
 public class ChainCastAffix extends Affix {
 
     private static final int MIN_DELAY_TICKS = 2;
-    private static final Map<String, Map<UUID, Long>> COOLDOWNS = new HashMap<>();
-
-    public static boolean isOnCooldown(String id, LivingEntity entity) {
-        Map<UUID, Long> cdMap = COOLDOWNS.getOrDefault(id, Collections.emptyMap());
-        return cdMap.getOrDefault(entity.getUUID(), 0L) > entity.level().getGameTime();
-    }
-
-    public static void startCooldown(String id, LivingEntity entity, int durationTicks) {
-        COOLDOWNS.computeIfAbsent(id, k -> new HashMap<>())
-                .put(entity.getUUID(), entity.level().getGameTime() + durationTicks);
-    }
 
     public static final Codec<ChainCastAffix> CODEC = RecordCodecBuilder.create(inst -> inst.group(
             affixDef(),
@@ -76,8 +68,8 @@ public class ChainCastAffix extends Affix {
 
     public void onSpellCast(LivingEntity caster, String castSpellId, LivingEntity spellTarget, LootRarity rarity) {
         if (caster.level().isClientSide()) return;
-        if (SpellCastAffix.isCurrentlyTriggering(caster)) return;
-        if (isOnCooldown(this.id().toString(), caster)) return;
+        if (SpellCastUtil.isCurrentlyTriggering(caster)) return;
+        if (MiscUtil.isOnCooldown(this.id(), caster)) return;
 
         if (castSpellId == null) {
             if (this.triggerSpell.isPresent()) return;
@@ -101,7 +93,7 @@ public class ChainCastAffix extends Affix {
         LivingEntity actualTarget = resolveTarget(caster, spellTarget);
 
         int cooldownTicks = getEffectiveCooldown(rarity);
-        if (cooldownTicks > 0) startCooldown(this.id().toString(), caster, cooldownTicks);
+        if (cooldownTicks > 0) MiscUtil.startCooldown(this.id(), caster, cooldownTicks);
 
         MinecraftServer server = caster.level().getServer();
         if (server == null) return;
@@ -120,10 +112,10 @@ public class ChainCastAffix extends Affix {
             return;
         }
 
-        SpellCastAffix.setTriggering(caster, true);
+        SpellCastUtil.setTriggering(caster, true);
         try {
             if (caster.level() instanceof ServerLevel sl) {
-                UUID lastTargetId = SpellEventHandler.LAST_SPELL_DAMAGE_TARGET.get(caster.getUUID());
+                UUID lastTargetId = SpellCastUtil.getLastTarget(caster);
                 if (lastTargetId != null) {
                     Entity lastTarget = sl.getEntity(lastTargetId);
                     if (lastTarget instanceof LivingEntity le && !le.isRemoved()) le.invulnerableTime = 0;
@@ -135,7 +127,7 @@ public class ChainCastAffix extends Affix {
             FallenGemsAffixes.LOGGER.warn("ChainCastAffix: spell {} cast failed: {}",
                     this.spell.getSpellId(), e.getMessage());
         } finally {
-            server.execute(() -> SpellCastAffix.setTriggering(caster, false));
+            server.execute(() -> SpellCastUtil.setTriggering(caster, false));
         }
     }
 

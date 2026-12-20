@@ -1,21 +1,27 @@
 package net.kayn.fallen_gems_affixes.util;
 
-import net.minecraft.core.registries.Registries;
+import net.kayn.fallen_gems_affixes.Fallen;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 
 public class BossUtil {
 
-    private static final TagKey<EntityType<?>> FORGE_BOSSES =
-            TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.parse("neoforge:bosses"));
+    public static boolean isBoos(LivingEntity entity) {
+        return entity.getType().is(Fallen.Tags.FORGE_BOSSES)
+                || entity.getType().is(Fallen.Tags.BOSS_TAG)
+                || isApotheosisBoss(entity);
+    }
 
     public static boolean isBoss(LivingEntity entity, TagKey<EntityType<?>> extraBossTag) {
-        return entity.getType().is(FORGE_BOSSES)
+        return entity.getType().is(Fallen.Tags.FORGE_BOSSES)
                 || entity.getType().is(extraBossTag)
                 || isApotheosisBoss(entity);
+    }
+
+    public static boolean isExtraBossTag(LivingEntity entity, TagKey<EntityType<?>> extraBossTag) {
+        return entity.getType().is(extraBossTag);
     }
 
     public static boolean isApotheosisBoss(LivingEntity entity) {

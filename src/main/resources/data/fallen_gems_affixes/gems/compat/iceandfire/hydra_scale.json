@@ -1,0 +1,52 @@
+{
+  "neoforge:conditions": [{
+    "type": "neoforge:mod_loaded",
+    "modid": "iceandfire"
+  }],
+  "type": "apotheosis:gem",
+  "weights": {
+    "quality": 0,
+    "weight": 1
+  },
+  "dimensions": [
+  ],
+  "unique": true,
+  "min_purity": "cracked",
+  "bonuses": [
+    {
+      "type": "fallen_gems_affixes:hydra",
+      "gem_class": {
+        "key": "chestplate",
+        "types": [
+          "apotheosis:chestplate"
+        ]
+      },
+      "values": {
+        "cracked": {
+          "reduction": 0.05,
+          "fire_penalty": 0.10
+        },
+        "chipped": {
+          "reduction": 0.075,
+          "fire_penalty": 0.20
+        },
+        "flawed": {
+          "reduction": 0.10,
+          "fire_penalty": 0.30
+        },
+        "normal": {
+          "reduction": 0.125,
+          "fire_penalty": 0.40
+        },
+        "flawless": {
+          "reduction": 0.15,
+          "fire_penalty": 0.50
+        },
+        "perfect": {
+          "reduction": 0.20,
+          "fire_penalty": 0.60
+        }
+      }
+    }
+  ]
+}

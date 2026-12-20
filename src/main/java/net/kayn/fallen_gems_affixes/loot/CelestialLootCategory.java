@@ -3,6 +3,9 @@ package net.kayn.fallen_gems_affixes.loot;
 import dev.shadowsoffire.apotheosis.loot.LootCategory;
 import dev.shadowsoffire.apothic_attributes.api.ALObjects;
 import net.kayn.fallen_gems_affixes.util.LootCategoryUtil;
+import net.minecraft.world.item.BowItem;
+import net.minecraft.world.item.CrossbowItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.thecelestialworkshop.celestisynth.api.item.CSWeapon;
 
@@ -25,14 +28,16 @@ public class CelestialLootCategory {
     );
 
     private static boolean isCelestialMelee(ItemStack stack) {
-        return stack.getItem() instanceof CSWeapon && !isRanged(stack);
+        return stack.getItem() instanceof CSWeapon && !isRanged(stack.getItem());
     }
 
     private static boolean isCelestialRanged(ItemStack stack) {
-        return stack.getItem() instanceof CSWeapon && isRanged(stack);
+        return stack.getItem() instanceof CSWeapon && isRanged(stack.getItem());
     }
 
-    private static boolean isRanged(ItemStack stack) {
-        return LootCategory.forItem(stack).isRanged();
+    private static boolean isRanged(Item item) {
+        return item instanceof BowItem || item instanceof CrossbowItem;
     }
+
+    public static void bootstrap() {}
 }

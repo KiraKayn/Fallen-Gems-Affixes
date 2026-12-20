@@ -1,4 +1,5 @@
 {
+  "attribute.fallen_gems_affixes.max_health_damage": "Max Health Damage",
   "affix.fallen_gems_affixes.infinity": "∞",
   "bonus.fallen_gems_affixes:permanent_effect": "Gain %s",
 
@@ -6,6 +7,50 @@
   "affix.fallen_gems_affixes.target.spell_damage_target": "On spell damage, inflict %s",
   "affix.fallen_gems_affixes.target.spell_heal_self": "On spell heal, gain %s",
   "affix.fallen_gems_affixes.target.spell_heal_target": "On spell heal, grant %s",
+
+  "affix.fallen_gems_affixes.trigger.spell_damage": "On spell damage, cast %s",
+  "affix.fallen_gems_affixes.trigger.spell_damage.self": "On spell damage, self-cast %s",
+  "affix.fallen_gems_affixes.trigger.spell_heal": "On spell heal, cast %s",
+  "affix.fallen_gems_affixes.trigger.spell_heal.self": "On spell heal, self-cast %s",
+  "affix.fallen_gems_affixes.trigger.melee_hit": "On hit, cast %s",
+  "affix.fallen_gems_affixes.trigger.melee_hit.self": "On hit, self-cast %s",
+  "affix.fallen_gems_affixes.trigger.projectile_hit": "On projectile hit, cast %s",
+  "affix.fallen_gems_affixes.trigger.projectile_hit.self": "On projectile hit, self-cast %s",
+  "affix.fallen_gems_affixes.trigger.hurt": "When attacked, cast %s",
+  "affix.fallen_gems_affixes.trigger.hurt.self": "When attacked, self-cast %s",
+
+  "affix.fallen_gems_affixes:gun/attribute/projectile_speed": "Accelerated",
+  "affix.fallen_gems_affixes:gun/attribute/projectile_speed.suffix": "of Velocity",
+
+  "affix.fallen_gems_affixes:gun/attribute/spread_reduction": "Precise",
+  "affix.fallen_gems_affixes:gun/attribute/spread_reduction.suffix": "of Accuracy",
+
+  "affix.fallen_gems_affixes:gun/attribute/reload_speed": "Swift",
+  "affix.fallen_gems_affixes:gun/attribute/reload_speed.suffix": "of Quick Hands",
+
+  "affix.fallen_gems_affixes:gun/attribute/bullet_damage": "Powerful",
+  "affix.fallen_gems_affixes:gun/attribute/bullet_damage.suffix": "of Destruction",
+
+  "affix.fallen_gems_affixes:celestial_weapons/attribute/astral": "Astral",
+  "affix.fallen_gems_affixes:celestial_weapons/attribute/astral.suffix": "of the Stars",
+
+  "affix.fallen_gems_affixes:celestial_weapons/attribute/astral_might": "Astral Might",
+  "affix.fallen_gems_affixes:celestial_weapons/attribute/astral_might.suffix": "of Cosmic Power",
+
+  "affix.fallen_gems_affixes:celestial_weapons/attribute/fateweaver": "Fateweaver",
+  "affix.fallen_gems_affixes:celestial_weapons/attribute/fateweaver.suffix": "of Twisting Fate",
+
+  "affix.fallen_gems_affixes:celestial_weapons/attribute/rift_dancer": "Rift Dancer",
+  "affix.fallen_gems_affixes:celestial_weapons/attribute/rift_dancer.suffix": "of Perfect Motion",
+
+  "affix.fallen_gems_affixes:celestial_weapons/attribute/soulflare": "Soulflare",
+  "affix.fallen_gems_affixes:celestial_weapons/attribute/soulflare.suffix": "of Burning Spirit",
+
+  "affix.fallen_gems_affixes:celestial_weapons/attribute/voidburst": "Voidburst",
+  "affix.fallen_gems_affixes:celestial_weapons/attribute/voidburst.suffix": "of the Abyss",
+
+  "affix.fallen_gems_affixes:celestial_weapons/attribute/voidrend": "Voidrend",
+  "affix.fallen_gems_affixes:celestial_weapons/attribute/voidrend.suffix": "of Dimensional Rupture",
 
   "affix.fallen_gems_affixes:heavy_weapon/attribute/annihilate": "Annihilate",
   "affix.fallen_gems_affixes:heavy_weapon/attribute/annihilate.suffix": "of the Devouring Void",
@@ -58,6 +103,9 @@
   "affix.fallen_gems_affixes:staffs/attribute/overclocked": "Overclocked",
   "affix.fallen_gems_affixes:staffs/attribute/overclocked.suffix": "of Technomancy",
 
+  "affix.fallen_gems_affixes:staffs/attribute/drenched": "Drenched",
+  "affix.fallen_gems_affixes:staffs/attribute/drenched.suffix": "of the Sea",
+
   "affix.fallen_gems_affixes:staffs/mob_effect/acidic": "Acidic",
   "affix.fallen_gems_affixes:staffs/mob_effect/acidic.suffix": "of Corrosion",
 
@@ -105,5 +153,623 @@
   "bonus.fallen_gems_affixes:multi_effect.desc.but_and": "%s, but %s and %s",
 
   "bonus.fallen_gems_affixes.boss_slayer": "Boss Slayer",
-  "bonus.fallen_gems_affixes.boss_slayer.desc": "+%s%% Damage to Bosses"
+  "bonus.fallen_gems_affixes.boss_slayer.desc": "+%s%% Damage to Bosses",
+
+  "bonus.fallen_gems_affixes.boss_resistance": "Boss Resistance",
+  "bonus.fallen_gems_affixes.boss_resistance.desc": "%s%% Damage Reduction against Bosses",
+
+  "bonus.fallen_gems_affixes.dragon_slayer.desc": "+%s%% Damage to Dragons",
+  "bonus.fallen_gems_affixes.dragon_resistance.desc": "%s%% Damage Reduction against Dragons",
+
+  "bonus.fallen_gems_affixes.hydra.desc": "Gain %s%% Damage Reduction, Fire deals %s%% more Damage to you",
+
+  "bonus.fallen_gems_affixes.wet_damage.desc": "+%s%% Damage while wet",
+  "bonus.fallen_gems_affixes.wet_resistance.desc": "+%s%% Damage Reduction while wet",
+
+  "affix.fallen_gems_affixes:celestial_weapons/mob_effect/astral_wisdom": "Enlightened",
+  "affix.fallen_gems_affixes:celestial_weapons/mob_effect/astral_wisdom.suffix": "of Insight",
+
+  "affix.fallen_gems_affixes:celestial_weapons/mob_effect/blood_moon": "Crimson",
+  "affix.fallen_gems_affixes:celestial_weapons/mob_effect/blood_moon.suffix": "of the Blood Moon",
+
+  "affix.fallen_gems_affixes:celestial_weapons/mob_effect/eclipsing": "Shaded",
+  "affix.fallen_gems_affixes:celestial_weapons/mob_effect/eclipsing.suffix": "of Eclipse",
+
+  "affix.fallen_gems_affixes:celestial_weapons/mob_effect/starbreak": "Fractured",
+  "affix.fallen_gems_affixes:celestial_weapons/mob_effect/starbreak.suffix": "of Starbreak",
+
+  "affix.fallen_gems_affixes:celestial_weapons/mob_effect/starstep": "Fleet",
+  "affix.fallen_gems_affixes:celestial_weapons/mob_effect/starstep.suffix": "of Starstep",
+
+  "affix.fallen_gems_affixes:celestial_weapons/attribute/solar_flare": "Solar Flare",
+  "affix.fallen_gems_affixes:celestial_weapons/attribute/solar_flare.suffix": "of the Sunfire",
+
+  "affix.fallen_gems_affixes:celestial_weapons/attribute/stellar_bloom": "Stellar Bloom",
+  "affix.fallen_gems_affixes:celestial_weapons/attribute/stellar_bloom.suffix": "of Cosmic Growth",
+
+  "affix.fallen_gems_affixes:celestial_weapons/attribute/radiant_dawn": "Radiant Dawn",
+  "affix.fallen_gems_affixes:celestial_weapons/attribute/radiant_dawn.suffix": "of Ascension",
+
+  "affix.fallen_gems_affixes:celestial_weapons/attribute/cosmic_whisper": "Cosmic Whisper",
+  "affix.fallen_gems_affixes:celestial_weapons/attribute/cosmic_whisper.suffix": "of the Void mind",
+
+  "affix.fallen_gems_affixes:celestial_weapons/attribute/storm_star": "Storm Star",
+  "affix.fallen_gems_affixes:celestial_weapons/attribute/storm_star.suffix": "of Skyfire",
+
+  "affix.fallen_gems_affixes:celestial_weapons/attribute/nova_impact": "Nova Impact",
+  "affix.fallen_gems_affixes:celestial_weapons/attribute/nova_impact.suffix": "of Evocation",
+
+  "affix.fallen_gems_affixes:celestial_weapons/attribute/glacial_orbit": "Glacial Orbit",
+  "affix.fallen_gems_affixes:celestial_weapons/attribute/glacial_orbit.suffix": "of Deep Winter",
+
+  "affix.fallen_gems_affixes:celestial_weapons/attribute/red_moon": "Red Moon",
+  "affix.fallen_gems_affixes:celestial_weapons/attribute/red_moon.suffix": "of Sanguine Eclipse",
+
+  "affix.fallen_gems_affixes:celestial_weapons/attribute/void_echo": "Void Echo",
+  "affix.fallen_gems_affixes:celestial_weapons/attribute/void_echo.suffix": "of the End",
+
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/astral": "Astral",
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/astral.suffix": "of the Stars",
+
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/astral_might": "Astral Might",
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/astral_might.suffix": "of Cosmic Power",
+
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/fateweaver": "Fateweaver",
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/fateweaver.suffix": "of Twisting Fate",
+
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/rift_dancer": "Rift Dancer",
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/rift_dancer.suffix": "of Perfect Motion",
+
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/soulflare": "Soulflare",
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/soulflare.suffix": "of Burning Spirit",
+
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/voidburst": "Voidburst",
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/voidburst.suffix": "of the Abyss",
+
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/voidrend": "Voidrend",
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/voidrend.suffix": "of Dimensional Rupture",
+
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/mystic": "Mystic",
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/mystic.suffix": "of Spellcasting",
+
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/restorative": "Restorative",
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/restorative.suffix": "of Mana Renewal",
+
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/verdant": "Verdant",
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/verdant.suffix": "of the Wild",
+
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/wellspring": "Wellspring",
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/wellspring.suffix": "of Inner Reserve",
+
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/stormcharged": "Stormcharged",
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/stormcharged.suffix": "of the Storm",
+
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/frostbound": "Frostbound",
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/frostbound.suffix": "of the Frozen Path",
+
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/sanctified": "Sanctified",
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/sanctified.suffix": "of Divine Light",
+
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/blazing": "Blazing",
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/blazing.suffix": "of Flame",
+
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/empowered": "Empowered",
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/empowered.suffix": "of Arcane Surge",
+
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/voidtouched": "Voidtouched",
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/voidtouched.suffix": "of the End",
+
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/swift": "Swift",
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/swift.suffix": "of Quick Casting",
+
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/sanguine": "Sanguine",
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/sanguine.suffix": "of Blood Magic",
+
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/whispered": "Whispering",
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/whispered.suffix": "of the Eldritch",
+
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/mob_effect/astral_wisdom": "Enlightened",
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/mob_effect/astral_wisdom.suffix": "of Insight",
+
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/mob_effect/blood_moon": "Crimson",
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/mob_effect/blood_moon.suffix": "of the Blood Moon",
+
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/mob_effect/eclipsing": "Shaded",
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/mob_effect/eclipsing.suffix": "of Eclipse",
+
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/mob_effect/starbreak": "Fractured",
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/mob_effect/starbreak.suffix": "of Starbreak",
+
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/mob_effect/starstep": "Fleet",
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/mob_effect/starstep.suffix": "of Starstep",
+
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/solar_flare": "Solar Flare",
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/solar_flare.suffix": "of the Sunfire",
+
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/stellar_bloom": "Stellar Bloom",
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/stellar_bloom.suffix": "of Cosmic Growth",
+
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/radiant_dawn": "Radiant Dawn",
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/radiant_dawn.suffix": "of Ascension",
+
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/cosmic_whisper": "Cosmic Whisper",
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/cosmic_whisper.suffix": "of the Void mind",
+
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/storm_star": "Storm Star",
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/storm_star.suffix": "of Skyfire",
+
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/nova_impact": "Nova Impact",
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/nova_impact.suffix": "of Evocation",
+
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/glacial_orbit": "Glacial Orbit",
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/glacial_orbit.suffix": "of Deep Winter",
+
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/red_moon": "Red Moon",
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/red_moon.suffix": "of Sanguine Eclipse",
+
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/void_echo": "Void Echo",
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/void_echo.suffix": "of the End",
+
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/resonant": "Resonant",
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/resonant.suffix": "of Sound",
+
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/voidbound": "Voidbound",
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/voidbound.suffix": "of the Abyss",
+
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/overclocked": "Overclocked",
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/overclocked.suffix": "of Technomancy",
+
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/drenched": "Drenched",
+  "affix.fallen_gems_affixes:apotheotic_additions_compat/attribute/drenched.suffix": "of the Sea",
+
+  "affix.fallen_gems_affixes:armor/spell/fangward": "Fangward",
+  "affix.fallen_gems_affixes:armor/spell/fangward.suffix": "of the Sentinel",
+
+  "affix.fallen_gems_affixes:armor/spell/frostborn": "Frostborn",
+  "affix.fallen_gems_affixes:armor/spell/frostborn.suffix": "of the Glacier",
+
+  "affix.fallen_gems_affixes:armor/spell/crimsonthorn": "Crimsonthorn",
+  "affix.fallen_gems_affixes:armor/spell/crimsonthorn.suffix": "of Piercing Pain",
+
+  "affix.fallen_gems_affixes:armor/spell/vitality": "Vitality",
+  "affix.fallen_gems_affixes:armor/spell/vitality.suffix": "of Renewal",
+
+  "affix.fallen_gems_affixes:armor/spell/warding": "Warding",
+  "affix.fallen_gems_affixes:armor/spell/warding.suffix": "of the Aegis",
+
+  "affix.fallen_gems_affixes:armor/spell/pyroclastic": "Pyroclastic",
+  "affix.fallen_gems_affixes:armor/spell/pyroclastic.suffix": "of the Inferno",
+
+  "affix.fallen_gems_affixes:heavy_weapon/spell/ravener": "Ravener",
+  "affix.fallen_gems_affixes:heavy_weapon/spell/ravener.suffix": "of the Maw",
+
+  "affix.fallen_gems_affixes:heavy_weapon/spell/detonant": "Detonant",
+  "affix.fallen_gems_affixes:heavy_weapon/spell/detonant.suffix": "of Chain Ruin",
+
+  "affix.fallen_gems_affixes:heavy_weapon/spell/blazebound": "Blazebound",
+  "affix.fallen_gems_affixes:heavy_weapon/spell/blazebound.suffix": "of the Phoenix",
+
+  "affix.fallen_gems_affixes:heavy_weapon/spell/glaciar": "Glacial",
+  "affix.fallen_gems_affixes:heavy_weapon/spell/glaciar.suffix": "of Frozen Tempest",
+
+  "affix.fallen_gems_affixes:staffs/spell/bastion": "Bastion",
+  "affix.fallen_gems_affixes:staffs/spell/bastion.suffix": "of Endurance",
+
+  "affix.fallen_gems_affixes:staffs/spell/radiant": "Radiant",
+  "affix.fallen_gems_affixes:staffs/spell/radiant.suffix": "of Divine Judgement",
+
+  "affix.fallen_gems_affixes:staffs/spell/stormlash": "Stormlash",
+  "affix.fallen_gems_affixes:staffs/spell/stormlash.suffix": "of Thundering Wrath",
+
+  "affix.fallen_gems_affixes:staffs/spell/hemospike": "Hemospike",
+  "affix.fallen_gems_affixes:staffs/spell/hemospike.suffix": "of the Scarlet Fang",
+
+  "affix.fallen_gems_affixes:sword/spell/seraphel": "Seraphel",
+  "affix.fallen_gems_affixes:sword/spell/seraphel.suffix": "of Sacred Judgment",
+
+  "affix.fallen_gems_affixes:sword/spell/pyroclaw": "Pyroclaw",
+  "affix.fallen_gems_affixes:sword/spell/pyroclaw.suffix": "of Blazing Fury",
+
+  "affix.fallen_gems_affixes:sword/spell/bloody_slash": "Blood Slashing",
+  "affix.fallen_gems_affixes:sword/spell/bloody_slash.suffix": "of the Crimson Tide",
+
+  "affix.fallen_gems_affixes:ranged_weapons/spell/arcane_arrow": "Arcane Arrow",
+  "affix.fallen_gems_affixes:ranged_weapons/spell/arcane_arrow.suffix": "of Mystical Force",
+
+  "affix.fallen_gems_affixes:ranged_weapons/spell/venomshot": "Venomshot",
+  "affix.fallen_gems_affixes:ranged_weapons/spell/venomshot.suffix": "of Corrosion",
+
+  "affix.fallen_gems_affixes:ranged_weapons/spell/volleystrike": "Volleystrike",
+  "affix.fallen_gems_affixes:ranged_weapons/spell/volleystrike.suffix": "of Piercing Rain",
+
+  "affix.fallen_gems_affixes:soulbound": "Bounded",
+  "affix.fallen_gems_affixes:soulbound.suffix": "of the Life",
+  "affix.fallen_gems_affixes.soulbound.desc": "This item stays with you after death",
+
+  "itemGroup.fallen_gems_affixes.fallen_gems_affixes": "Fallen Gems Affixes",
+
+  "tooltip.fallen_gems_affixes.augment.categories": "Fits in:",
+
+  "item.fallen_gems_affixes.sigil_of_ascension": "Sigil of Ascension",
+  "item.fallen_gems_affixes.sigil_of_ascension.desc": "Converts a Socket slot into an Augment slot",
+  "item.fallen_gems_affixes.sigil_of_ascension.rule.desc": "Only untiered sockets can get converted",
+
+  "item.fallen_gems_affixes.augment.gem_power": "Augment of Empowerment",
+  "fallen_gems_affixes.augment.gem_power.type": "Empowerment:",
+  "fallen_gems_affixes.augment.gem_power.desc": "Increases socketed gem power to %sx",
+
+  "item.fallen_gems_affixes.augment.supremacy": "Augment of Supremacy",
+  "fallen_gems_affixes.augment.supremacy.desc": "Increases affix power to %sx",
+  "fallen_gems_affixes.augment.supremacy.type": "Supremacy:",
+
+  "item.fallen_gems_affixes.sigil_of_transmutation": "Sigil of Transmutation",
+  "item.fallen_gems_affixes.sigil_of_transmutation.desc": "Transfers affixes, sockets and gems between gear.",
+  "item.fallen_gems_affixes.sigil_of_transmutation.desc.base": "Base gear must not have any affix / augment / sockets.",
+  "item.fallen_gems_affixes.sigil_of_transmutation.desc.source": "Source gear must have the same LootCategory with base gear.",
+
+  "item.fallen_gems_affixes.sigil_of_severance": "Sigil of Severance",
+  "item.fallen_gems_affixes.sigil_of_severance.tooltip": "Removes all socketed augments from an item",
+  "text.fallen_gems_affixes.star_prefix": "★ %s",
+
+  "affix.fallen_gems_affixes.socket_bonus.desc": "This item has %s additional socket",
+  "affix.fallen_gems_affixes.socket_bonus.desc_multiple": "This item has %s additional sockets",
+  "affix.fallen_gems_affixes:socket_bonus": "Socketed",
+  "affix.fallen_gems_affixes:socket_bonus.suffix": "of Many Gems",
+
+  "item.fallen_gems_affixes.reinforced_gem_slate": "Reinforced Gem Slate",
+  "jei.fallen_gems_affixes.transmutation": "Transmutation",
+
+  "affix.fallen_gems_affixes.chain_cast": "Chain Cast: %s",
+  "affix.fallen_gems_affixes.chain_cast.trigger": " When casting: %s",
+  "affix.fallen_gems_affixes.chain_cast.any_spell": "Any spell",
+
+  "affix.fallen_gems_affixes:staffs/chain_cast/sunbeam": "Radiant",
+  "affix.fallen_gems_affixes:staffs/chain_cast/sunbeam.suffix": "of the Sunbeam",
+  "affix.fallen_gems_affixes:staffs/chain_cast/shadow_slash": "Umbral",
+  "affix.fallen_gems_affixes:staffs/chain_cast/shadow_slash.suffix": "of Shadow",
+  "affix.fallen_gems_affixes:staffs/chain_cast/stomp": "Earthshaking",
+  "affix.fallen_gems_affixes:staffs/chain_cast/stomp.suffix": "of the Stomp",
+  "affix.fallen_gems_affixes:staffs/chain_cast/sonic_boom": "Resounding",
+  "affix.fallen_gems_affixes:staffs/chain_cast/sonic_boom.suffix": "of the Sonic Boom",
+  "affix.fallen_gems_affixes:staffs/chain_cast/arrow_volley": "Volley",
+  "affix.fallen_gems_affixes:staffs/chain_cast/arrow_volley.suffix": "of the Arrow Volley",
+  "affix.fallen_gems_affixes:staffs/chain_cast/volt_strike": "Crackling",
+  "affix.fallen_gems_affixes:staffs/chain_cast/volt_strike.suffix": "of the Volt Strike",
+  "affix.fallen_gems_affixes:staffs/chain_cast/ice_spikes": "Glacial",
+  "affix.fallen_gems_affixes:staffs/chain_cast/ice_spikes.suffix": "of Ice Spikes",
+  "affix.fallen_gems_affixes:staffs/chain_cast/acupuncture": "Piercing",
+  "affix.fallen_gems_affixes:staffs/chain_cast/acupuncture.suffix": "of Acupuncture",
+  "affix.fallen_gems_affixes:staffs/chain_cast/burning_dash": "Blazing",
+  "affix.fallen_gems_affixes:staffs/chain_cast/burning_dash.suffix": "of the Burning Dash",
+
+
+  "item.fallen_gems_affixes.augment.genesis": "Augment of Genesis",
+  "fallen_gems_affixes.augment.genesis.type":  "Genesis:",
+
+  "fallen_gems_affixes.augment.genesis.desc.default":     "Starting affix & gem power: %s",
+  "fallen_gems_affixes.augment.genesis.desc.affix_boost": "Affix power per boss kill: %s",
+  "fallen_gems_affixes.augment.genesis.desc.gem_boost":   "Gem power per boss kill:   %s",
+  "fallen_gems_affixes.augment.genesis.desc.augmentation_block": "Once socketed, this item can no longer be placed in the Augmenting Table",
+
+  "fallen_gems_affixes.augment.genesis.socket_desc": "Bosses Slain: %1$s  |  Affix: %2$s  |  Gem: %3$s",
+
+  "affix.fallen_gems_affixes.mana_cost.desc": "Spells casted with this weapon cost %s%% less mana",
+
+  "affix.fallen_gems_affixes.mana_return.desc": "%s%% chance to return %s%% of a spell's mana cost on cast",
+
+  "affix.fallen_gems_affixes.mana_damage.desc": "Spells deal up to %s%% more damage based on your current mana",
+
+  "affix.fallen_gems_affixes:mana_cost": "Economical",
+  "affix.fallen_gems_affixes:mana_cost.suffix": "of Frugal Casting",
+
+  "affix.fallen_gems_affixes:mana_return": "Reclaiming",
+  "affix.fallen_gems_affixes:mana_return.suffix": "of Mana Recovery",
+
+  "affix.fallen_gems_affixes:mana_damage": "Volatile",
+  "affix.fallen_gems_affixes:mana_damage.suffix": "of Mana Surge",
+
+  "affix.fallen_gems_affixes:ranged_weapons/momentum": "Momentum",
+  "affix.fallen_gems_affixes:ranged_weapons/momentum.suffix": "of Great Distance",
+
+  "affix.fallen_gems_affixes.momentum.desc": "Arrows deal up to %s%% more Damage, scaling with travel distance [Max %s blocks]",
+
+  "affix.fallen_gems_affixes:ranged_weapons/piercing_arrow": "Piercing",
+  "affix.fallen_gems_affixes:ranged_weapons/piercing_arrow.suffix": "of Penetration",
+
+  "affix.fallen_gems_affixes.piercing_arrow.desc": "Arrows pierce through %s additional enemies",
+
+  "affix.fallen_gems_affixes:ranged_weapons/multi_shot": "Barrage",
+  "affix.fallen_gems_affixes:ranged_weapons/multi_shot.suffix": "of Many Arrows",
+
+  "affix.fallen_gems_affixes.multi_shot.desc": "Fires %s additional arrow(s) per shot",
+  "affix.fallen_gems_affixes.multi_shot.desc.bypass": "Fires %s additional arrow(s) that can hit the same target",
+
+  "affix.fallen_gems_affixes:ranged_weapons/chain_shot": "Chain Shot",
+  "affix.fallen_gems_affixes:ranged_weapons/chain_shot.suffix": "of Execution",
+
+  "affix.fallen_gems_affixes.chain_shot.desc": "Killing an enemy with an arrow fires a chain arrow at the nearest enemy within %s blocks",
+
+  "affix.fallen_gems_affixes:ranged_weapons/true_shot": "True Shot",
+  "affix.fallen_gems_affixes:ranged_weapons/true_shot.suffix": "of Inevitability",
+  "affix.fallen_gems_affixes.true_shot.desc": "Arrows ignore projectile immunity",
+
+  "affix.fallen_gems_affixes:ranged_weapons/homing": "Homing",
+  "affix.fallen_gems_affixes:ranged_weapons/homing.suffix": "of Seeking",
+  "affix.fallen_gems_affixes.homing.desc":"Arrows home toward the nearest enemy with %s%% turn rate",
+
+  "item.fallen_gems_affixes.augment.cascade": "Augment of Cascade",
+  "fallen_gems_affixes.augment.cascade.desc": "On overcrit, %s%% chance to deal %s%% more damage for that strike",
+  "fallen_gems_affixes.augment.cascade.desc_not_hold": "On overcrit, %s%% + (x%%) chance to deal %s%% + (x%%) more damage for that strike",
+  "fallen_gems_affixes.augment.cascade.scaling_hint": "Scales with Crit Chance above 100% and Crit Damage above 200%",
+  "fallen_gems_affixes.augment.cascade.type": "Cascade:",
+
+  "item.fallen_gems_affixes.augment.duality": "Augment of Duality",
+  "fallen_gems_affixes.augment.duality.desc": "Crit Chance ×%1$s | −%2$s Crit Damage | On Crit: %3$s Original / %4$s Magic",
+  "fallen_gems_affixes.augment.duality.type": "Duality:",
+  "fallen_gems_affixes.augment.duality.socket_desc": "Crit Chance ×%1$s | −%2$s Crit Damage | On Crit: %3$s Original / %4$s Magic",
+  "fallen_gems_affixes.augment.duality.desc.crit_chance": "Crit Chance ×%s",
+  "fallen_gems_affixes.augment.duality.desc.crit_damage": "−%s Crit Damage",
+  "fallen_gems_affixes.augment.duality.desc.split": "On Crit: %s Original / %s Magic",
+
+  "affix.fallen_gems_affixes.spell_focus.desc": "Same spell, same target: +%s%% damage per hit, up to %s stacks",
+  "affix.fallen_gems_affixes.mana_shield.desc": "Take %s%% less damage while above %s%% mana",
+  "affix.fallen_gems_affixes.cooldown_reset.desc": "On spell cast, %s%% chance to instantly reset that spell's cooldown",
+
+  "affix.fallen_gems_affixes:spell_focus": "Focused",
+  "affix.fallen_gems_affixes:spell_focus.suffix": "of Relentless Casting",
+  "affix.fallen_gems_affixes:staffs/mana_shield": "Warded",
+  "affix.fallen_gems_affixes:staffs/mana_shield.suffix": "of the Mana Ward",
+  "affix.fallen_gems_affixes:staffs/cooldown_reset": "Resetting",
+  "affix.fallen_gems_affixes:staffs/cooldown_reset.suffix": "of Swift Recovery",
+
+  "item.fallen_gems_affixes.affix_scroll": "Affix Scroll",
+  "item.fallen_gems_affixes.affix_scroll.empty": "No affix inscribed",
+  "item.fallen_gems_affixes.affix_scroll.tooltip": "Apply via anvil to add the affix to equipment with the same rarity",
+  "item.fallen_gems_affixes.sigil_of_erasure": "Sigil of Erasure",
+  "item.fallen_gems_affixes.sigil_of_erasure.tooltip": "Removes all scroll-applied affixes from an item",
+
+  "affix.fallen_gems_affixes.afflicted.desc": "For each negative effect on you, gain +%s%% damage and +%s%% movement speed",
+  "affix.fallen_gems_affixes:armor/afflicted": "Tormented",
+  "affix.fallen_gems_affixes:armor/afflicted.suffix": "of Spite",
+
+  "affix.fallen_gems_affixes:spellblade": "Spellblade",
+  "affix.fallen_gems_affixes:spellblade.suffix": "of the Spellblade",
+  "affix.fallen_gems_affixes:mana_leech": "Leeching",
+  "affix.fallen_gems_affixes:mana_leech.suffix": "of Mana Theft",
+  "affix.fallen_gems_affixes:berserker": "Frenzied",
+  "affix.fallen_gems_affixes:berserker.suffix": "of the Berserker",
+  "affix.fallen_gems_affixes:feast": "Feasting",
+  "affix.fallen_gems_affixes:feast.suffix": "of the Glutton",
+
+  "affix.fallen_gems_affixes.spellblade.desc": "Melee hits reduce all active spell cooldowns by %ss",
+  "affix.fallen_gems_affixes.mana_leech.desc":"On hit, restore %s%% of your missing mana",
+  "affix.fallen_gems_affixes.berserker.desc": "Same target: +%s%% damage per hit, resets on switch or hit taken",
+  "affix.fallen_gems_affixes.feast.desc": "On kill, restore %s%% of your maximum health",
+
+  "affix.fallen_gems_affixes:armor/adaptive": "Adaptive",
+  "affix.fallen_gems_affixes:armor/adaptive.suffix": "of Adaptation",
+  "affix.fallen_gems_affixes:armor/fortify": "Fortified",
+  "affix.fallen_gems_affixes:armor/fortify.suffix": "of the Bulwark",
+
+  "affix.fallen_gems_affixes.adaptive.desc": "When hit, gain +%s%% damage reduction against that damage type [Max: %s%%] [%ss]",
+
+  "affix.fallen_gems_affixes.fortify.desc":  "While standing still, gain +%s%% of your base armor value as bonus armor",
+
+  "affix.fallen_gems_affixes:breaker/prospector": "Prospector's",
+  "affix.fallen_gems_affixes:breaker/prospector.suffix": "of Prospecting",
+  "affix.fallen_gems_affixes.prospector.desc": "Nearby ores within %s blocks glow through walls",
+
+  "affix.fallen_gems_affixes.mana_block.desc": "While above %s mana, transfer %s%% incoming damage to mana loss, costing extra %s%% max mana per hit.",
+  "affix.fallen_gems_affixes:shield/mana_block": "Buffered",
+  "affix.fallen_gems_affixes:shield/mana_block.suffix": "of Mana",
+
+  "button.fallen_gems_affixes.scroll_affix_no_reroll": "Cannot reroll Scroll Affixes",
+
+  "bonus.fallen_gems_affixes.void_hunter": "Void Hunter",
+  "bonus.fallen_gems_affixes.void_hunter.desc": "On kill: Blink to nearest enemy, strike and gain %s for %s [%s]",
+  "bonus.fallen_gems_affixes.spell_echo": "Spell Echo",
+  "bonus.fallen_gems_affixes.spell_echo.desc": "After casting a %s spell, cast it again after%s",
+  "bonus.fallen_gems_affixes.arrow_teleport": "Arrow Teleslash",
+  "bonus.fallen_gems_affixes.arrow_teleport.desc": "On Arrow Impact: teleport and slash enemies on trajectory with your offhand weapon [width: %s] [%s]",
+
+  "affix.fallen_gems_affixes:staffs/concentration": "Concentration",
+  "affix.fallen_gems_affixes:staffs/concentration.suffix": "of Unwavering Focus",
+  "affix.fallen_gems_affixes.concentration.desc": "Spells cannot be interrupted by damage",
+
+  "item.fallen_gems_affixes.augment.malice": "Augment of Malice",
+  "fallen_gems_affixes.augment.malice.type": "Malice:",
+  "fallen_gems_affixes.augment.malice.desc.chance":   "50/50 on application",
+  "fallen_gems_affixes.augment.malice.desc.option_affix": "Affix Dominant: %s Affix Power, %s Gem Power",
+  "fallen_gems_affixes.augment.malice.desc.option_gem": "Gem Dominant: %s Gem Power, %s Affix Power",
+  "fallen_gems_affixes.augment.malice.socket_desc":  "Affix: %1$s Power | Gem: %2$s Power",
+
+  "block.fallen_gems_affixes.gem_case": "Gem Case",
+  "tooltip.fallen_gems_affixes.gem_case.capacity": "Capacity: %s Gems",
+  "tooltip.fallen_gems_affixes.gem_case.unique_gems": "Contains %s different gems",
+  "tooltip.fallen_gems_affixes.gem_case.none_owned": "None Owned",
+  "block.fallen_gems_affixes.ender_gem_case": "Gem Case of House Fabergé",
+
+  "button.fallen_gems_affixes.gem_case.upgrade": "Upgrade 2 %s gems to %s",
+  "button.fallen_gems_affixes.gem_case.upgrade_no_gems": "Insufficient Gems",
+  "button.fallen_gems_affixes.gem_case.upgrade_no_materials": "Insufficient Materials",
+  "button.fallen_gems_affixes.gem_case.upgrade_cost": "Cost: %s %s and %s %s",
+  "button.fallen_gems_affixes.gem_case.upgrade_all": "Will upgrade as many gems as possible!",
+  "menu.fallen_gems_affixes.gem_case": "Gem Case",
+
+  "affix.fallen_gems_affixes:enchant_boost": "Arcanist's",
+  "affix.fallen_gems_affixes:enchant_boost.suffix": "of Empowerment",
+  "affix.fallen_gems_affixes.enchant_boost.desc": "%s levels to %s",
+  "affix.fallen_gems_affixes.enchant_boost.desc.unknown": "Empowers an enchantment",
+
+  "config.jade.plugin_fallen_gems_affixes.entity_affixes": "Show Entity Affixes",
+  "jade.fga.entity_affixes": "Affixes:",
+  "fallen_gems_affixes:berserker": "Berserker",
+  "fallen_gems_affixes:armor/afflicted": "Afflicted",
+  "fallen_gems_affixes:armor/fortify":   "Fortify",
+  "fallen_gems_affixes:armor/adaptive": "Adaptive",
+
+
+  "fallen_gems_affixes:enrage": "Enrage",
+  "fallen_gems_affixes:mob_thorns": "Thorns",
+  "fallen_gems_affixes:mob_regeneration":"Regeneration",
+  "fallen_gems_affixes:phase":"Phase",
+  "fallen_gems_affixes:fear_aura": "Fear Aura",
+  "fallen_gems_affixes:undying": "Undying",
+  "fallen_gems_affixes:pack_leader": "Pack Leader",
+  "fallen_gems_affixes:soul_drain": "Soul Drain",
+  "fallen_gems_affixes:shadow_step": "Shadow Step",
+  "fallen_gems_affixes:arcane_shield": "Arcane Shield",
+  "fallen_gems_affixes:executioner": "Executioner",
+  "fallen_gems_affixes:colossus": "Colossus",
+  "fallen_gems_affixes:overload": "Overload",
+  "fallen_gems_affixes:predator": "Predator",
+  "fallen_gems_affixes:apex": "Apex",
+  "fallen_gems_affixes:hunter": "Hunter",
+
+  "socket_tier.apotheosis.common.empty": "Empty Common Socket",
+  "socket_tier.apotheosis.uncommon.empty": "Empty Uncommon Socket",
+  "socket_tier.apotheosis.rare.empty": "Empty Rare Socket",
+  "socket_tier.apotheosis.epic.empty": "Empty Epic Socket",
+  "socket_tier.apotheosis.mythic.empty": "Empty Mythic Socket",
+  "socket_tier.apotheosis.ancient.empty": "Empty Ancient Socket",
+  "socket_tier.fallen_gems_affixes.empty.regular": "Empty Socket",
+
+  "item.fallen_gems_affixes.sigil_of_elevation": "Sigil of Elevation",
+  "item.fallen_gems_affixes.sigil_of_elevation.desc": "Elevates all Tiered Socket slots to the next rarity",
+  "item.fallen_gems_affixes.sigil_of_elevation.cap_hint": "Cannot exceed: %s",
+
+  "item.fallen_gems_affixes.relic_of_the_renowned": "Relic of the Renowned",
+  "rarity.fallen_gems_affixes:fabled": "Fabled",
+
+  "item.fallen_gems_affixes.sigil_of_prismatic_conversion": "Sigil of Prismatic Conversion",
+  "item.fallen_gems_affixes.sigil_of_prismatic_conversion.desc": "Unifies all sockets into a single Catalyst Socket",
+  "item.fallen_gems_affixes.sigil_of_prismatic_conversion.desc2": "Gem power scales with the number of consumed sockets. Requires all sockets to be empty.",
+  "socket.fallen_gems_affixes.catalyst.empty": "Catalyst Socket",
+  "socket.fallen_gems_affixes.catalyst.filled": "%s §7[§b+%s%% power§7]",
+
+  "bonus.fallen_gems_affixes.blood_eruption": "Crimson Eruption",
+  "bonus.fallen_gems_affixes.blood_eruption.desc": "On Kill: Blood explodes, randomly casting a Blood spell on a nearby enemy [radius: %s] [%s]",
+  "bonus.fallen_gems_affixes.holy_wrath": "Radiant Verdict",
+  "bonus.fallen_gems_affixes.holy_wrath.desc": "On Kill: %1$s strikes all nearby enemies, revealing them with Glowing [Radius: %2$s] [%3$s]",
+  "bonus.fallen_gems_affixes.blood_nova": "Blood Nova",
+  "bonus.fallen_gems_affixes.blood_nova.desc": "On Arrow Hit: Blood erupts, dealing %s arrow damage in %s blocks, applying Bleed for %ss, and healing you for %s of slain enemies' max HP [%s]",
+  "bonus.fallen_gems_affixes.holy_mark": "Hallowed Mark",
+  "bonus.fallen_gems_affixes.holy_mark.desc": "On Arrow Hit: Mark your target. Your next shot calls %1$s down on all enemies in range [Radius: %2$s] [%3$s]",
+
+  "fallen_gems_affixes.augment_slot": "Empty Inlay",
+
+  "item.fallen_gems_affixes.augment.convergence": "Augment of Convergence",
+  "fallen_gems_affixes.augment.convergence.type": "Convergence:",
+  "fallen_gems_affixes.augment.convergence.desc": "Grants %s Gem Power per Affix and %s Affix Power per Gem",
+  "fallen_gems_affixes.augment.convergence.socket_desc": "Affix Power: %1$s | Gem Power: %2$s",
+
+  "bonus.fallen_gems_affixes.echoing_strike.desc": "Striking an enemy triggers a second hit dealing %s damage after %s",
+
+  "item.fallen_gems_affixes.sigil_of_confluence": "Sigil of Confluence",
+  "item.fallen_gems_affixes.sigil_of_confluence.desc": "Combine two identical items in a Smithing Table: affixes and unique gems from the addition item are merged into the base item",
+  "item.fallen_gems_affixes.sigil_of_confluence.desc2": "Shared affixes are combined into one, stronger affix (max affix level sensitive)",
+  "item.fallen_gems_affixes.sigil_of_confluence.desc3": "Unique gems from the addition item fill the base item's empty sockets; gems that don't fit are lost",
+  "item.fallen_gems_affixes.sigil_of_confluence.desc4": "Neither item can have Augments, and the resulting item can never receive Augments",
+  "item.fallen_gems_affixes.confluence.affix_combined": "§7Affixes already merged - cannot be combined again",
+
+  "block.fallen_gems_affixes.fabled_reforging_table": "Fabled Reforging Table",
+  "block.fallen_gems_affixes.fabled_reforging_table.desc": "Sets the reforged item's rarity to Fabled and adds a Set Affix to it",
+  "block.fallen_gems_affixes.fabled_reforging_table.desc2": "Rarity: %s",
+  "container.fallen_gems_affixes.fabled_reforge": "Fabled Reforging Table",
+
+  "entity.fallen_gems_affixes.shadow_clone": "Shadow Clone",
+
+  "set.fallen_gems_affixes.trickster": "Trickster",
+
+  "set_affix.fallen_gems_affixes.trickster_helmet.desc": "Critical Hits make Shadow Clones strike your target",
+  "set_affix.fallen_gems_affixes.trickster_helmet.desc.shift": " [No clones active: %s chance to spawn one]",
+
+  "set_affix.fallen_gems_affixes.trickster_chestplate.desc": "Taking damage spawns up to %s Shadow Clones. Take %s less damage while one is alive",
+  "set_affix.fallen_gems_affixes.trickster_chestplate.desc.shift": " [Cooldown: %s]",
+
+  "set_affix.fallen_gems_affixes.trickster_leggings.desc": "A Shadow Clone's death deals %s of your melee damage to nearby enemies",
+  "set_affix.fallen_gems_affixes.trickster_leggings.desc.shift": " [Radius: %s blocks]",
+
+  "set_affix.fallen_gems_affixes.trickster_boots.desc": "Sneak looking at a Shadow Clone to swap places with it, killing the clone",
+  "set_affix.fallen_gems_affixes.trickster_boots.desc.shift": " [Cooldown: %s]",
+
+  "set_affix.fallen_gems_affixes.trickster_weapon.desc": "Hitting an enemy makes all Shadow Clones deal %s bonus damage to it",
+  "set_affix.fallen_gems_affixes.trickster_weapon.desc.shift": " [Cooldown: %s]",
+
+  "set_bonus.fallen_gems_affixes.trickster.2": "Shadow Clones inherit %s of your Max Health",
+  "set_bonus.fallen_gems_affixes.trickster.3": "Gain %s Movement Speed and %s Dodge Chance per active Shadow Clone",
+  "set_bonus.fallen_gems_affixes.trickster.4": "A Shadow Clone's death reduces affix cooldowns by %s",
+  "set_bonus.fallen_gems_affixes.trickster.5": "Killing an enemy has a %s chance to refresh your clone cooldown",
+  "set_bonus.fallen_gems_affixes.trickster.5.shift": " [Also grants +%s Shadow Clones]",
+
+  "fga.trickster.clone_display": "Shadow Clones: %s/%s",
+  "fga.resource.display": "%s: %s/%s",
+
+  "set.fallen_gems_affixes.colossus": "Colossus",
+
+  "set_affix.fallen_gems_affixes.colossus_helmet.desc": "Critical Hits consume 1 Bastion Orb, releasing a shockwave",
+  "set_affix.fallen_gems_affixes.colossus_helmet.desc.shift": " [Damage: %s + %s per Orb, Radius: %s blocks]",
+
+  "set_affix.fallen_gems_affixes.colossus_chestplate.desc": "Taking damage grants %s Bastion Orb. Gain %s Max Health per Orb",
+  "set_affix.fallen_gems_affixes.colossus_chestplate.desc.shift": " [Hits \u2265%s max HP grant %s extra Orb]",
+
+  "set_affix.fallen_gems_affixes.colossus_leggings.desc": "Consuming Orbs releases a shockwave using stored damage",
+  "set_affix.fallen_gems_affixes.colossus_leggings.desc.shift": " [Base: %s + %s stored damage. Consuming all Orbs: %sx damage, %sx radius]",
+
+  "set_affix.fallen_gems_affixes.colossus_boots.desc": "Gain %s Movement Speed per Bastion Orb",
+  "set_affix.fallen_gems_affixes.colossus_boots.desc.shift": " [At max Orbs, immune to slows and melee hits root for %s. Standing still %s charges a bonus Orb]",
+
+  "set_affix.fallen_gems_affixes.colossus_shield.desc": "Blocking always grants 1 Bastion Orb",
+  "set_affix.fallen_gems_affixes.colossus_shield.desc.shift": " [At max Orbs, blocking reflects %s damage and stuns within %s blocks for %s]",
+
+  "set_bonus.fallen_gems_affixes.colossus.2": "Gain bonus Max Health equal to %s of your missing health per active Orb",
+  "set_bonus.fallen_gems_affixes.colossus.3": "Surviving death at max Orbs consumes them all for a shockwave and %s invulnerability",
+  "set_bonus.fallen_gems_affixes.colossus.3.shift": " [Cooldown: %s]",
+  "set_bonus.fallen_gems_affixes.colossus.4": "Gaining or consuming an Orb heals you and boosts Attack Speed",
+  "set_bonus.fallen_gems_affixes.colossus.4.shift": " [Heal: %s max HP, Attack Speed: +%s for %s, reduces cooldowns by %s]",
+  "set_bonus.fallen_gems_affixes.colossus.5": "At max Orbs: immune to negative effects and knockback, melee attacks emit shockwaves",
+  "set_bonus.fallen_gems_affixes.colossus.5.shift": " [%s chance to gain a bonus Orb on Orb gain]",
+
+  "fga.colossus.orb_display": "Bastion Orbs: %s/%s",
+
+  "button.fallen_gems_affixes.no_upgrade_for_locked_level": "Level is locked due to Augment",
+  "button.fallen_gems_affixes.no_upgrade_for_modified_level_cap": "Reach current level cap",
+
+  "affix.fallen_gems_affixes.shield_guard.desc": "Reduces shield disable duration by %s%%",
+  "affix.fallen_gems_affixes.shield_guard.immune": "Your shield cannot be disabled",
+  "affix.fallen_gems_affixes:shield/shield_guard": "Steadfast",
+  "affix.fallen_gems_affixes:shield/shield_guard.suffix": "of the Bulwark",
+
+  "set.fallen_gems_affixes.deadeye": "Deadeye",
+
+  "set_affix.fallen_gems_affixes.deadeye_helmet.desc": "Critical Hits grant %s Focus. At max Focus, release a Burst dealing %s damage",
+  "set_affix.fallen_gems_affixes.deadeye_helmet.desc.shift": " [Radius: %s blocks]",
+
+  "set_affix.fallen_gems_affixes.deadeye_chestplate.desc": "Ranged hits grant %s Focus. Gain %s Arrow Damage per Focus [Max %s Focus]",
+  "set_affix.fallen_gems_affixes.deadeye_chestplate.desc.shift": " [Hits \u2265%s HP grants +%s Focus. Focus Decays after %s idle]",
+
+  "set_affix.fallen_gems_affixes.deadeye_leggings.desc": "Consecutive hits grant %s Crit Damage per stack. Consuming Focus spends all stacks as bonus damage",
+  "set_affix.fallen_gems_affixes.deadeye_leggings.desc.shift": " [Max %s stacks, resets after %s idle]",
+
+  "set_affix.fallen_gems_affixes.deadeye_boots.desc": "At max Focus, immune to Knockback and your next hit roots the target",
+  "set_affix.fallen_gems_affixes.deadeye_boots.desc.shift": " [Cost: %s Focus, Duration: %s]",
+
+  "set_affix.fallen_gems_affixes.deadeye_bow.desc": "Hitting an enemy below %s HP instantly executes them",
+  "set_affix.fallen_gems_affixes.deadeye_bow.desc.shift": " [+%s per Focus. Marks within %s blocks for %s. Refunds %s Focus if Marked]",
+
+  "set_bonus.fallen_gems_affixes.deadeye.2": "Gain %s Arrow Damage and %s Arrow Velocity per Focus",
+
+  "set_bonus.fallen_gems_affixes.deadeye.3": "At max Focus, %s chance to not consume it. Executing grants %s Focus",
+
+  "set_bonus.fallen_gems_affixes.deadeye.4": "+%s Max Focus. Consuming Focus reduces cooldowns by %s",
+  "set_bonus.fallen_gems_affixes.deadeye.4.shift": " and Marked enemies take %s more damage from your arrows",
+
+  "set_bonus.fallen_gems_affixes.deadeye.5": "Killing a Marked enemy spawns a Spirit Echo for %s",
+  "set_bonus.fallen_gems_affixes.deadeye.5.shift": " [Shooting it deals %s damage and grants %s Focus]",
+
+  "fga.deadeye.focus_display": "Focus: %s/%s",
+
+  "config.jade.plugin_fallen_gems_affixes.deadeye_marked": "Show Deadeye Marked",
+  "entity.fallen_gems_affixes.spirit_echo": "Spirit Echo",
+  "fallen_gems_affixes.augment.malice.socket_desc.hidden": "Unrevealed"
 }

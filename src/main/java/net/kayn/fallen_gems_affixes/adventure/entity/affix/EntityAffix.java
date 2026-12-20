@@ -1,53 +1,41 @@
 package net.kayn.fallen_gems_affixes.adventure.entity.affix;
 
 import com.mojang.serialization.Codec;
-import dev.shadowsoffire.apotheosis.loot.LootRarity;
 import net.kayn.fallen_gems_affixes.adventure.entity.EntityAffixBehavior;
+import net.kayn.fallen_gems_affixes.adventure.entity.EntityAffixInstance;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.rtxyd.fallen.lib.runtime.forgemod.util.ICodecProvider;
 
-import javax.annotation.Nullable;
-
-public abstract class EntityAffix implements ICodecProvider<EntityAffix>, EntityAffixBehavior {
+public abstract class EntityAffix implements EntityAffixBehavior {
     /** The class-level type ID used for codec dispatch (e.g. "fallen_gems_affixes:enrage"). */
     public abstract ResourceLocation getType();
     public abstract Codec<? extends EntityAffix> getCodec();
 
     /** Called every {@link #getTickInterval()} server ticks. */
     @Override
-    public void onTickE(LivingEntity entity, float level) {}
+    public void onTickE(EntityAffixInstance inst) {}
 
     /** Return modified damage amount. Return ≤ 0 to cancel the event. */
     @Override
-    public float onHurtE(LivingEntity entity, DamageSource src, float amount, float level) { return amount; }
+    public float onHurtE(EntityAffixInstance inst, DamageSource src, float amount) { return amount; }
 
-    /** Called after the entity successfully attacks a target. */
+    /**
+     * Called after the entity successfully attacks a target.
+     *
+     * @return
+     */
     @Override
-    public void doPostAttackE(LivingEntity entity, Entity target, float level) {}
+    public float onHitE(EntityAffixInstance inst, Entity target, float damage) {return damage;}
 
     /** Called after the entity takes damage. */
     @Override
-    public void doPostHurtE(LivingEntity entity, @Nullable Entity attacker, float level) {}
-
-    /** Bonus flat damage added per attack. */
-    @Override
-    public float getDamageBonusE(LivingEntity entity, EntityType<?> targetType, float level) { return 0f; }
-
-    /**
-     * Called when the entity takes damage.
-     */
-    @Override
-    public int getDamageProtectionE(LootRarity rarity, float level, DamageSource source) {
-        return 0;
-    }
+    public void doPostHurtE(EntityAffixInstance inst, DamageSource src) {}
 
     /** Called on entity death. */
     @Override
-    public void onDeathE(LivingEntity entity, DamageSource src, float level) {}
+    public void onDeathE(EntityAffixInstance inst, DamageSource src) {}
 
     @Override
     public int getTickInterval() { return 20; }

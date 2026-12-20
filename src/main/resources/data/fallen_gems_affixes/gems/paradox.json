@@ -1,0 +1,45 @@
+{
+  "type": "apotheosis:gem",
+  "weights": {
+    "quality": 0,
+    "weight": 1
+  },
+  "dimensions": [
+  ],
+  "unique": true,
+  "min_purity": "normal",
+  "bonuses": [
+    {
+      "type": "fallen_gems_affixes:con_cat_bonus",
+      "con_cat": [
+        {
+          "modid": "celestisynth",
+          "category": "fallen_gems_affixes:celestial_melee"
+        }
+      ],
+      "bonus": {
+        "type": "fallen_gems_affixes:echoing_strike",
+        "gem_class": {
+          "key": "melee_weapons",
+          "types": [
+            "apotheosis:melee_weapon"
+          ]
+        },
+        "values": {
+          "normal": {
+            "damage": 0.5,
+            "delay_ticks": 20.0
+          },
+          "flawless": {
+            "damage": 0.75,
+            "delay_ticks": 10.0
+          },
+          "perfect": {
+            "damage": 1.0,
+            "delay_ticks": 5.0
+          }
+        }
+      }
+    }
+  ]
+}

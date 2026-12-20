@@ -1,0 +1,35 @@
+{
+  "type": "fallen_gems_affixes:con_affix_type",
+  "affix": {
+    "type": "fallen_gems_affixes:adaptive",
+    "definition": {
+      "affix_type": "basic_effect",
+      "exclusive_set": [],
+      "weights": {
+        "quality": 0.1,
+        "weight": 25
+      }
+    },
+    "values": {
+      "apotheosis:epic": {
+        "reduction_per_hit": 0.01,
+        "max_reduction": 0.5,
+        "duration_ticks": 100
+      },
+      "apotheosis:mythic": {
+        "reduction_per_hit": 0.02,
+        "max_reduction": 0.10,
+        "duration_ticks": 150
+      },
+      "ancientreforging:ancient": {
+        "reduction_per_hit": 0.01,
+        "max_reduction": 0.5,
+        "duration_ticks": 200
+      }
+    },
+    "categories": [
+      "apotheosis:chestplate",
+      "apotheosis:leggings"
+    ]
+  }
+}

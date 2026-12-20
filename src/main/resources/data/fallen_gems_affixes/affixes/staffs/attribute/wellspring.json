@@ -24,7 +24,7 @@
       }
     },
     "attribute": "irons_spellbooks:max_mana",
-    "operation": "ADD_VALUE",
+    "operation": "add_value",
     "values": {
       "apotheosis:common": {
         "min": 25,

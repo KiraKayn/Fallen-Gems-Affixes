@@ -2,6 +2,7 @@ package net.kayn.fallen_gems_affixes.adventure.entity.affix.special;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.kayn.fallen_gems_affixes.adventure.entity.EntityAffixInstance;
 import net.kayn.fallen_gems_affixes.adventure.entity.affix.EntityAffix;
 import net.kayn.fallen_gems_affixes.adventure.entity.affix.ScaledValue;
 import net.minecraft.resources.ResourceLocation;
@@ -25,9 +26,10 @@ public class RegenerationAffix extends EntityAffix {
     }
 
     @Override
-    public void onTickE(LivingEntity entity, float level) {
+    public void onTickE(EntityAffixInstance inst) {
+        LivingEntity entity = inst.entity();
         if (entity.getHealth() >= entity.getMaxHealth()) return;
-        entity.heal(entity.getMaxHealth() * healPercent.get(level));
+        entity.heal(entity.getMaxHealth() * healPercent.get(inst.level()));
     }
 
     @Override public int getTickInterval()                   { return interval; }

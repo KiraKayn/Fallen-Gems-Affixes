@@ -1,0 +1,6 @@
+{
+  "type": "fallen_gems_affixes:trickster_tier4",
+  "bonus_resource": 2,
+  "refresh_chance": 0.2,
+  "cooldown_ids": []
+}

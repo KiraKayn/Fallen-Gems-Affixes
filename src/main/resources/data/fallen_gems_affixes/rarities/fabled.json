@@ -1,0 +1,47 @@
+{
+    "type": "apotheosis:rarity",
+    "color": "fabled",
+    "invader_sound": "apotheosis:invader_mythic",
+    "material": "fallen_gems_affixes:relic_of_the_renowned",
+    "render_data": {
+        "beam_height": 3.5,
+        "beam_radius": 0.035,
+        "beam_texture": "apotheosis:textures/rarity/beam.png",
+        "glow_radius": 0.065,
+        "glow_texture": "apotheosis:textures/rarity/glow.png",
+        "particle": {
+            "enabled": true
+        },
+        "shadow": {
+            "alpha": 255,
+            "frame_time": 1.5,
+            "frames": 7,
+            "size": 0.4,
+            "texture": "apotheosis:textures/rarity/shadow_t4.png"
+        }
+    },
+    "rules": [
+        {
+            "type": "fallen_gems_affixes:set_affix",
+            "chance": 1.0
+        }
+    ],
+    "sort_index": 1000,
+    "weights": {
+        "haven": {
+            "weight": 0
+        },
+        "frontier": {
+            "weight": 0
+        },
+        "ascent": {
+            "weight": 0
+        },
+        "summit": {
+            "weight": 0
+        },
+        "pinnacle": {
+            "weight": 0
+        }
+    }
+}

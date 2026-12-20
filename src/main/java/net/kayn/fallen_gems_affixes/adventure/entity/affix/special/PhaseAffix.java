@@ -2,6 +2,7 @@ package net.kayn.fallen_gems_affixes.adventure.entity.affix.special;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.kayn.fallen_gems_affixes.adventure.entity.EntityAffixInstance;
 import net.kayn.fallen_gems_affixes.adventure.entity.affix.EntityAffix;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
@@ -25,7 +26,8 @@ public class PhaseAffix extends EntityAffix {
     }
 
     @Override
-    public void onTickE(LivingEntity entity, float level) {
+    public void onTickE(EntityAffixInstance inst) {
+        LivingEntity entity = inst.entity();
         long gameTime = entity.level().getGameTime();
         long nextPhase = entity.getPersistentData().getLong(CD_KEY);
 

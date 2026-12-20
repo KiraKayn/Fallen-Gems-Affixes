@@ -8,7 +8,8 @@ import dev.shadowsoffire.apotheosis.affix.AffixInstance;
 import dev.shadowsoffire.apotheosis.loot.LootCategory;
 import dev.shadowsoffire.apotheosis.loot.LootRarity;
 import dev.shadowsoffire.placebo.util.StepFunction;
-import net.kayn.fallen_gems_affixes.adventure.affix.special.AdaptiveAffix;
+import net.kayn.fallen_gems_affixes.compat.iss.SpellCastData;
+import net.kayn.fallen_gems_affixes.util.SpellCastUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -16,7 +17,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.util.AttributeTooltipContext;
 
-import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -33,14 +33,6 @@ public class SpellFocusAffix extends Affix {
     protected final Map<LootRarity, Data> values;
     protected final Set<LootCategory> categories;
 
-    private record FocusState(String spellId, UUID targetId, int stacks) {
-        FocusState withStacks(int newStacks) {
-            return new FocusState(spellId, targetId, newStacks);
-        }
-    }
-
-    private static final Map<UUID, FocusState> FOCUS_STATES = new HashMap<>();
-
     public SpellFocusAffix(AffixDefinition def,
                            Map<LootRarity, Data> values,
                            Set<LootCategory> categories) {
@@ -51,28 +43,24 @@ public class SpellFocusAffix extends Affix {
 
     public float onSpellDamage(LivingEntity caster, LivingEntity target,
                                String spellId, LootRarity rarity, float level) {
-        UUID casterId = caster.getUUID();
         UUID targetId = target.getUUID();
 
-        FocusState state = FOCUS_STATES.get(casterId);
+        SpellCastData state = SpellCastUtil.getAttach(caster, true);
 
         int newStacks;
-        if (state != null && state.spellId().equals(spellId) && state.targetId().equals(targetId)) {
+        if (state.getFocusSpellId().equals(spellId) && state.getLastTarget().equals(targetId)) {
             int max = (int) getMaxStacks(rarity, level);
-            newStacks = Math.min(state.stacks() + 1, max);
+            newStacks = Math.min(state.getStacks() + 1, max);
         } else {
             newStacks = 1;
         }
-
-        FOCUS_STATES.put(casterId, new FocusState(spellId, targetId, newStacks));
+        state.setFocusSpellId(spellId)
+                .setLastTarget(targetId)
+                .setStacks(newStacks);
 
         if (newStacks < 2) return 1.0f;
         Data fn = values.get(rarity);
         return fn != null ? 1.0f + fn.bonusPerStack.get(level) * (newStacks - 1) : 1f;
-    }
-
-    public static void clearState(UUID casterUUID) {
-        FOCUS_STATES.remove(casterUUID);
     }
 
     private float getMaxStacks(LootRarity rarity, float level) {

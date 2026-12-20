@@ -1,0 +1,7 @@
+{
+  "type": "fallen_gems_affixes:tiered_socket",
+  "rarity": "apotheosis:ancient",
+  "rainbow": true,
+  "chance": 0.05,
+  "enabled": true
+}

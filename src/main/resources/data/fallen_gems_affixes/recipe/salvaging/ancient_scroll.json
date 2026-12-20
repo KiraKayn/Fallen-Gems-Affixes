@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ancientreforging"
+    }
+  ],
+  "type": "apotheosis:salvaging",
+  "input": {
+    "type": "fallen_gems_affixes:affix_scroll",
+    "rarity": "ancientreforging:ancient"
+  },
+  "outputs": [{
+    "min_count": 1,
+    "max_count": 2,
+    "stack": {
+      "count": 1,
+      "id": "ancientreforging:ancient_material"
+    }
+  }]
+}

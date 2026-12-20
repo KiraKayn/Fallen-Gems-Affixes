@@ -11,7 +11,7 @@
       }
     },
     "attribute": "fallen_gems_affixes:max_health_damage",
-    "operation": "ADD_VALUE",
+    "operation": "add_value",
     "values": {
       "apotheosis:epic": {
         "min": 0.04,

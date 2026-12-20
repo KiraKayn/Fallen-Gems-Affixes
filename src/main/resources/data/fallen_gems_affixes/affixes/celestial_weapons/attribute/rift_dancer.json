@@ -17,7 +17,7 @@
       }
     },
     "attribute": "minecraft:attack_speed",
-    "operation": "ADD_MULTIPLIED_TOTAL",
+    "operation": "add_multiplied_total",
     "values": {
       "apotheosis:common": {
         "min": 0.15,

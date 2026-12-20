@@ -3,6 +3,7 @@ package net.kayn.fallen_gems_affixes.adventure.entity.affix.special;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.kayn.fallen_gems_affixes.FallenGemsAffixes;
+import net.kayn.fallen_gems_affixes.adventure.entity.EntityAffixInstance;
 import net.kayn.fallen_gems_affixes.adventure.entity.affix.EntityAffix;
 import net.kayn.fallen_gems_affixes.adventure.entity.affix.ScaledValue;
 import net.minecraft.resources.ResourceLocation;
@@ -36,14 +37,15 @@ public class SoulDrainAffix extends EntityAffix {
     }
 
     @Override
-    public void doPostAttackE(LivingEntity entity, Entity target, float level) {
-        if (!(target instanceof Player player)) return;
-        if (entity.getRandom().nextFloat() >= chance.get(level)) return;
+    public float onHitE(EntityAffixInstance inst, Entity target, float damage) {
+        if (!(target instanceof Player player)) return damage;
+        LivingEntity entity = inst.entity();
+        if (entity.getRandom().nextFloat() >= chance.get(inst.level())) return damage;
 
         AttributeInstance hp = player.getAttribute(Attributes.MAX_HEALTH);
-        if (hp == null) return;
+        if (hp == null) return damage;
 
-        double drain = stealAmount.get(level);
+        double drain = stealAmount.get(inst.level());
 
         // Remove any existing drain first so multiple hits don't stack infinitely
         hp.removeModifier(DRAIN_ID);
@@ -56,10 +58,11 @@ public class SoulDrainAffix extends EntityAffix {
         // Schedule removal after duration
         net.kayn.fallen_gems_affixes.util.DelayedTaskScheduler.schedule(entity.level(), duration, () -> {
             if (!player.isRemoved()) {
-                AttributeInstance inst = player.getAttribute(Attributes.MAX_HEALTH);
-                if (inst != null) inst.removeModifier(DRAIN_ID);
+                AttributeInstance inst1 = player.getAttribute(Attributes.MAX_HEALTH);
+                if (inst1 != null) inst1.removeModifier(DRAIN_ID);
             }
         });
+        return damage;
     }
 
     @Override public ResourceLocation getType()              { return TYPE; }

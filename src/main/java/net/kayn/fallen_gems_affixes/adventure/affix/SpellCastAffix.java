@@ -12,7 +12,9 @@ import io.redspace.ironsspellbooks.api.magic.MagicData;
 import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import net.kayn.fallen_gems_affixes.FallenGemsAffixes;
+import net.kayn.fallen_gems_affixes.compat.iss.SpellEvents;
 import net.kayn.fallen_gems_affixes.util.DelayedTaskScheduler;
+import net.kayn.fallen_gems_affixes.util.MiscUtil;
 import net.kayn.fallen_gems_affixes.util.SpellCastUtil;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -32,29 +34,6 @@ import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class SpellCastAffix extends Affix {
-
-    public static final Map<UUID, Long> ACTIVE_TRIGGERS = new ConcurrentHashMap<>();
-    private static final Map<String, Map<UUID, Long>> COOLDOWNS = new HashMap<>();
-
-    public static boolean isCurrentlyTriggering(LivingEntity caster) {
-        return ACTIVE_TRIGGERS.getOrDefault(caster.getUUID(), 0L) > caster.level().getGameTime();
-    }
-
-    public static void setTriggering(LivingEntity caster, boolean value) {
-        if (value) ACTIVE_TRIGGERS.put(caster.getUUID(), caster.level().getGameTime() + 3);
-        else ACTIVE_TRIGGERS.remove(caster.getUUID());
-    }
-
-    public static boolean isOnCooldown(String id, int ignoredCooldown, LivingEntity caster) {
-        Map<UUID, Long> cdMap = COOLDOWNS.getOrDefault(id, new HashMap<>());
-        long now = caster.level().getGameTime();
-        return cdMap.getOrDefault(caster.getUUID(), 0L) > now;
-    }
-
-    public static void startCooldown(String id, LivingEntity caster, int cooldown) {
-        COOLDOWNS.computeIfAbsent(id, k -> new HashMap<>())
-                .put(caster.getUUID(), caster.level().getGameTime() + cooldown);
-    }
 
     public static final Codec<SpellCastAffix> CODEC = RecordCodecBuilder.create(inst -> inst.group(
             affixDef(),
@@ -92,7 +71,7 @@ public class SpellCastAffix extends Affix {
     }
 
     public void triggerSpell(LivingEntity caster, LivingEntity target, LootRarity rarity, int spellLevelOverride) {
-        if (isCurrentlyTriggering(caster)) return;
+        if (SpellCastUtil.isCurrentlyTriggering(caster)) return;
 
         TriggerData data = this.values.get(rarity);
         if (data == null || caster.level().isClientSide()) return;
@@ -104,16 +83,16 @@ public class SpellCastAffix extends Affix {
         boolean hasActiveRecast = magicData.getPlayerRecasts().hasRecastForSpell(spellId);
 
         int cooldownTicks = Math.max(2, this.getCooldown(rarity));
-        if (!hasActiveRecast && isOnCooldown(this.id().toString(), cooldownTicks, caster)) return;
-        if (!hasActiveRecast) startCooldown(this.id().toString(), caster, cooldownTicks);
+        if (!hasActiveRecast && MiscUtil.isOnCooldown(this.id(), caster)) return;
+        if (!hasActiveRecast) MiscUtil.startCooldown(this.id(), caster, cooldownTicks);
 
         DelayedTaskScheduler.schedule(caster.level(), 1, () -> {
             if (caster.isRemoved() || target == null || target.isRemoved()) return;
 
-            setTriggering(caster, true);
+            SpellCastUtil.setTriggering(caster, true);
             try {
                 if (caster.level() instanceof net.minecraft.server.level.ServerLevel sl) {
-                    UUID lastTargetId = net.kayn.fallen_gems_affixes.event.SpellEventHandler.LAST_SPELL_DAMAGE_TARGET.get(caster.getUUID());
+                    UUID lastTargetId = SpellCastUtil.getLastTarget(caster);
                     if (lastTargetId != null) {
                         Entity lastTarget = sl.getEntity(lastTargetId);
                         if (lastTarget instanceof LivingEntity le && !le.isRemoved()) le.invulnerableTime = 0;
@@ -129,7 +108,7 @@ public class SpellCastAffix extends Affix {
                     FallenGemsAffixes.LOGGER.warn("Spell {} cast failed due to: {}", this.spell, e);
                 }
             } finally {
-                Objects.requireNonNull(caster.level().getServer()).execute(() -> setTriggering(caster, false));
+                Objects.requireNonNull(caster.level().getServer()).execute(() -> SpellCastUtil.setTriggering(caster, false));
             }
         });
     }

@@ -1,0 +1,7 @@
+{
+  "type": "fallen_gems_affixes:deadeye_tier4",
+  "echo_duration_ticks": 1,
+  "echo_damage_percent": 1,
+  "echo_aoe_radius": 1,
+  "echo_resource_grant": 1
+}

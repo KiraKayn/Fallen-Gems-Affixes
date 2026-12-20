@@ -1,0 +1,119 @@
+{
+  "neoforge:conditions": [{
+    "type": "neoforge:mod_loaded",
+    "modid": "irons_spellbooks"
+  }],
+  "type": "apotheosis:gem",
+  "weights": {
+    "quality": 0,
+    "weight": 1
+  },
+  "dimensions": [
+  ],
+  "unique": true,
+  "min_purity": "normal",
+  "bonuses": [
+    {
+      "type": "fallen_gems_affixes:con_cat_bonus",
+      "con_cat": [
+        {
+          "modid": "celestisynth",
+          "category": "fallen_gems_affixes:celestial_melee"
+        }
+      ],
+      "bonus": {
+        "type": "fallen_gems_affixes:void_hunter",
+        "gem_class": {
+          "key": "melee_weapons",
+          "types": [
+            "apotheosis:melee_weapon",
+            "apotheosis:trident"
+          ]
+        },
+        "values": {
+          "normal": {
+            "cooldown": 15.0,
+            "duration": 2.0,
+            "amplifier": 0
+          },
+          "flawless": {
+            "cooldown": 12.5,
+            "duration": 3.0,
+            "amplifier": 1
+          },
+          "perfect": {
+            "cooldown": 10.0,
+            "duration": 4.0,
+            "amplifier": 2
+          }
+        }
+      }
+    },
+    {
+      "type": "fallen_gems_affixes:con_cat_bonus",
+      "con_cat": [
+        {
+          "modid": "celestisynth",
+          "category": "fallen_gems_affixes:celestial_ranged"
+        }
+      ],
+      "bonus": {
+        "type": "fallen_gems_affixes:arrow_tele_slash",
+        "gem_class": {
+          "key": "ranged_weapon",
+          "types": [
+            "apotheosis:bow"
+          ]
+        },
+        "values": {
+          "normal": {
+            "cooldown": 8.0,
+            "radius": 3.0
+          },
+          "flawless": {
+            "cooldown": 6.0,
+            "radius": 4.0
+          },
+          "perfect": {
+            "cooldown": 4.0,
+            "radius": 5.0
+          }
+        }
+      }
+    },
+    {
+      "type": "fallen_gems_affixes:con_cat_bonus",
+      "con_cat": [
+        {
+          "modid": "irons_apothic",
+          "category": "fallen_gems_affixes:staffs",
+          "not_mode": true
+        },
+        {
+          "modid": "irons_apothic",
+          "category": "irons_apothic:staff"
+        }
+      ],
+      "bonus": {
+        "type": "fallen_gems_affixes:spell_echo",
+        "gem_class": {
+          "key": "staffs",
+          "types": [
+          ]
+        },
+        "school": "irons_spellbooks:ender",
+        "values": {
+          "normal": {
+            "delay_ticks": 10
+          },
+          "flawless": {
+            "delay_ticks": 8
+          },
+          "perfect": {
+            "delay_ticks": 6
+          }
+        }
+      }
+    }
+  ]
+}

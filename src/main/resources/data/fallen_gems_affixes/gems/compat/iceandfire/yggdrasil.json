@@ -1,0 +1,84 @@
+{
+  "neoforge:conditions": [{
+    "type": "neoforge:mod_loaded",
+    "modid": "iceandfire"
+  }],
+  "type": "apotheosis:gem",
+  "weights": {
+    "quality": 0,
+    "weight": 1
+  },
+  "dimensions": [
+  ],
+  "unique": true,
+  "min_purity": "cracked",
+  "bonuses": [
+    {
+      "type": "fallen_gems_affixes:con_cat_bonus",
+      "con_cat": [
+        {
+          "modid": "celestisynth",
+          "category": "fallen_gems_affixes:celestial_melee"
+        },
+        {
+          "modid": "celestisynth",
+          "category": "fallen_gems_affixes:celestial_ranged"
+        },
+        {
+          "modid": "irons_spellbooks",
+          "category": "fallen_gems_affixes:staffs"
+        },
+        {
+          "modid": "irons_apothic",
+          "category": "fallen_gems_affixes:staffs",
+          "not_mode": true
+        },
+        {
+          "modid": "irons_apothic",
+          "category": "irons_apothic:staff"
+        }
+      ],
+      "bonus": {
+        "type": "fallen_gems_affixes:dragon_slayer",
+        "gem_class": {
+          "key": "melee_ranged",
+          "types": [
+            "apotheosis:melee_weapon",
+            "apotheosis:bow",
+            "apotheosis:trident"
+          ]
+        },
+        "entity_tag": "fallen_gems_affixes:dragon_slayer",
+        "values": {
+          "cracked": 0.15,
+          "chipped": 0.30,
+          "flawed": 0.45,
+          "normal": 0.60,
+          "flawless": 0.75,
+          "perfect": 0.9
+        }
+      }
+    },
+    {
+      "type": "fallen_gems_affixes:dragon_resistance",
+      "gem_class": {
+        "key": "armor",
+        "types": [
+          "apotheosis:helmet",
+          "apotheosis:chestplate",
+          "apotheosis:leggings",
+          "apotheosis:boots"
+        ]
+      },
+      "entity_tag": "fallen_gems_affixes:dragon_slayer",
+      "values": {
+        "cracked": 0.03,
+        "chipped": 0.05,
+        "flawed": 0.07,
+        "normal": 0.10,
+        "flawless": 0.12,
+        "perfect": 0.15
+      }
+    }
+  ]
+}

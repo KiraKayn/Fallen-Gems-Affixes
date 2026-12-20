@@ -1,0 +1,8 @@
+{
+  "type": "fallen_gems_affixes:trickster_weapon",
+  "base": {
+    "set_bonus": "fallen_gems_affixes:trickster",
+    "resource": "fallen_gems_affixes:shadow_clone"
+  },
+  "damage_multiplier": 0.4
+}

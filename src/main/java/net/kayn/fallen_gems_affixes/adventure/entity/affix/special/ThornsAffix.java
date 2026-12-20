@@ -2,11 +2,13 @@ package net.kayn.fallen_gems_affixes.adventure.entity.affix.special;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.kayn.fallen_gems_affixes.adventure.entity.EntityAffixInstance;
 import net.kayn.fallen_gems_affixes.adventure.entity.affix.EntityAffix;
 import net.kayn.fallen_gems_affixes.adventure.entity.affix.ScaledValue;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
+import net.rtxyd.fallen.lib.runtime.forgemod.util.DamageUtil;
 
 public class ThornsAffix extends EntityAffix {
 
@@ -21,9 +23,10 @@ public class ThornsAffix extends EntityAffix {
     public ThornsAffix(ScaledValue reflect) { this.reflect = reflect; }
 
     @Override
-    public void doPostHurtE(LivingEntity entity, Entity attacker, float level) {
-        if (!(attacker instanceof LivingEntity living)) return;
-        living.hurt(entity.level().damageSources().thorns(entity), reflect.get(level));
+    public void doPostHurtE(EntityAffixInstance inst, DamageSource src) {
+        if (!(src.getEntity() instanceof LivingEntity living)) return;
+        LivingEntity entity = inst.entity();
+        DamageUtil.hurtNoRecurse(entity.level().damageSources().thorns(entity), living, reflect.get(inst.level()));
     }
 
     @Override public ResourceLocation getType()              { return TYPE; }

@@ -1,0 +1,9 @@
+{
+  "type": "fallen_gems_affixes:deadeye_boots",
+  "base": {
+    "set_bonus": "fallen_gems_affixes:deadeye",
+    "resource": "fallen_gems_affixes:focus"
+  },
+  "root_focus_cost": 5,
+  "root_duration_ticks": 40
+}

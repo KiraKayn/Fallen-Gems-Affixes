@@ -1,0 +1,8 @@
+{
+  "type": "fallen_gems_affixes:trickster_chestplate",
+  "base": {
+    "set_bonus": "fallen_gems_affixes:trickster",
+    "resource": "fallen_gems_affixes:shadow_clone"
+  },
+  "damage_reduction": 0.15
+}

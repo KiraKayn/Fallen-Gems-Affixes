@@ -20,19 +20,13 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.event.config.ModConfigEvent;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.stream.Collectors;
+import java.util.*;
 
 public class AdaptiveSpellPowerAffix extends AttributeAffix {
 
@@ -100,18 +94,13 @@ public class AdaptiveSpellPowerAffix extends AttributeAffix {
         Set<Holder<Attribute>> foundAttributes = new HashSet<>();
 
         if (FallenGemsAffixes.curiosLoaded && item instanceof ICurioItem curio) {
-            Set<String> slots = CuriosApi.getCuriosHelper().getCurioTags(item);
-            for (String slotId : slots) {
+            Map<String, ?> slots = CuriosApi.getItemStackSlots(stack, false);
+
+            for (String slotId : slots.keySet()) {
                 SlotContext context = new SlotContext(slotId, null, -1, false, true);
-                foundAttributes.addAll(
-                        curio.getAttributeModifiers(context, BuiltInRegistries.ITEM.getKey(item), stack).keySet()
-                );
+
+                foundAttributes.addAll(curio.getAttributeModifiers(context, BuiltInRegistries.ITEM.getKey(item), stack).keySet());
             }
-        } else {
-            ItemAttributeModifiers mods = item.getDefaultAttributeModifiers(stack);
-            foundAttributes = mods.modifiers().stream()
-                    .map(ItemAttributeModifiers.Entry::attribute)
-                    .collect(Collectors.toSet());
         }
 
         for (Holder<Attribute> attribute : foundAttributes) {

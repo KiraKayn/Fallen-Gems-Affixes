@@ -24,7 +24,7 @@
       }
     },
     "attribute": "irons_spellbooks:eldritch_spell_power",
-    "operation": "ADD_MULTIPLIED_BASE",
+    "operation": "add_multiplied_base",
     "values": {
       "apotheosis:common": {
         "min": 0.05,

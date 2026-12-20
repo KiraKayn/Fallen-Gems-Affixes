@@ -1,6 +1,5 @@
 package net.kayn.fallen_gems_affixes.init.loot;
 
-import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.shadowsoffire.apotheosis.compat.GameStagesCompat;
@@ -17,7 +16,6 @@ import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.kayn.fallen_gems_affixes.config.ModConfig;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;

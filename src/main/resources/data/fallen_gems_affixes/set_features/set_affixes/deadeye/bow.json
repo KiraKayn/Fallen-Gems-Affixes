@@ -1,0 +1,11 @@
+{
+  "type": "fallen_gems_affixes:deadeye_bow",
+  "base": {
+    "set_bonus": "fallen_gems_affixes:deadeye",
+    "resource": "fallen_gems_affixes:focus"
+  },
+  "execute_base_threshold": 0.05,
+  "execute_scaling_per_focus": 0.01,
+  "execute_mark_radius": 6.0,
+  "execute_mark_refund": 4
+}

@@ -7,6 +7,8 @@ import dev.shadowsoffire.apotheosis.affix.AffixDefinition;
 import dev.shadowsoffire.apotheosis.affix.AffixInstance;
 import dev.shadowsoffire.apotheosis.loot.LootCategory;
 import dev.shadowsoffire.apotheosis.loot.LootRarity;
+import net.kayn.fallen_gems_affixes.Fallen;
+import net.kayn.fallen_gems_affixes.FallenGemsAffixes;
 import net.kayn.fallen_gems_affixes.adventure.entity.EntityAffixBehavior;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.Registries;
@@ -17,11 +19,11 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.util.AttributeTooltipContext;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
-import java.util.UUID;
 
 public class AdaptiveAffix extends Affix implements EntityAffixBehavior {
 
@@ -31,11 +33,10 @@ public class AdaptiveAffix extends Affix implements EntityAffixBehavior {
                     LootRarity.mapCodec(Data.CODEC).fieldOf("values").forGetter(a -> a.values),
                     LootCategory.SET_CODEC.fieldOf("categories").forGetter(a -> a.categories))
             .apply(inst, AdaptiveAffix::new));
+    public static final ResourceLocation TYPE = FallenGemsAffixes.id("adaptive");
 
     protected final Map<LootRarity, Data> values;
     protected final Set<LootCategory> categories;
-
-    private static final Map<UUID, Map<ResourceLocation, float[]>> STATES = new HashMap<>();
 
     public AdaptiveAffix(AffixDefinition def, Map<LootRarity, Data> values, Set<LootCategory> categories) {
         super(def);
@@ -51,29 +52,24 @@ public class AdaptiveAffix extends Affix implements EntityAffixBehavior {
         if (damageTypeId == null) return amount;
 
         LootRarity rarity = inst.getRarity();
-        UUID playerId = ent.getUUID();
         long gameTime = ent.level().getGameTime();
         Data data = values.get(rarity);
         float perHit  = data.reductionPerHit;
         float max     = data.maxReduction;
         int duration  = data.durationTicks;
 
-        Map<ResourceLocation, float[]> playerState = STATES.computeIfAbsent(playerId, k -> new HashMap<>());
-        float[] entry = playerState.get(damageTypeId);
+        AdaptiveMapAttach map = getAttach(ent, true);
+        AdaptiveMapValue adaptiveMapValue = map.map.computeIfAbsent(damageTypeId, e -> new AdaptiveMapValue());
 
         float currentReduction;
-        if (entry == null || gameTime > entry[1]) {
+        if (gameTime > adaptiveMapValue.endTime) {
             currentReduction = perHit;
         } else {
-            currentReduction = Math.min(entry[0] + perHit, max);
+            currentReduction = Math.min(adaptiveMapValue.currentReduction + perHit, max);
         }
-
-        playerState.put(damageTypeId, new float[]{ currentReduction, gameTime + duration });
+        adaptiveMapValue.currentReduction = currentReduction;
+        adaptiveMapValue.endTime = gameTime + duration;
         return amount * (1f - currentReduction);
-    }
-
-    public static void clearState(UUID uuid) {
-        STATES.remove(uuid);
     }
 
     @Override
@@ -98,7 +94,7 @@ public class AdaptiveAffix extends Affix implements EntityAffixBehavior {
     }
 
     @Override
-    public Codec<? extends Affix> getCodec() {
+    public Codec getCodec() {
         return CODEC;
     }
 
@@ -110,5 +106,26 @@ public class AdaptiveAffix extends Affix implements EntityAffixBehavior {
                         Codec.FLOAT.fieldOf("max_reduction").forGetter(a -> a.maxReduction),
                         Codec.INT.fieldOf("duration_ticks").forGetter(a -> a.durationTicks)
                 ).apply(inst, Data::new));
+    }
+
+    public static class AdaptiveMapValue {
+        private float currentReduction;
+        private long endTime = -1L;
+    }
+    public static class AdaptiveMapAttach {
+        private Map<ResourceLocation, AdaptiveMapValue> map = new HashMap<>();
+    }
+
+    public static @Nullable AdaptiveAffix.AdaptiveMapAttach getAttach(LivingEntity entity) {
+        return getAttach(entity, false);
+    }
+
+    public static AdaptiveMapAttach getAttach(LivingEntity entity, boolean create) {
+        if (!create && !entity.hasData(Fallen.AttachmentTypes.ADAPTIVE_ATTACH)) return null;
+        return entity.getData(Fallen.AttachmentTypes.ADAPTIVE_ATTACH);
+    }
+
+    public static void removeAttach(LivingEntity entity) {
+        entity.removeData(Fallen.AttachmentTypes.ADAPTIVE_ATTACH);
     }
 }

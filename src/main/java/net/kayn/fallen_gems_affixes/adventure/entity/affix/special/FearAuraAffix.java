@@ -2,6 +2,7 @@ package net.kayn.fallen_gems_affixes.adventure.entity.affix.special;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.kayn.fallen_gems_affixes.adventure.entity.EntityAffixInstance;
 import net.kayn.fallen_gems_affixes.adventure.entity.affix.EntityAffix;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -36,7 +37,8 @@ public class FearAuraAffix extends EntityAffix {
     }
 
     @Override
-    public void onTickE(LivingEntity entity, float level) {
+    public void onTickE(EntityAffixInstance inst) {
+        LivingEntity entity = inst.entity();
         entity.level().getEntitiesOfClass(Player.class,
                         entity.getBoundingBox().inflate(radius),
                         p -> !p.isCreative() && !p.isSpectator())

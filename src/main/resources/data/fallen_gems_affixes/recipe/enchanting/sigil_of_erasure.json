@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "apothic_enchanting"
+    }
+  ],
+  "type": "apothic_enchanting:infusion",
+  "input": {
+    "item": "fallen_gems_affixes:sigil_of_severance"
+  },
+  "requirements": {
+    "eterna": 30,
+    "quanta": 40,
+    "arcana": 50
+  },
+  "max_requirements": {
+    "eterna": -1,
+    "quanta": 50,
+    "arcana": -1
+  },
+  "result": {
+    "id": "fallen_gems_affixes:sigil_of_erasure",
+    "count": 1
+  }
+}

@@ -12,7 +12,11 @@
       "con_cat": [
         {
           "modid": "celestisynth",
-          "category": "celestial_weapons"
+          "category": "fallen_gems_affixes:celestial_melee"
+        },
+        {
+          "modid": "celestisynth",
+          "category": "fallen_gems_affixes:celestial_ranged"
         }
       ],
       "bonus": {
@@ -34,6 +38,27 @@
           "flawless": 0.75,
           "perfect": 0.9
         }
+      }
+    },
+    {
+      "type": "fallen_gems_affixes:boss_resistance",
+      "gem_class": {
+        "key": "armor",
+        "types": [
+          "apotheosis:helmet",
+          "apotheosis:chestplate",
+          "apotheosis:leggings",
+          "apotheosis:boots"
+        ]
+      },
+      "entity_tag": "fallen_gems_affixes:boss_slayer",
+      "values": {
+        "cracked": 0.03,
+        "chipped": 0.05,
+        "flawed": 0.07,
+        "normal": 0.10,
+        "flawless": 0.12,
+        "perfect": 0.15
       }
     }
   ]

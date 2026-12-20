@@ -1,0 +1,10 @@
+{
+  "type": "fallen_gems_affixes:colossus_boots",
+  "base": {
+    "resource": "fallen_gems_affixes:bastion_orb",
+    "set_bonus": "fallen_gems_affixes:colossus"
+  },
+  "speed_per_orb": 0.05,
+  "root_duration_ticks": 60,
+  "standing_still_threshold_ticks": 40
+}

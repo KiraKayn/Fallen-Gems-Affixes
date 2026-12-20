@@ -1,0 +1,11 @@
+{
+  "type": "fallen_gems_affixes:shadow_clone",
+  "base": {
+    "max": 4
+  },
+  "spawn_radius": 2.5,
+  "search_radius": 64,
+  "spawn_cd": 600,
+  "interact_cd": 600,
+  "attack_cd": 600
+}

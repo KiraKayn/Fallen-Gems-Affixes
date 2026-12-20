@@ -28,6 +28,9 @@
     "item.apotheosis.gem.fallen_gems_affixes:boss_gems/withered_sentinel": "Gem of the Withered Sentinel",
     "item.apotheosis.gem.fallen_gems_affixes:boss_gems/howling_storm": "Gem of the Howling Storm",
     "item.apotheosis.gem.fallen_gems_affixes:ragnarok": "Ragnarok Gem",
+    "item.apotheosis.gem.fallen_gems_affixes:compat/iceandfire/yggdrasil": "Ash of Yggdrasil",
+    "item.apotheosis.gem.fallen_gems_affixes:compat/iceandfire/hydra_scale": "Hydra Scale",
+    "item.apotheosis.gem.fallen_gems_affixes:compat/iceandfire/abyssal_pearl": "Abyssal Pearl",
     "affix.fallen_gems_affixes:armor/mob_effect/berserk": "Berserking",
     "affix.fallen_gems_affixes:armor/mob_effect/berserk.suffix": "of the Berserker",
     "affix.fallen_gems_affixes:armor/mob_effect/burning_thorns": "Burning",
@@ -51,12 +54,27 @@
     "bonus.fallen_gems_affixes:multi_attr.desc.and_three": "%s, %s, and %s",
     "bonus.fallen_gems_affixes:multi_attr.desc.and_four": "%s, %s, %s, and %s",
     "bonus.fallen_gems_affixes:attr.desc": "%s",
+    "text.apotheosis.category.celestial_melee": "Celestial Weapon",
+    "text.apotheosis.category.celestial_ranged": "Celestial Ranged",
+    "text.apotheosis.category.celestial_melee.plural": "Celestial Weapons",
+    "text.apotheosis.category.celestial_ranged.plural": "Celestial Ranged",
     "text.apotheosis.category.staffs": "Staff",
     "text.apotheosis.category.staffs.plural": "Staffs",
+    "text.apotheosis.category.gun": "Gun",
+    "text.apotheosis.category.gun.plural": "Guns",
     "affix.apotheosis:luck": "Threatening",
     "affix.apotheosis:luck.suffix": "",
     "affix.apotheosis:luck.desc": "Added threat multiplier proportional to gear rarity",
     "gem_class.staffs": "Staffs",
+    "gem_class.celestial_melee": "Celestial Melee",
+    "gem_class.celestial_ranged": "Celestial Ranged",
+    "gem_class.celestial_weapons": "Celestial Weapons",
     "gem_class.melee_ranged": "Weapons",
-    "loot_category.fallen_gems_affixes.staffs.plural": "Staffs"
+
+    "item.apotheosis.gem.fallen_gems_affixes:void_hunter": "Void Hunter Gem",
+    "item.apotheosis.gem.fallen_gems_affixes:hemophage_core": "Hemophage Core",
+    "item.apotheosis.gem.fallen_gems_affixes:hallowed_relic": "Hallowed Relic",
+    "gem_class.melee_weapons": "Melee Weapons",
+
+    "item.apotheosis.gem.fallen_gems_affixes:paradox": "Paradox Gem"
 }

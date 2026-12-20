@@ -1,16 +1,13 @@
 package net.kayn.fallen_gems_affixes.adventure.socket.gem.bonus;
 
-import com.google.common.base.Preconditions;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import dev.shadowsoffire.apotheosis.affix.Affix;
 import dev.shadowsoffire.apotheosis.affix.effect.MobEffectAffix.Target;
 import dev.shadowsoffire.apotheosis.socket.gem.GemClass;
 import dev.shadowsoffire.apotheosis.socket.gem.GemInstance;
 import dev.shadowsoffire.apotheosis.socket.gem.GemView;
 import dev.shadowsoffire.apotheosis.socket.gem.Purity;
 import dev.shadowsoffire.apotheosis.socket.gem.bonus.GemBonus;
-import dev.shadowsoffire.placebo.codec.PlaceboCodecs;
 import net.kayn.fallen_gems_affixes.util.MiscUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -27,7 +24,6 @@ import net.minecraft.world.effect.MobEffectUtil;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.LevelAccessor;
@@ -37,7 +33,8 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.HitResult.Type;
 import net.neoforged.neoforge.common.util.AttributeTooltipContext;
 
-import java.util.*;
+import java.util.List;
+import java.util.Map;
 
 public class MultiEffectBonus extends GemBonus {
 
@@ -127,7 +124,7 @@ public class MultiEffectBonus extends GemBonus {
                 this.getTypeKey().getPath() + "_" + BuiltInRegistries.MOB_EFFECT.getKey(effectInst.effect.value()).getPath()
         );
 
-        if (cooldown > 0 && MiscUtil.isOnCooldown(cooldownId, cooldown, target)) return;
+        if (cooldown > 0 && MiscUtil.isOnCooldown(cooldownId, target)) return;
 
         MobEffectInstance newInst;
         MobEffectInstance existing = target.getEffect(effectInst.effect);
@@ -143,7 +140,7 @@ public class MultiEffectBonus extends GemBonus {
         target.addEffect(newInst);
 
         if (cooldown > 0) {
-            MiscUtil.startCooldown(cooldownId, target);
+            MiscUtil.startCooldown(cooldownId, target, cooldown);
         }
     }
 

@@ -1,0 +1,9 @@
+{
+  "type": "fallen_gems_affixes:trickster_leggings",
+  "base": {
+    "set_bonus": "fallen_gems_affixes:trickster",
+    "resource": "fallen_gems_affixes:shadow_clone"
+  },
+  "explosion_multiplier": 0.5,
+  "radius": 3.0
+}
