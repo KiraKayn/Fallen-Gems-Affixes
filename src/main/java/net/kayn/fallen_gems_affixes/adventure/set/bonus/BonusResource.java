@@ -100,6 +100,7 @@ public abstract class BonusResource implements ICodecProvider<BonusResource> {
 
     public void onRenderClientVisual(ResourceInstance resourceInstance) {
         if (resourceInstance.isStateChanged()) {
+            resourceInstance.tick();
             resourceInstance.sendActionBar();
         }
     }
