@@ -4,7 +4,6 @@ import dev.shadowsoffire.placebo.util.PlaceboUtil;
 import net.kayn.fallen_gems_affixes.adventure.affix.AdaptiveSpellPowerAffix;
 import net.kayn.fallen_gems_affixes.attachment.permanent_effect_v2.PermanentEffectCapability;
 import net.kayn.fallen_gems_affixes.command.Command;
-import net.kayn.fallen_gems_affixes.command.PermanentEffectCommands;
 import net.kayn.fallen_gems_affixes.color.FabledColor;
 import net.kayn.fallen_gems_affixes.compat.celestisynth.CelestisynthCommonEvents;
 import net.kayn.fallen_gems_affixes.compat.celestisynth.CelestisynthISSCompatEvents;
@@ -53,7 +52,7 @@ public class FallenGemsAffixes {
         modEventBus.addListener(this::registerCapabilities);
         NeoForge.EVENT_BUS.addListener(this::registerCommands);
         NeoForge.EVENT_BUS.register(new ModEvents());
-//        NeoForge.EVENT_BUS.addListener(this::registerReloadListener);
+
         modEventBus.addListener(this::registerPackets);
         modEventBus.addListener(this::postRegister);
         modEventBus.addListener(InitNewCodecs::init);
@@ -107,7 +106,6 @@ public class FallenGemsAffixes {
 
     private void registerCommands(RegisterCommandsEvent event) {
         Command.register(event.getDispatcher(), event.getBuildContext());
-        PermanentEffectCommands.register(event.getDispatcher(), event.getBuildContext());
     }
 
     private void registerCapabilities(RegisterCapabilitiesEvent event) {

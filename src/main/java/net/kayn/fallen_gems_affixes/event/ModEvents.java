@@ -256,9 +256,11 @@ public class ModEvents {
                     amount = entry.getValue().onHit(source, defender, amount, flag);
                 }
             }
-            if (source.is(Fallen.Tags.EXECUTE_DAMAGE)) {
+            if (SetBonusHelper.isExecuteDamage(source)) {
                 defender.setHealth(0.0f);
                 defender.die(source);
+                event.setCanceled(true);
+                return;
             }
             if (flag.isCanceled()) {
                 event.setCanceled(true);

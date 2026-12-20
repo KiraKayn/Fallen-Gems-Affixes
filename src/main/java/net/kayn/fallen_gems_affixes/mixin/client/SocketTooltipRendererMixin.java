@@ -112,11 +112,11 @@ public class SocketTooltipRendererMixin {
             gfx.blit(TIERED_SOCKET, x, y, 0, 0, 0, 9, 9, 9, 9);
             RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
 
-            if (!this.comp.gems().isEmpty() && this.comp.gems().get(0).isValid()) {
+            if (!this.comp.gems().isEmpty() && this.comp.gems().getFirst().isValid()) {
                 PoseStack pose = gfx.pose();
                 pose.pushPose();
                 pose.scale(0.5F, 0.5F, 1F);
-                gfx.renderFakeItem(this.comp.gems().get(0).gemStack(), 2 * x + 1, 2 * y + 1);
+                gfx.renderFakeItem(this.comp.gems().getFirst().gemStack(), 2 * x + 1, 2 * y + 1);
                 pose.popPose();
             }
             return;
