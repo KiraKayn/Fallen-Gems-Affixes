@@ -97,7 +97,7 @@ public class GemBonusModifier {
      */
     public static Object modifyLPre(Object receiverVal, Purity purity, Object retVal) {
         ItemStack stack = currentSuspendedItemStack.get();
-        if (stack.isEmpty() || getGemDataVersion(stack).get() != 0) return retVal;
+        if (stack.isEmpty() || getGemDataVersion(stack).get() == 0) return retVal;
 
         Map<Object, Object[]> objMap = getGemModifierCachedMap(stack);
         Object[] objects = objMap.computeIfAbsent(receiverVal, k -> new Object[Purity.values().length]);

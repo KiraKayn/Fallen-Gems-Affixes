@@ -36,6 +36,7 @@ public class AugmentClientTooltipComponent implements ClientTooltipComponent {
             BoundHolder<AugmentMeta> meta = en.getKey();
             if (meta.isValid()) {
                 AugmentTooltipContext ctx = new AugmentTooltipContext(en.getValue(), tooltip.stack());
+                ctxes.add(ctx);
                 actualComponents.add(meta.get().aug().organizeTooltipText(ctx));
             } else {
                 actualComponents.add(IAugment.TEXT);
