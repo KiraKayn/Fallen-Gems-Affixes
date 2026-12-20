@@ -174,13 +174,8 @@ public class Fallen {
 
         public static final DataComponentType<Boolean> MALICE_REVEALED = DataComponentType.<Boolean>builder().persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL).build();
         public static final DataComponentType<Boolean> AFFIX_COMBINED = DataComponentType.<Boolean>builder().persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL).build();
-        // State indicator
-        public static final DataComponentType<Integer> GEM_DATA_STATE = DataComponentType.<Integer>builder().persistent(Codec.INT).networkSynchronized(ByteBufCodecs.INT).build();
-        public static final DataComponentType<Integer> EXTRA_SOCKETS_STATE = DataComponentType.<Integer>builder().persistent(Codec.INT).networkSynchronized(ByteBufCodecs.INT).build();
 
         public static final DataComponentType<Integer> AUGMENT_SLOTS = DataComponentType.<Integer>builder().persistent(Codec.INT).networkSynchronized(ByteBufCodecs.INT).build();
-        public static final DataComponentType<Float> STORED_DAMAGE = DataComponentType.<Float>builder().persistent(Codec.FLOAT).networkSynchronized(ByteBufCodecs.FLOAT).build();
-
         public static final DataComponentType<ItemSetAffixEntry> SET_AFFIXES = DataComponentType.<ItemSetAffixEntry>builder().persistent(ItemSetAffixEntry.CODEC).networkSynchronized(ItemSetAffixEntry.STREAM_CODEC).build();
         public static final DataComponentType<LiveAugments> AUGMENTS = DataComponentType.<LiveAugments>builder().persistent(LiveAugments.CODEC).networkSynchronized(LiveAugments.STREAM_CODEC).build();
         public static final DataComponentType<ResourceLocation> AUGMENT_META_ID = DataComponentType.<ResourceLocation>builder().persistent(ResourceLocation.CODEC).networkSynchronized(ResourceLocation.STREAM_CODEC).build();
@@ -196,12 +191,10 @@ public class Fallen {
             DATA_COMPONENTS.register("set_affixes", () -> SET_AFFIXES);
             DATA_COMPONENTS.register("augments", () -> AUGMENTS);
             DATA_COMPONENTS.register("aug_meta_id", () -> AUGMENT_META_ID);
-            DATA_COMPONENTS.register("extra_sockets", () -> EXTRA_SOCKETS_STATE);
             DATA_COMPONENTS.register("socket_tiers", () -> SOCKET_TIERS);
             DATA_COMPONENTS.register("catalyst_sockets", () -> CATALYST_SOCKETS);
             DATA_COMPONENTS.register("scroll_affixes", () -> SCROLL_AFFIXES);
             DATA_COMPONENTS.register("scroll_affix_comp", () -> SCROLL_AFFIX_COMP);
-            DATA_COMPONENTS.register("gem_data_dirty_flag", () -> GEM_DATA_STATE);
         }
 
         public static void bootstrap() {};
@@ -339,6 +332,9 @@ public class Fallen {
          * used to store to modify affixes version for cache refresh
          */
         public static final CakyKey TO_MODIFY_AFFIXES_VERSION = create("tma_version", CakyKey.Type.MANUAL);
+        public static final CakyKey EXTRA_SOCKETS_VERSION = create("extra_sockets_version", CakyKey.Type.SINGLETON);
+        public static final CakyKey GEM_DATA_VERSION = create("gem_data_version", CakyKey.Type.SINGLETON);
+
         public static final CakyKey ENTITY_AFFIXES = create("entity_affixes", CakyKey.Type.FINAL);
         public static final CakyKey ENTITY_SET_AFFIXES = create("entity_set_affixes", CakyKey.Type.FINAL);
         public static final CakyKey ENTITY_BONUS_RESOURCES = create("entity_bonus_resources", CakyKey.Type.SINGLETON);

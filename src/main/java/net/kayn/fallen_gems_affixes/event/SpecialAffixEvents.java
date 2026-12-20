@@ -5,6 +5,7 @@ import dev.shadowsoffire.apotheosis.affix.*;
 import dev.shadowsoffire.apotheosis.loot.LootCategory;
 import dev.shadowsoffire.apotheosis.loot.LootRarity;
 import dev.shadowsoffire.apotheosis.loot.RarityRegistry;
+import dev.shadowsoffire.apotheosis.socket.SocketHelper;
 import dev.shadowsoffire.placebo.reload.DynamicHolder;
 import dev.shadowsoffire.placebo.util.CachedObject;
 import net.kayn.fallen_gems_affixes.Fallen;
@@ -22,6 +23,7 @@ import net.rtxyd.fallen.lib.runtime.forgemod.addon.apotheosis.event.AffixCacheRe
 import net.rtxyd.fallen.lib.runtime.forgemod.addon.apotheosis.event.AffixGetFinishEvent;
 import net.rtxyd.fallen.lib.runtime.forgemod.addon.apotheosis.event.AffixSetEvent;
 import net.rtxyd.fallen.lib.runtime.forgemod.util.ItemStackCakyHandler;
+import net.rtxyd.fallen.lib.util.MutableInteger;
 
 import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -61,8 +63,7 @@ public class SpecialAffixEvents {
     private static void inAffixCacheRefresh(AffixCacheRefreshEvent event) {
         ItemStack stack = event.getItem();
         if (stack.isEmpty()) return;
-        int extraSocketState = stack.getOrDefault(Fallen.DataComponents.EXTRA_SOCKETS_STATE, 0);
-        stack.set(Fallen.DataComponents.EXTRA_SOCKETS_STATE, ++extraSocketState);
+        getExtraSocketState(stack).addAndGet(1);
 
         DynamicHolder<LootRarity> rarityHolder = AffixHelper.getRarity(stack);
         if (!rarityHolder.isBound()) return;
@@ -104,6 +105,10 @@ public class SpecialAffixEvents {
             toModifyAffixes = getToModifyAffixesManualRefresh(stack, event.getAffixesView(), augs);
         }
         event.setTransientAffixes(toModifyAffixes.getOutput());
+    }
+
+    public static MutableInteger getExtraSocketState(ItemStack stack) {
+        return ItemStackCakyHandler.resolve(stack, Fallen.CakyKeys.EXTRA_SOCKETS_VERSION, a -> new MutableInteger(0), a -> 0);
     }
 
     private static DynamicHolder<LootRarity> findBestCompatibleRarity(Affix affix, ItemStack stack, LootCategory cat) {

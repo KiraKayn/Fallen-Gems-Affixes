@@ -97,8 +97,7 @@ public class GemBonusModifier {
      */
     public static Object modifyLPre(Object receiverVal, Purity purity, Object retVal) {
         ItemStack stack = currentSuspendedItemStack.get();
-        if (stack.isEmpty() ||
-                !stack.has(Fallen.DataComponents.GEM_DATA_STATE)) return retVal;
+        if (stack.isEmpty() || getGemDataVersion(stack).get() != 0) return retVal;
 
         Map<Object, Object[]> objMap = getGemModifierCachedMap(stack);
         Object[] objects = objMap.computeIfAbsent(receiverVal, k -> new Object[Purity.values().length]);
@@ -134,16 +133,12 @@ public class GemBonusModifier {
         return retVal;
     }
 
-    public static Map<Object, Object[]> getGemModifierCachedMap(ItemStack stack) {
-        return ItemStackCakyHandler.resolve(stack, Fallen.CakyKeys.GEM_BONUS_MODIFIER_OBJECT, GemBonusModifier::getGemModifierCachedMapA, a -> {
-            Integer number = stack.get(Fallen.DataComponents.GEM_DATA_STATE);
-            if (number == null) return 0;
-            return number;
-        });
+    public static MutableInteger getGemDataVersion(ItemStack stack) {
+        return ItemStackCakyHandler.resolve(stack, Fallen.CakyKeys.GEM_DATA_VERSION, a -> new MutableInteger(0), a -> 0);
     }
 
-    private static Map<Object, Object[]> getGemModifierCachedMapA(ItemStack stack) {
-        return new IdentityHashMap<>();
+    public static Map<Object, Object[]> getGemModifierCachedMap(ItemStack stack) {
+        return ItemStackCakyHandler.resolve(stack, Fallen.CakyKeys.GEM_BONUS_MODIFIER_OBJECT, a -> new IdentityHashMap<>(), a -> getGemDataVersion(a).get());
     }
 
     private static int checkReverse(Map<Purity, StepFunction> m) {
@@ -199,7 +194,6 @@ public class GemBonusModifier {
     }
 
     public static void recordStateChange(ItemStack stack) {
-        Integer integer = stack.getOrDefault(Fallen.DataComponents.GEM_DATA_STATE, 0);
-        stack.set(Fallen.DataComponents.GEM_DATA_STATE, integer + 1);
+        getGemDataVersion(stack).add(1);
     }
 }

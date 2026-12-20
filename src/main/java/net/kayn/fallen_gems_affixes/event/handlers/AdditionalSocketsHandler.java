@@ -9,6 +9,7 @@ import dev.shadowsoffire.apotheosis.loot.RarityRegistry;
 import dev.shadowsoffire.placebo.reload.DynamicHolder;
 import net.kayn.fallen_gems_affixes.Fallen;
 import net.kayn.fallen_gems_affixes.adventure.affix.SocketBonusAffix;
+import net.kayn.fallen_gems_affixes.event.SpecialAffixEvents;
 import net.minecraft.world.item.ItemStack;
 import net.rtxyd.fallen.lib.runtime.forgemod.util.Fingerprints;
 import net.rtxyd.fallen.lib.runtime.forgemod.util.ItemStackCakyHandler;
@@ -18,7 +19,7 @@ public class AdditionalSocketsHandler {
     public static int getAdditionalSocketsByAffix(ItemStack stack) {
         return ItemStackCakyHandler.resolve(stack,
                 Fallen.CakyKeys.ADDITIONAL_SOCKET_AFFIX,
-                AdditionalSocketsHandler::getAdditionalSocketsA, Fingerprints.components(Fallen.DataComponents.EXTRA_SOCKETS_STATE));
+                AdditionalSocketsHandler::getAdditionalSocketsA, a -> SpecialAffixEvents.getExtraSocketState(a).get());
     }
 
     public static boolean isAffixCombined(ItemStack stack) {
