@@ -102,7 +102,7 @@ public class UniversalBossEventHandler {
         for (RandomAttributeModifier modif : stats.modifiers()) {
             float num = mob.getRandom().nextFloat();
             if (num < statChance) {
-                modif.apply(FallenGemsAffixes.id("_random_modifier" + modif.attribute().hashCode() + num), mob.getRandom(), mob);
+                modif.apply(FallenGemsAffixes.id(UniversalBossConfig.BOSS_MODIFIER_PREFIX + modif.attribute().hashCode() + num), mob.getRandom(), mob);
             }
         }
 

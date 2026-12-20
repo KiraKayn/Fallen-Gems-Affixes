@@ -2,6 +2,7 @@ package net.kayn.fallen_gems_affixes.adventure.boss;
 
 import dev.shadowsoffire.apotheosis.loot.LootRarity;
 import dev.shadowsoffire.apotheosis.loot.RarityRegistry;
+import dev.shadowsoffire.apotheosis.mobs.types.Invader;
 import dev.shadowsoffire.apotheosis.mobs.util.BossStats;
 import dev.shadowsoffire.placebo.reload.DynamicHolder;
 import net.kayn.fallen_gems_affixes.adventure.entity.EntityAffixEntry;
@@ -28,6 +29,7 @@ public record UniversalBossConfig(
 
     public static final String BOSS_KEY = "fga.universal_boss";
     public static final String BOSS_RARITY_KEY = "fga.universal_boss.rarity";
+    public static final String BOSS_MODIFIER_PREFIX = Invader.INVADER_ATTR_PREFIX + "fga._random_modifier";
 
     public static UniversalBossConfig getConfig() {
         return config;
